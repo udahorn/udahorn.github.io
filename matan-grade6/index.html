@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>English League ⚽ Unit Check</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&family=Russo+One&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1020;--panel:#141b33;--panel2:#1c2547;--ink:#eef2ff;--muted:#8f9bc7;--neon:#39ff88;--blue:#3fa9ff;--gold:#ffd23f;--red:#ff4d5e;--purple:#a46bff;--shadow:0 10px 30px rgba(0,0,0,.45)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;font-family:Rubik,system-ui,sans-serif;color:var(--ink);background:var(--bg);
+ background-image:radial-gradient(circle at 20% 0%,rgba(57,255,136,.14),transparent 40%),radial-gradient(circle at 100% 60%,rgba(63,169,255,.14),transparent 40%);background-attachment:fixed}
+.en{font-family:"Russo One",Rubik,sans-serif;direction:ltr;unicode-bidi:isolate;letter-spacing:.5px}
+.wrap{max-width:540px;margin:0 auto;padding:14px 14px 40px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.logo{font:24px "Russo One";color:var(--neon);text-shadow:0 0 14px rgba(57,255,136,.5)}
+.logo span{color:var(--ink)}
+.xp{background:var(--panel);border:1px solid #27325e;border-radius:14px;padding:6px 12px;text-align:left;min-width:130px}
+.xp .r{font-weight:900;font-size:14px;color:var(--gold)}
+.xp .b{height:6px;background:#27325e;border-radius:9px;margin-top:4px;overflow:hidden}
+.xp .b div{height:100%;background:linear-gradient(90deg,var(--neon),var(--blue))}
+.xp small{color:var(--muted);font-size:11px}
+.panel{background:var(--panel);border:1px solid #232d57;border-radius:22px;padding:18px;box-shadow:var(--shadow);margin-bottom:14px}
+.filters{display:flex;gap:8px;margin-top:10px}
+.f{flex:1;border:2px solid #2b3768;background:transparent;color:var(--ink);border-radius:12px;padding:9px 4px;font:700 14px Rubik;cursor:pointer}
+.f.on{background:var(--neon);border-color:var(--neon);color:#062312}
+h2{margin:0;font-size:20px}
+.muted{color:var(--muted);font-size:14px;margin:4px 0 0}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mode{position:relative;overflow:hidden;border:none;border-radius:22px;padding:18px 10px;color:#fff;font:900 18px Rubik;cursor:pointer;box-shadow:var(--shadow);text-align:right;min-height:120px}
+.mode .ic{font-size:36px;display:block;margin-bottom:8px}
+.mode small{display:block;font-weight:400;font-size:12px;opacity:.85;margin-top:3px}
+.mode .hs{position:absolute;top:10px;left:12px;font:12px "Russo One";background:rgba(0,0,0,.3);padding:3px 8px;border-radius:8px}
+.mode:active{transform:scale(.97)}
+.m1{background:linear-gradient(135deg,#1d8f4e,#0f5c31)}.m2{background:linear-gradient(135deg,#e53950,#9b1730)}
+.m3{background:linear-gradient(135deg,#2f7de1,#1a4a9c)}.m4{background:linear-gradient(135deg,#8a4fe8,#5326a6)}
+.m5{background:linear-gradient(135deg,#f5a623,#b86b00);grid-column:span 2;min-height:90px}
+.hidden{display:none!important}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.back{border:none;background:var(--panel2);color:var(--ink);border-radius:14px;width:44px;height:44px;font-size:20px;cursor:pointer}
+.hud{flex:1;display:flex;justify-content:space-between;align-items:center;background:var(--panel);border-radius:14px;padding:8px 14px;font:16px "Russo One"}
+.hud b{color:var(--neon)}
+.prog{height:8px;background:var(--panel2);border-radius:9px;overflow:hidden;margin-bottom:14px}
+.prog div{height:100%;width:0;background:var(--neon);transition:width .3s}
+.big{text-align:center}
+.w{font:40px "Russo One";direction:ltr;margin:6px 0;word-break:break-word}
+.he{font-size:26px;font-weight:700}
+.tag{display:inline-block;font-size:12px;color:var(--muted);border:1px solid #2b3768;border-radius:9px;padding:3px 9px}
+.spk{border:none;background:var(--panel2);color:var(--ink);border-radius:50%;width:54px;height:54px;font-size:24px;cursor:pointer;margin:8px}
+.opts{display:grid;gap:10px;margin-top:12px}
+.opt{border:2px solid #2b3768;background:var(--panel2);color:var(--ink);border-radius:16px;padding:15px 10px;font:700 19px Rubik;cursor:pointer;transition:.15s}
+.opt.right{background:var(--neon);border-color:var(--neon);color:#062312;animation:pop .3s}
+.opt.wrong{background:var(--red);border-color:var(--red);color:#fff;animation:shake .3s}
+.row{display:flex;gap:10px}
+.btn{flex:1;border:none;border-radius:16px;padding:16px;font:900 18px Rubik;cursor:pointer;color:#fff}
+.b-g{background:var(--neon);color:#062312}.b-r{background:var(--red)}.b-b{background:var(--blue)}.b-d{background:var(--panel2);color:var(--ink)}
+@keyframes pop{50%{transform:scale(1.06)}}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+/* flash */
+.flip{perspective:900px;height:250px;cursor:pointer;margin-bottom:14px}
+.fi{position:relative;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.t .fi{transform:rotateY(180deg)}
+.fc{position:absolute;inset:0;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:16px;text-align:center}
+.fc1{background:var(--panel);border:2px solid #2b3768}
+.fc2{background:linear-gradient(135deg,#1d8f4e,#2f7de1);transform:rotateY(180deg)}
+/* pitch */
+.pitch{position:relative;height:150px;border-radius:20px;background:repeating-linear-gradient(90deg,#1f7a3d 0 40px,#238a45 40px 80px);overflow:hidden;margin-bottom:12px;border:2px solid #2fa35a}
+.goal{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:190px;height:70px;border:5px solid #fff;border-bottom:none;background:repeating-linear-gradient(45deg,rgba(255,255,255,.15) 0 2px,transparent 2px 10px)}
+.keeper{position:absolute;top:30px;left:50%;transform:translateX(-50%);font-size:40px;transition:left .35s}
+.ball{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);font-size:34px;transition:all .45s cubic-bezier(.3,.7,.4,1)}
+.score{position:absolute;top:8px;right:10px;font:15px "Russo One";background:rgba(0,0,0,.45);padding:4px 10px;border-radius:9px}
+.flash-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:44px "Russo One";color:var(--gold);text-shadow:0 4px 0 #000;opacity:0;transition:.2s}
+.flash-msg.show{opacity:1}
+/* timer */
+.timer{font:56px "Russo One";text-align:center;color:var(--gold)}
+.pair{background:var(--panel2);border-radius:20px;padding:20px 10px;text-align:center;margin:10px 0 14px}
+.eq{color:var(--muted);font-size:26px;margin:2px 0}
+.combo{text-align:center;font:18px "Russo One";color:var(--neon);min-height:24px}
+/* match */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{border:2px solid #2b3768;background:var(--panel2);color:var(--ink);border-radius:14px;padding:12px 6px;min-height:60px;font:700 16px Rubik;cursor:pointer;transition:.2s}
+.tile.en{font-family:"Russo One";font-size:15px}
+.tile.sel{border-color:var(--blue);box-shadow:0 0 0 3px rgba(63,169,255,.35)}
+.tile.ok{background:var(--neon);border-color:var(--neon);color:#062312}
+.tile.gone{opacity:0;transform:scale(.7);pointer-events:none}
+.tile.bad{background:var(--red);border-color:var(--red);animation:shake .3s}
+.trophy{font-size:80px;text-align:center}
+.confetti{position:fixed;top:-12px;width:9px;height:14px;z-index:99;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+.lvl{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.7);z-index:120;font:34px "Russo One";color:var(--gold);text-align:center;flex-direction:column}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header>
+  <div class="logo">ENGLISH <span>LEAGUE</span></div>
+  <div class="xp"><div class="r" id="rank"></div><div class="b"><div id="xpb"></div></div><small id="xpt"></small></div>
+ </header>
+
+ <section id="home">
+  <div class="panel">
+   <h2>🔥 מוכן לעלות ליגה?</h2>
+   <p class="muted">כל תשובה נכונה = XP. צוברים XP ועולים בדרגות: מ-Rookie עד Legend</p>
+   <div class="filters" id="filters"></div>
+  </div>
+  <div class="modes">
+   <button class="mode m1" onclick="go('flash')"><span class="ic">🏋️</span>אימון<small>הופכים כרטיס ולומדים</small></button>
+   <button class="mode m2" onclick="go('pen')"><span class="ic">⚽</span>פנדלים<small>תשובה נכונה = גול</small><span class="hs" id="hsPen"></span></button>
+   <button class="mode m3" onclick="go('speed')"><span class="ic">⏱️</span>60 שניות<small>נכון או לא? מהר!</small><span class="hs" id="hsSpeed"></span></button>
+   <button class="mode m4" onclick="go('match')"><span class="ic">🔗</span>התאמה<small>זוגות נגד השעון</small><span class="hs" id="hsMatch"></span></button>
+   <button class="mode m5" onclick="go('ear')"><span class="ic" style="display:inline;margin-left:8px">🎧</span>אוזן של אלוף<small>שומעים את המילה ובוחרים מה היא אומרת</small></button>
+  </div>
+  <footer>לא צריך לכתוב כלום, רק ללחוץ. 🔊 משמיע את המילה</footer>
+ </section>
+
+ <section id="game" class="hidden">
+  <div class="top"><button class="back" onclick="home()">→</button><div class="hud" id="hud"></div></div>
+  <div class="prog"><div id="pg"></div></div>
+  <div id="st"></div>
+ </section>
+</div>
+
+<script>
+const W=[
+ // Parts 1-3
+ ["about","בערך; על (נושא)",1],["afraid","מפחד",1],["anything","משהו / כלום",1],["arrive","להגיע",1],["catch (a train)","לתפוס (רכבת)",1],
+ ["clever","חכם",1],["comfortable","נוח",1],["cost","לעלות (כסף)",1],["Dear ...","... יקר (בפתיחת מכתב)",1],["decide","להחליט",1],
+ ["directly","ישירות",1],["famous","מפורסם",1],["get off","לרדת (מאוטובוס/רכבת)",1],["get on","לעלות (לאוטובוס/רכבת)",1],["glad","שמח",1],
+ ["hit","להכות; להיט",1],["island","אי",1],["leave","לעזוב, לצאת",1],["love","לאהוב; אהבה",1],["million","מיליון",1],
+ ["mountain","הר",1],["nature","טבע",1],["order","להזמין (אוכל); סדר",1],["pick","לבחור; לקטוף",1],["popular","פופולרי, אהוב",1],
+ ["reason","סיבה",1],["return","לחזור; להחזיר",1],["saw","ראה (עבר של see)",1],["several","כמה, מספר",1],["still","עדיין",1],
+ ["take (something) away","לקחת (משהו) משם",1],["take (something) off","להוריד (בגד)",1],["take a picture","לצלם",1],["take a train","לנסוע ברכבת",1],
+ ["Take care!","שמור על עצמך!",1],["team","קבוצה",1],["the cold","הקור",1],["thousand","אלף",1],["visitor","מבקר, אורח",1],["welcome","ברוך הבא",1],
+ // Parts 4-5
+ ["a while","זמן מה",2],["against","נגד",2],["all the time","כל הזמן",2],["almost","כמעט",2],["believe","להאמין",2],
+ ["both","שניהם",2],["collect","לאסוף",2],["come home","לחזור הביתה",2],["competition","תחרות",2],["could","יכול היה, יכולתי",2],
+ ["date","תאריך",2],["excellent","מצוין",2],["feel well","להרגיש טוב",2],["full","מלא",2],["get better","להבריא, להשתפר",2],
+ ["get the flu","לחלות בשפעת",2],["if","אם",2],["instead","במקום",2],["invite","להזמין (אורחים)",2],["keep","לשמור",2],
+ ["kiss","נשיקה; לנשק",2],["make a mistake","לטעות",2],["mean","להתכוון; מרושע",2],["medical","רפואי",2],["message","הודעה",2],
+ ["miss","להתגעגע; לפספס",2],["much","הרבה",2],["nurse","אח / אחות (רפואי)",2],["only","רק",2],["perfect","מושלם",2],
+ ["pocket","כיס",2],["really","באמת",2],["see","לראות",2],["should","כדאי, צריך",2],["so","אז; כל כך",2],
+ ["sorry","מצטער",2],["tasty","טעים",2],["tell a story","לספר סיפור",2]
+].map(([en,he,p])=>({en,he,p}));
+
+const RANKS=[[0,"🥉 Rookie"],[60,"🥈 Amateur"],[150,"🥇 Pro"],[300,"⭐ Star"],[500,"💎 Captain"],[800,"👑 Legend"]];
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let xp=store.get("m6xp",0),part=store.get("m6part",0),hs=store.get("m6hs",{});
+const $=id=>document.getElementById(id);
+const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>s.replace(/'/g,"\\'");
+const key=s=>s.split(/[;,(/]/)[0].trim();
+const pool=()=>part?W.filter(w=>w.p===part):W;
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\(something\)/g,"something").replace(/[()]/g,"").replace("...",""));u.lang="en-US";u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function rankOf(x){let r=RANKS[0],n=null;for(let i=0;i<RANKS.length;i++){if(x>=RANKS[i][0]){r=RANKS[i];n=RANKS[i+1]}}return{r,n}}
+function drawXP(){const{r,n}=rankOf(xp);$("rank").textContent=r[1];$("xpb").style.width=n?((xp-r[0])/(n[0]-r[0])*100)+"%":"100%";$("xpt").textContent=n?`${xp} / ${n[0]} XP`:`${xp} XP · MAX`}
+function addXP(n){const before=rankOf(xp).r;xp+=n;store.set("m6xp",xp);drawXP();const after=rankOf(xp).r;
+ if(after!==before){const d=document.createElement("div");d.className="lvl";d.innerHTML=`<div>LEVEL UP!</div><div style="font-size:46px;margin-top:10px">${after[1]}</div>`;document.body.appendChild(d);confetti();setTimeout(()=>d.remove(),1800)}}
+function confetti(){const c=["#39ff88","#3fa9ff","#ffd23f","#ff4d5e","#a46bff"];for(let i=0;i<70;i++){const d=document.createElement("div");d.className="confetti";d.style.left=Math.random()*100+"vw";d.style.background=c[i%5];d.style.animationDuration=1.4+Math.random()*1.4+"s";d.style.animationDelay=Math.random()*.3+"s";document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}}
+function distract(w,n){const k=key(w.he);return mix(W.filter(x=>x!==w&&key(x.he)!==k&&!(k==="להזמין"&&key(x.he)==="להזמין"))).slice(0,n)}
+function renderHome(){drawXP();
+ $("filters").innerHTML=[[0,"כל המילים"],[1,"Parts 1-3"],[2,"Parts 4-5"]].map(([k,l])=>`<button class="f ${k===part?"on":""}" onclick="part=${k};store.set('m6part',${k});renderHome()">${l}</button>`).join("");
+ $("hsPen").textContent=hs.pen!=null?`🏆 ${hs.pen}/10`:"";$("hsSpeed").textContent=hs.speed!=null?`🏆 ${hs.speed}`:"";$("hsMatch").textContent=hs.match!=null?`🏆 ${hs.match}s`:""}
+function home(){clearInterval(G.tm);$("game").classList.add("hidden");$("home").classList.remove("hidden");renderHome();scrollTo(0,0)}
+const pg=(i,n)=>$("pg").style.width=(i/n*100)+"%";
+let G={};
+function go(m){clearInterval(G.tm);$("home").classList.add("hidden");$("game").classList.remove("hidden");scrollTo(0,0);G={m};({flash,pen,speed,match,ear})[m]()}
+function end(title,sub,best){clearInterval(G.tm);pg(1,1);confetti();
+ $("st").innerHTML=`<div class="panel big"><div class="trophy">🏆</div><h2 style="font-size:26px">${title}</h2><p class="muted" style="font-size:16px">${sub}</p>${best?`<p style="color:var(--gold);font-weight:900">🔥 שיא חדש!</p>`:""}
+ <div class="row" style="margin-top:14px"><button class="btn b-d" onclick="home()">לתפריט</button><button class="btn b-g" onclick="go('${G.m}')">שוב! 💪</button></div></div>`}
+
+/* TRAINING */
+function flash(){G.l=mix(pool());G.i=0;G.k=0;fShow()}
+function fShow(){if(G.i>=G.l.length)return end("סיימת אימון!",`ידעת ${G.k} מתוך ${G.l.length}`);
+ const w=G.l[G.i];pg(G.i,G.l.length);$("hud").innerHTML=`<span>🏋️ אימון</span><span><b>${G.i+1}</b>/${G.l.length}</span>`;
+ $("st").innerHTML=`<div class="flip" onclick="this.classList.toggle('t')"><div class="fi">
+  <div class="fc fc1"><span class="tag">Part ${w.p===1?"1-3":"4-5"}</span><div class="w">${w.en}</div><button class="spk" onclick="event.stopPropagation();say('${esc(w.en)}')">🔊</button><p class="muted">לחץ כדי לראות תרגום</p></div>
+  <div class="fc fc2"><div class="he">${w.he}</div><div class="w" style="font-size:22px;opacity:.85">${w.en}</div></div></div></div>
+  <div class="row"><button class="btn b-r" onclick="fA(0)">עוד לא ❌</button><button class="btn b-g" onclick="fA(1)">ידעתי ✅</button></div>`;say(w.en)}
+function fA(ok){if(ok){G.k++;addXP(2)}G.i++;fShow()}
+
+/* PENALTIES */
+function pen(){G.l=mix(pool()).slice(0,10);G.i=0;G.g=0;pShow()}
+function pShow(){if(G.i>=10){const best=hs.pen==null||G.g>hs.pen;if(best){hs.pen=G.g;store.set("m6hs",hs)}
+  return end(`${G.g} גולים מתוך 10!`,G.g>=8?"בעיטות של אלוף ⚽":G.g>=5?"משחק טוב, עוד אימון ואתה שם":"נסה שוב, השוער חזק היום",best)}
+ const w=G.l[G.i],rev=Math.random()<.35,opts=mix([w,...distract(w,3)]);pg(G.i,10);
+ $("hud").innerHTML=`<span>⚽ פנדל ${G.i+1}/10</span><span>גולים <b>${G.g}</b></span>`;
+ $("st").innerHTML=`<div class="pitch"><div class="goal"></div><div class="keeper" id="kp">🧤</div><div class="ball" id="bl">⚽</div><div class="score">${G.g} - ${G.i-G.g}</div><div class="flash-msg" id="fm"></div></div>
+ <div class="panel big" style="padding:14px">${rev?`<div class="he">${w.he}</div><p class="muted">איך אומרים באנגלית?</p>`:`<div class="w" style="font-size:32px">${w.en}</div><p class="muted">מה התרגום? <button class="spk" style="width:38px;height:38px;font-size:17px;margin:0 4px" onclick="say('${esc(w.en)}')">🔊</button></p>`}
+ <div class="opts">${opts.map((o,k)=>`<button class="opt ${rev?"en":""}" data-k="${k}">${rev?o.en:o.he}</button>`).join("")}</div></div>`;
+ if(!rev)say(w.en);
+ document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+  const ok=opts[+b.dataset.k]===w;document.querySelectorAll(".opt").forEach(x=>x.disabled=true);
+  b.classList.add(ok?"right":"wrong");if(!ok)document.querySelectorAll(".opt")[opts.indexOf(w)].classList.add("right");
+  const side=Math.random()<.5?-1:1,bl=$("bl"),kp=$("kp");
+  bl.style.bottom="78px";bl.style.left=`calc(50% + ${side*60}px)`;bl.style.fontSize="24px";
+  kp.style.left=ok?`calc(50% + ${-side*60}px)`:`calc(50% + ${side*55}px)`;
+  setTimeout(()=>{$("fm").textContent=ok?"GOAL!":"SAVED!";$("fm").style.color=ok?"var(--gold)":"var(--red)";$("fm").classList.add("show")},420);
+  if(ok){G.g++;addXP(5)}say(w.en);
+  setTimeout(()=>{G.i++;pShow()},ok?1500:2300)});
+}
+
+/* SPEED 60s */
+function speed(){G.t=60;G.s=0;G.c=0;sNext();G.tm=setInterval(()=>{G.t--;sHud();pg(60-G.t,60);if(G.t<=0){const best=hs.speed==null||G.s>hs.speed;if(best){hs.speed=G.s;store.set("m6hs",hs)}end(`${G.s} נקודות!`,"בדקת כמה מילים אתה יודע ב-60 שניות",best)}},1000)}
+function sHud(){$("hud").innerHTML=`<span>⏱️ <b>${G.t}</b>s</span><span>נקודות <b>${G.s}</b></span>`}
+function sNext(){sHud();const p=pool(),w=p[Math.random()*p.length|0],truth=Math.random()<.5,shown=truth?w:distract(w,1)[0];G.cur={w,truth};
+ $("st").innerHTML=`<div class="panel"><div class="pair"><div class="w" style="font-size:32px">${w.en}</div><div class="eq">=</div><div class="he">${shown.he}</div></div>
+ <div class="combo" id="cb">${G.c>=3?`🔥 COMBO x${G.c}`:""}</div>
+ <div class="row" style="margin-top:8px"><button class="btn b-r" style="font-size:22px;padding:22px" onclick="sA(false)">✘ לא נכון</button><button class="btn b-g" style="font-size:22px;padding:22px" onclick="sA(true)">✔ נכון</button></div></div>`}
+function sA(a){if(G.t<=0||G.cur.done)return;G.cur.done=1;const ok=a===G.cur.truth,box=document.querySelector(".pair");
+ if(ok){G.c++;const pts=G.c>=5?3:G.c>=3?2:1;G.s+=pts;addXP(1);box.style.background="#145c33"}else{G.c=0;box.style.background="#6b1a24";box.innerHTML+=`<p class="muted" style="color:#fff">${G.cur.w.en} = ${G.cur.w.he}</p>`}
+ setTimeout(sNext,ok?250:1100)}
+
+/* MATCH vs clock */
+function match(){G.r=0;G.start=Date.now();G.err=0;mRound();G.tm=setInterval(mHud,500)}
+function mHud(){$("hud").innerHTML=`<span>🔗 סבב <b>${G.r+1}</b>/3</span><span>⏱️ <b>${Math.floor((Date.now()-G.start)/1000)}</b>s</span>`}
+function mRound(){mHud();pg(G.r,3);if(G.r>=3){const t=Math.floor((Date.now()-G.start)/1000),best=hs.match==null||t<hs.match;if(best){hs.match=t;store.set("m6hs",hs)}return end(`סיימת ב-${t} שניות!`,`${G.err} טעויות`,best)}
+ const ws=[],seen=new Set();for(const w of mix(pool())){const k=key(w.he);if(!seen.has(k)){seen.add(k);ws.push(w)}if(ws.length===6)break}
+ const L=mix(ws),R=mix(ws);G.sel=null;G.left=6;
+ $("st").innerHTML=`<div class="panel" style="padding:12px"><p class="muted" style="text-align:center;margin:0 0 10px">חבר כל מילה לתרגום שלה, מהר ככל שאפשר</p><div class="grid">${L.map((w,k)=>`<button class="tile en" data-s="e" data-i="${W.indexOf(w)}">${w.en}</button><button class="tile" data-s="h" data-i="${W.indexOf(R[k])}">${R[k].he}</button>`).join("")}</div></div>`;
+ document.querySelectorAll(".tile").forEach(t=>t.onclick=()=>{
+  if(t.dataset.s==="e")say(W[+t.dataset.i].en);
+  if(!G.sel||G.sel.dataset.s===t.dataset.s){if(G.sel)G.sel.classList.remove("sel");G.sel=t;t.classList.add("sel");return}
+  const a=G.sel;G.sel=null;a.classList.remove("sel");
+  if(a.dataset.i===t.dataset.i){[a,t].forEach(x=>x.classList.add("ok"));setTimeout(()=>[a,t].forEach(x=>x.classList.add("gone")),300);addXP(2);if(--G.left===0){G.r++;setTimeout(mRound,500)}}
+  else{G.err++;[a,t].forEach(x=>x.classList.add("bad"));setTimeout(()=>[a,t].forEach(x=>x.classList.remove("bad")),450)}
+ })}
+
+/* EAR */
+function ear(){G.l=mix(pool()).slice(0,10);G.i=0;G.ok=0;eShow()}
+function eShow(){if(G.i>=10)return end(`${G.ok} מתוך 10!`,"אוזן של אלוף 🎧");
+ const w=G.l[G.i],opts=mix([w,...distract(w,3)]);pg(G.i,10);G.miss=false;
+ $("hud").innerHTML=`<span>🎧 ${G.i+1}/10</span><span>נכונות <b>${G.ok}</b></span>`;
+ $("st").innerHTML=`<div class="panel big"><p class="muted">הקשב ובחר מה המילה אומרת</p><button class="spk" style="width:96px;height:96px;font-size:44px;background:linear-gradient(135deg,#f5a623,#b86b00)" onclick="say('${esc(w.en)}')">🔊</button>
+ <div class="opts">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${o.he}</button>`).join("")}</div><div id="rev" style="margin-top:12px;min-height:44px"></div></div>`;
+ setTimeout(()=>say(w.en),300);
+ document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+  const ok=opts[+b.dataset.k]===w;
+  if(!ok){b.classList.add("wrong");b.disabled=true;G.miss=true;say(w.en);return}
+  document.querySelectorAll(".opt").forEach(x=>x.disabled=true);b.classList.add("right");$("rev").innerHTML=`<div class="w" style="font-size:28px;color:var(--neon)">${w.en}</div>`;
+  if(!G.miss){G.ok++;addXP(4)}setTimeout(()=>{G.i++;eShow()},1400)})}
+
+renderHome();
+</script>
+</body>
+</html>
