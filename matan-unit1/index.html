@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Think About It! Unit 1 · המסע לפסגה</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&family=Russo+One&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07131f;--panel:#10233a;--panel2:#173252;--ink:#eef6ff;--muted:#8fb0cc;--neon:#3dffa2;--sky:#4cc9ff;--gold:#ffcf3f;--red:#ff5266;--orange:#ff8f3f;--shadow:0 10px 28px rgba(0,0,0,.45)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;font-family:Rubik,system-ui,sans-serif;color:var(--ink);background:var(--bg);
+ background-image:radial-gradient(circle at 80% 0%,rgba(76,201,255,.18),transparent 45%),radial-gradient(circle at 0% 70%,rgba(61,255,162,.1),transparent 40%);background-attachment:fixed}
+.en{font-family:"Russo One",Rubik,sans-serif;direction:ltr;unicode-bidi:isolate}
+.wrap{max-width:560px;margin:0 auto;padding:14px 14px 40px}
+.hidden{display:none!important}
+/* mountain header */
+.mtn{position:relative;height:190px;border-radius:24px;overflow:hidden;margin-bottom:14px;box-shadow:var(--shadow);
+ background:linear-gradient(#0e2b4a,#1b4f7a 60%,#2a6b8f)}
+.mtn svg{position:absolute;inset:0;width:100%;height:100%}
+.climber{position:absolute;font-size:30px;transform:translate(-50%,-80%);transition:all 1s;filter:drop-shadow(0 3px 3px rgba(0,0,0,.5))}
+.mtn .ttl{position:absolute;top:12px;right:16px;text-align:right}
+.mtn .ttl b{font:22px "Russo One";display:block;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.5)}
+.mtn .ttl span{font-size:13px;color:#cfe9ff}
+.mtn .alt{position:absolute;bottom:12px;right:16px;background:rgba(0,0,0,.4);padding:6px 12px;border-radius:12px;font:15px "Russo One"}
+.mtn .alt small{font:12px Rubik;color:#cfe9ff;margin-right:4px}
+/* stations */
+.station{background:var(--panel);border:1px solid #1f3e63;border-radius:22px;padding:14px;margin-bottom:12px;box-shadow:var(--shadow)}
+.st-h{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.st-ic{width:50px;height:50px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:28px;flex:none}
+.st-h b{font-size:18px;display:block}.st-h small{color:var(--muted);font-size:12.5px}
+.lvls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.lv{border:2px solid #2a4d75;background:var(--panel2);color:var(--ink);border-radius:14px;padding:9px 4px;cursor:pointer;font:700 13px Rubik;text-align:center}
+.lv .s{display:block;font-size:14px;margin-top:3px;letter-spacing:1px}
+.lv.lock{opacity:.4;cursor:default}
+.lv.next{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,207,63,.25)}
+.exam{width:100%;border:none;border-radius:22px;padding:18px;cursor:pointer;color:#1d1300;text-align:right;display:flex;align-items:center;gap:14px;font:900 21px Rubik;
+ background:linear-gradient(135deg,#ffe066,#ff9f1c);box-shadow:var(--shadow);margin-bottom:12px}
+.exam .ic{font-size:42px}.exam small{display:block;font:500 13px Rubik;opacity:.8}.exam .pr{margin-right:auto;font:16px "Russo One";background:rgba(0,0,0,.15);padding:6px 10px;border-radius:10px}
+.tips{width:100%;border:2px dashed #2a4d75;background:transparent;color:var(--ink);border-radius:18px;padding:12px;font:700 15px Rubik;cursor:pointer;margin-bottom:12px}
+/* game */
+.top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.back{border:none;background:var(--panel2);color:var(--ink);border-radius:14px;width:44px;height:44px;font-size:20px;cursor:pointer;flex:none}
+.hud{flex:1;display:flex;justify-content:space-between;align-items:center;background:var(--panel);border-radius:14px;padding:8px 14px;font:14px "Russo One";gap:6px}
+.hud b{color:var(--neon)}
+.prog{height:8px;background:var(--panel2);border-radius:9px;overflow:hidden;margin-bottom:12px}
+.prog div{height:100%;width:0;background:linear-gradient(90deg,var(--sky),var(--neon));transition:width .3s}
+.card{background:var(--panel);border:1px solid #1f3e63;border-radius:22px;padding:18px;box-shadow:var(--shadow);margin-bottom:12px}
+.kind{display:inline-block;font-size:12px;color:var(--gold);border:1px solid #5a4a12;border-radius:9px;padding:3px 9px;margin-bottom:8px}
+.q{font-size:20px;font-weight:700;line-height:1.5}
+.q.en{font:21px "Russo One";line-height:1.55;text-align:left}
+.blank{display:inline-block;min-width:60px;border-bottom:3px dashed var(--gold);color:var(--gold);text-align:center}
+.qhe{color:var(--muted);font-size:14px;margin-top:6px}
+.big{font:36px "Russo One";direction:ltr;text-align:center;margin:6px 0}
+.bighe{font-size:30px;font-weight:900;text-align:center;margin:6px 0}
+.spk{border:none;background:var(--panel2);color:var(--ink);border-radius:50%;width:42px;height:42px;font-size:19px;cursor:pointer;vertical-align:middle;margin:0 6px}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{border:2px solid #2a4d75;background:var(--panel2);color:var(--ink);border-radius:16px;padding:14px 10px;font:700 17px Rubik;cursor:pointer;transition:.15s;line-height:1.35}
+.opt.en{font:16px "Russo One";direction:ltr}
+.opt.right{background:var(--neon);border-color:var(--neon);color:#03220f;animation:pop .3s}
+.opt.wrong{background:var(--red);border-color:var(--red);color:#fff;animation:shake .3s}
+@keyframes pop{50%{transform:scale(1.05)}}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.fb{margin-top:12px;border-radius:16px;padding:12px 14px;font-size:15px;line-height:1.55}
+.fb.ok{background:#0f4a30;color:#c9ffe3}.fb.no{background:#4a1520;color:#ffd9de}
+.fb .rule{display:block;margin-top:6px;background:rgba(0,0,0,.25);border-radius:10px;padding:8px 10px;font-size:14px}
+.row{display:flex;gap:10px}
+.btn{flex:1;border:none;border-radius:16px;padding:15px;font:900 17px Rubik;cursor:pointer;color:#fff}
+.b-g{background:var(--neon);color:#03220f}.b-s{background:var(--sky);color:#02233a}.b-d{background:var(--panel2);color:var(--ink)}.b-y{background:var(--gold);color:#1d1300}
+/* tiles */
+.answer{min-height:58px;border:2px dashed #2a4d75;border-radius:16px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;direction:ltr;align-items:center;margin:12px 0}
+.answer.ok{border-color:var(--neon);background:#0f4a30}.answer.no{border-color:var(--red);background:#4a1520}
+.pool{display:flex;flex-wrap:wrap;gap:8px;direction:ltr;justify-content:center}
+.tile{border:none;background:var(--sky);color:#02233a;border-radius:12px;padding:10px 12px;font:16px "Russo One";cursor:pointer;box-shadow:0 4px 0 #1a7fae}
+.tile.used{visibility:hidden}
+.answer .tile{background:#fff;box-shadow:0 4px 0 #9ab}
+.slots{display:flex;gap:4px;justify-content:center;direction:ltr;margin:14px 0;flex-wrap:wrap}
+.slot{width:32px;height:46px;border-bottom:4px solid var(--sky);font:26px "Russo One";display:flex;align-items:center;justify-content:center;cursor:pointer;text-transform:lowercase}
+.slot.gap{border:none;width:14px}
+.letters .tile{width:46px;height:50px;padding:0;font-size:22px}
+/* fact file */
+.ff{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;background:var(--panel2);border-radius:16px;padding:12px 14px;direction:ltr;font-size:15px}
+.ff span:nth-child(odd){color:var(--muted)}.ff span:nth-child(even){font-weight:700}
+/* story */
+details.story{background:#0c1d30;border:1px solid #1f3e63;border-radius:18px;padding:10px 14px;margin-bottom:12px}
+details.story summary{cursor:pointer;font-weight:900;color:var(--gold)}
+.storytxt{direction:ltr;text-align:left;font-size:16px;line-height:1.8;margin-top:8px}
+.storytxt h4{margin:0 0 4px;font-family:"Russo One"}
+.wd{border-radius:6px;padding:0 1px;cursor:pointer}
+.wd.v{border-bottom:2px dotted var(--gold)}
+.wd.hit{background:var(--neon);color:#03220f}.wd.miss{background:var(--red)}
+.tipbox{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;color:#102;padding:10px 18px;border-radius:99px;font-weight:900;box-shadow:var(--shadow);z-index:90;opacity:0;transition:.2s;pointer-events:none}
+.tipbox.show{opacity:1}
+.combo{position:fixed;top:16px;left:50%;transform:translateX(-50%);font:22px "Russo One";color:var(--gold);text-shadow:0 2px 8px #000;z-index:95;opacity:0;transition:.2s}
+.combo.show{opacity:1}
+.res{text-align:center}
+.res .bigE{font-size:74px}
+.res h2{margin:4px 0;font-size:24px}
+.stars{font-size:40px;margin:6px 0}
+.grade{font:64px "Russo One";color:var(--gold)}
+.brk{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.brk div{background:var(--panel2);border-radius:12px;padding:8px;font-size:14px}
+.rulecard{background:var(--panel2);border-radius:16px;padding:12px 14px;margin-bottom:10px;line-height:1.6}
+.rulecard b{color:var(--gold)}.rulecard .ex{direction:ltr;text-align:left;font-family:"Russo One";font-size:14px;color:#cfe9ff;margin-top:4px}
+.confetti{position:fixed;top:-12px;width:9px;height:14px;z-index:99;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <section id="homeS">
+  <div class="mtn" id="mtn">
+   <svg viewBox="0 0 400 190" preserveAspectRatio="none">
+    <polygon points="0,190 70,110 120,140 210,28 300,120 340,95 400,150 400,190" fill="#123553"/>
+    <polygon points="210,28 238,58 225,55 210,66 196,54 184,58" fill="#e8f6ff"/>
+    <polygon points="0,190 40,160 90,175 150,150 220,172 290,150 350,170 400,160 400,190" fill="#0b2238"/>
+    <path id="trail" d="M30,175 C80,165 90,140 130,135 S180,95 170,80 S205,50 210,30" stroke="#ffcf3f" stroke-width="3" stroke-dasharray="6 6" fill="none" opacity=".8"/>
+    <text x="212" y="24" font-size="20">🚩</text>
+   </svg>
+   <div class="climber" id="climber">🧗</div>
+   <div class="ttl"><b class="en">Think About It!</b><span>Unit 1 · המסע לפסגה</span></div>
+   <div class="alt" id="alt"></div>
+  </div>
+  <button class="exam" id="examBtn"><span class="ic">🏔️</span><span>מבחן הפסגה<small>מבחן דמה: 20 שאלות כמו במבחן, ציון מ-100</small></span><span class="pr" id="examBest"></span></button>
+  <div id="stations"></div>
+  <button class="tips" id="tipsBtn">📘 הסברי דקדוק מהדף</button>
+  <footer>לא צריך מקלדת, הכל בלחיצות. 🔊 משמיע באנגלית. עוברים שלב עם 70% ומעלה</footer>
+ </section>
+
+ <section id="gameS" class="hidden">
+  <div class="top"><button class="back" id="backBtn">→</button><div class="hud" id="hud"></div></div>
+  <div class="prog"><div id="pg"></div></div>
+  <div id="stage"></div>
+ </section>
+</div>
+<div class="tipbox" id="tipbox"></div>
+<div class="combo" id="combo"></div>
+
+<script>
+/* ================= DATA (from the revision sheet) ================= */
+const V=[["team","קבוצה"],["famous","מפורסם"],["tasty","טעים"],["comfortable","נוח"],["pocket","כיס"],["hit","להכות / לפגוע"],["mountain","הר"],
+ ["nurse","אחות"],["million","מיליון"],["full","מלא"],["invite","להזמין"],["miss","להחמיץ / לפספס"],["arrive","להגיע"],["collect","לאסוף"],
+ ["take the bus","לנסוע באוטובוס"],["take a picture","לצלם"],["order","להזמין (אוכל)"],["keep","לשמור"],["make a mistake","לטעות"],["come home","לחזור הביתה"],
+ ["competition","תחרות"],["get off the bus","לרדת מהאוטובוס"],["message","הודעה"],["kiss","נשיקה"],["the cold","הקור"]].map(([en,he])=>({en,he}));
+const BANK=["team","famous","tasty","comfortable","pocket","hit","mountain","nurse","million","full"];
+// Section A — sheet sentences first, then extra practice
+const DEF=[["It is very high. You can climb it.","mountain"],["She works in a hospital and helps sick people.","nurse"],["The soup is yummy. It is ___.","tasty"],
+ ["I put my phone in my ___.","pocket"],["The glass has water to the top. It is ___.","full"],["1,000,000 = one ___.","million"],
+ ["Eleven players play football together. They are a ___.","team"],["Everybody knows the singer. She is ___.","famous"],["Yesterday, Tom ___ the ball very far.","hit"],
+ ["This sofa is soft. It is ___.","comfortable"],
+ ["We climb the ___ and see the view from the top.","mountain"],["The ___ gives medicine to the sick boy.","nurse"],["Mom's cake is very ___. I want more!","tasty"],
+ ["The key is in my ___.","pocket"],["I can't eat more. I am ___.","full"],["A ___ people live in the big city.","million"],["Our ___ wins the game!","team"],
+ ["Messi is a ___ football player.","famous"],["Don't ___ your brother!","hit"],["My new shoes are very ___.","comfortable"]];
+// Section B — [sentence, answer, wrong options]
+const VB=[["We want to ___ our friends to the party.","invite",["miss","keep"]],["The bus ___ at the station at 8:00.","arrives",["keeps","collects"]],
+ ["Dan always ___ a pizza at the restaurant.","orders",["collects","arrives"]],["Tourists ___ of the old city.","take pictures",["make a mistake","come home"]],
+ ["Dad usually ___ at 18:00, but he is late today.","comes home",["takes a picture","orders"]],
+ ["I ___ stamps. I have 500 stamps!","collect",["arrive","miss"]],["Please ___ the secret. Don't tell anyone!","keep",["invite","order"]],
+ ["Hurry! We don't want to ___ the bus.","miss",["keep","collect"]],["Every morning I ___ to school.","take the bus",["get off the bus","make a mistake"]],
+ ["Oops! I often ___ in my spelling homework.","make a mistake",["take a picture","come home"]],["My brother ___ shells on the beach.","collects",["arrives","invites"]],
+ ["Smile! I want to ___ of you.","take a picture",["make a mistake","come home"]]];
+// Section C — [situation, right sentence, wrong sentence]
+const SIT=[["Four children run in a race. They have numbers on their shirts.","There is a competition in the park.","There is a picnic in the park."],
+ ["The bus stops. Your stop is here.","We need to get off the bus.","We need to take the bus."],
+ ["Grandma hugs Dan and says goodbye.","Grandma gives Dan a kiss.","Grandma gives Dan a bus ticket."],
+ ["Lea puts on a hat and plays in the snow.","Lea likes the cold.","Lea is hungry."],
+ ["Ron's phone makes a sound. His friend writes to him.","Ron has a message.","Ron has a mistake."],
+ ["Dan writes \"Hapy\" and not \"Happy\".","Dan makes a mistake.","Dan makes a competition."],
+ ["The family is back from the trip in the evening.","They come home.","They take the bus to school."],
+ ["Your school is far. You don't walk there.","I take the bus.","I get off the bus."]];
+// Grammar
+const TIP={
+ be:"<b>am / is / are</b> – הפועל להיות. בשאלה הפועל עובר להתחלה.<div class='ex'>I am tired. She is happy. Is he at home?</div>",
+ have:"<b>have / has</b> – פועל יש. עם I, you, we, they: have. עם he, she, it: has.<div class='ex'>I have a dog. The teacher has a book.</div>",
+ ps:"<b>הווה פשוט</b> – מדברים על הרגל. עם he / she / it מוסיפים s לפועל.<div class='ex'>Dan plays football. She walks to school.</div>",
+ psy:"<b>פועל שנגמר ב-y</b>: אחרי עיצור מחליפים ל-ies. אחרי תנועה רק מוסיפים s.<div class='ex'>study → studies · play → plays</div>",
+ pses:"<b>פועל שנגמר ב-sh, ch או o</b>: מוסיפים es בסוף.<div class='ex'>finish → finishes · go → goes</div>",
+ adv:"<b>always, usually, every day</b> – מילים שמופיעות עם הווה פשוט.<div class='ex'>He usually comes home at 5:00.</div>"};
+const BE=[["Noa ___ happy today.","is"],["The boys ___ in the park.","are"],["My brother ___ at home.","isn't",["isn't","aren't"]],["___ I late?","Am",["Am","Is"]],
+ ["Where ___ my shoes?","are",["is","are"]],["I ___ eleven years old.","am"],["We ___ good friends.","are"],["It ___ cold today.","is"],["___ you hungry?","Are",["Am","Is","Are"]],
+ ["The children ___ at school.","are"],["My aunt ___ a nurse.","is"],["___ she famous?","Is",["Am","Is","Are"]],["They ___ not at home.","are"],["I ___ not tired.","am"],["The soup ___ tasty.","is"]];
+const HV=[["The dog ___ a ball.","has"],["I ___ a camera.","have"],["Ben ___ a sister.","has"],["We ___ a big team.","have"],["You ___ a message.","have"],
+ ["My grandma ___ a cat.","has"],["Tali ___ a big bag.","has"],["Dana and Yoni ___ new phones.","have"],["Mom ___ a red car.","has"],["They ___ a dog called Max.","have"]];
+const MIX=[["The cat ___ thirsty.","is"],["Dana and Yoni ___ new phones.","have"],["Mom ___ a red car.","has"],["The students ___ in the yard.","are"],
+ ["My friends ___ at the beach.","are"],["Omer ___ two sisters.","has"],["The bus ___ full.","is"],["I ___ a pocket in my coat.","have"]];
+const PS=[["Maya ___ English at school.","study","studies","psy"],["Dan usually ___ his homework at 16:00.","finish","finishes","pses"],
+ ["My cousins ___ basketball every Friday.","play","play","ps"],["Shir ___ to the beach on Saturdays.","go","goes","pses"],
+ ["Ben ___ a picture of the view.","take","takes","ps"],["Dad ___ TV every evening.","watch","watches","pses"],["The bus ___ at 8:30.","arrive","arrives","ps"],
+ ["My friends ___ stamps.","collect","collect","ps"],["She ___ in a hospital.","work","works","ps"],["He ___ football every day.","play","plays","psy"],
+ ["Tali always ___ a big bag.","carry","carries","psy"],["I usually ___ home at 5:00.","come","come","adv"],["Mom ___ the map.","keep","keeps","ps"],
+ ["The baby ___ a lot at night.","cry","cries","psy"],["Tom ___ his teeth every morning.","brush","brushes","pses"],["We ___ pizza every Friday.","order","order","adv"]];
+// Reading
+const STORY=["Every spring, Ben's family goes to the mountain near their town. They take the bus at 7:00 in the morning. The bus arrives at the mountain at 8:30.",
+ "Ben's sister Tali always has a big bag with tasty sandwiches and fruit. Ben has a camera. He takes a picture of the view from the top. His dad usually makes a mistake with the map, so Ben's mom keeps the map. They walk for two hours. On the way they see a famous old tree. Many people take pictures of it.",
+ "At the top, the family sits on comfortable rocks and eats. Ben has an idea: he wants to invite his friends next time. In the evening, they come home tired and happy."];
+const TF=[["Ben's family goes to the mountain every winter.",0,"every spring"],["The bus arrives at the mountain at 8:30.",1],["Ben's dad keeps the map.",0,"Ben's mom keeps the map"],
+ ["Many people take pictures of the old tree.",1],["They take the bus at 7:00.",1],["Tali has a camera.",0,"Ben has a camera"],["They walk for three hours.",0,"two hours"],
+ ["The family eats at the top.",1],["Ben wants to invite his friends next time.",1],["They come home sad.",0,"tired and happy"],["The rocks at the top are comfortable.",1],["Tali's sandwiches are tasty.",1]];
+const RMC=[["Ben's sister has ...","a bag with food",["a camera"]],["Ben's mom keeps the map because ...","Dad makes mistakes with it",["she likes to walk"]],
+ ["Ben wants ...","to invite his friends next time",["to take the bus home"]],
+ ["How does Ben's family get to the mountain?","They take the bus.",["They walk from home.","Dad drives the car."]],
+ ["What does Ben do at the top?","He takes a picture of the view and eats with his family.",["He sleeps on the rocks.","He calls his friends."]],
+ ["Why do they come home tired and happy?","They walk for two hours and have a great day.",["They miss the bus.","They are sick."]],
+ ["When does the family go to the mountain?","Every spring.",["Every winter.","Every Friday."]],["What do many people take pictures of?","A famous old tree.",["Ben's camera.","The bus."]]];
+const FIND=[["הר","mountain"],["טעים","tasty"],["מפורסם","famous"],["נוח","comfortable"],["להזמין","invite"],["לשמור","keeps"],["להגיע","arrives"]];
+// Writing — fact files from the sheet
+const KIDS={Dina:{rows:[["Name","Dina"],["Boy / Girl","girl"],["City / Town","Blue City"],["Age","11"],["School","Sun School"],["Birthday","May 6"],["Brothers / Sisters","1 brother"],["Pets","a bird called Pip"],["Hobbies","swimming, music"]],
+  s:["My name is Dina.","I am a girl.","I am 11 years old.","I live in Blue City.","I go to Sun School.","My birthday is on May 6.","I have one brother.","I have a bird called Pip.","I like swimming and music."]},
+ Omer:{rows:[["Name","Omer"],["Boy / Girl","boy"],["City / Town","Red Town"],["Age","12"],["School","Moon School"],["Birthday","March 20"],["Brothers / Sisters","2 sisters"],["Pets","a dog called Max"],["Hobbies","football, chess"]],
+  s:["My name is Omer.","I am a boy.","I am 12 years old.","I live in Red Town.","I go to Moon School.","My birthday is on March 20.","I have two sisters.","I have a dog called Max.","I like football and chess."]}};
+
+/* ================= HELPERS ================= */
+const $=id=>document.getElementById(id);
+const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.random()*a.length|0];
+const store={get(k,d){try{const v=localStorage.getItem(k);return v!=null?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let prog=store.get("u1prog",{}),examBest=store.get("u1exam",null);
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/___/g," blank ").replace(/\.\.\./g," blank "));u.lang="en-US";u.rate=.88;speechSynthesis.speak(u)}catch(e){}}
+let AC;function sfx(ok){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const notes=ok?[660,880]:[220,170];notes.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=ok?"triangle":"sawtooth";o.frequency.value=f;g.gain.setValueAtTime(.12,AC.currentTime+i*.09);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+i*.09+.18);o.connect(g);g.connect(AC.destination);o.start(AC.currentTime+i*.09);o.stop(AC.currentTime+i*.09+.2)})}catch(e){}}
+function confetti(){const c=["#3dffa2","#4cc9ff","#ffcf3f","#ff5266","#ff8f3f"];for(let i=0;i<70;i++){const d=document.createElement("div");d.className="confetti";d.style.left=Math.random()*100+"vw";d.style.background=c[i%5];d.style.animationDuration=1.4+Math.random()*1.4+"s";d.style.animationDelay=Math.random()*.3+"s";document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}}
+function tip(t){const e=$("tipbox");e.textContent=t;e.classList.add("show");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("show"),1600)}
+function flashCombo(n){const e=$("combo");e.textContent=`🔥 x${n} ברצף!`;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),900)}
+const enHe=en=>(V.find(v=>v.en===en)||{}).he;
+const keyHe=h=>h.split(/[ (/]/)[0];
+function fill(s,w,cls="blank"){return s.replace(/___|\.\.\./,`<span class="${cls}">${w}</span>`)}
+
+/* ================= QUESTION GENERATORS ================= */
+// question: {t:'mc'|'tiles'|'spell'|'find', kind, q, qEn(bool), opts, ans, sayT, rule, after, ...}
+function qTrans(v,n,rev){const k=keyHe(v.he);const wr=mix(V.filter(x=>x!==v&&keyHe(x.he)!==k)).slice(0,n-1);
+ return rev?{t:"mc",kind:"תרגום",q:`<div class="bighe">${v.he}</div><div class="qhe" style="text-align:center">איך אומרים באנגלית?</div>`,opts:mix([v,...wr]).map(x=>x.en),ans:v.en,optEn:1,sayT:v.en}
+  :{t:"mc",kind:"תרגום",q:`<div class="big">${v.en}</div><div class="qhe" style="text-align:center">מה הפירוש?</div>`,opts:mix([v,...wr]).map(x=>x.he),ans:v.he,sayT:v.en,autoSay:1}}
+function qDef(d,n){const[s,a]=d;const opts=n>=10?BANK.slice():mix([a,...mix(BANK.filter(x=>x!==a)).slice(0,n-1)]);
+ return{t:"mc",kind:"Write the correct word",q:`<div class="q en">${s.includes("___")?fill(s,"?"):s+" <span class='blank'>?</span>"}</div>`,opts,ans:a,optEn:1,two:n>4,sayT:s,after:`${a} = ${enHe(a)}`}}
+function qVB(b,n){const[s,a,w]=b;const extra=["invite","keep","miss","collect","order"].filter(x=>x!==a&&!w.includes(x));
+ return{t:"mc",kind:"Circle the correct words",q:`<div class="q en">${fill(s,"?")}</div>`,opts:mix([a,...w.slice(0,Math.min(2,n-1)),...(n>3?extra.slice(0,n-3):[])]),ans:a,optEn:1,sayT:s.replace("___",a)}}
+function qSit(x){return{t:"mc",kind:"Circle the sentence that fits",q:`<div class="q en">${x[0]}</div>`,opts:mix([x[1],x[2]]),ans:x[1],optEn:1,sayT:x[0],sayA:1}}
+function qBe(x,n){const[s,a,o]=x;let opts=o||(a[0]===a[0].toUpperCase()?["Am","Is","Are"]:["am","is","are"]);
+ if(n===2&&opts.length>2)opts=mix([a,pick(opts.filter(y=>y!==a))]);return{t:"mc",kind:"am / is / are",q:`<div class="q en">${fill(s,"?")}</div>`,opts,ans:a,optEn:1,two:1,sayT:s.replace("___",a),rule:TIP.be}}
+function qHv(x){return{t:"mc",kind:"have / has",q:`<div class="q en">${fill(x[0],"?")}</div>`,opts:["have","has"],ans:x[1],optEn:1,two:1,sayT:x[0].replace("___",x[1]),rule:TIP.have}}
+function qMix(x){return{t:"mc",kind:"is / are / have / has",q:`<div class="q en">${fill(x[0],"?")}</div>`,opts:["is","are","have","has"],ans:x[1],optEn:1,two:1,sayT:x[0].replace("___",x[1]),rule:["is","are"].includes(x[1])?TIP.be:TIP.have}}
+function psForms(b){const f=[b,b+"s",b+"es"];if(b.endsWith("y"))f.push(b.slice(0,-1)+"ies");return[...new Set(f)]}
+function qPS(x,n){const[s,b,a,r]=x;let opts=psForms(b);if(!opts.includes(a))opts.push(a);opts=mix(opts);
+ if(n<opts.length)opts=mix([a,...mix(opts.filter(y=>y!==a)).slice(0,n-1)]);
+ return{t:"mc",kind:`Present Simple (${b})`,q:`<div class="q en">${fill(s,"?")}</div>`,opts,ans:a,optEn:1,two:opts.length>2,sayT:s.replace("___",a),rule:TIP[r]+(r!=="ps"?"<br>"+TIP.ps:"")}}
+function qFixSent(){const src=pick([...BE.map(x=>["be",x]),...HV.map(x=>["hv",x]),...PS.map(x=>["ps",x])]);let s,a,wr,rule;
+ if(src[0]==="be"){[s,a]=src[1];const o=src[1][2]||(a[0]===a[0].toUpperCase()?["Am","Is","Are"]:["am","is","are"]);wr=o.filter(y=>y!==a);rule=TIP.be}
+ else if(src[0]==="hv"){[s,a]=src[1];wr=[a==="has"?"have":"has"];rule=TIP.have}
+ else{s=src[1][0];a=src[1][2];wr=psForms(src[1][1]).filter(y=>y!==a);rule=TIP[src[1][3]]}
+ const good=s.replace("___",a),bad=mix(wr).slice(0,2).map(w=>s.replace("___",w));
+ return{t:"mc",kind:"איזה משפט נכון?",q:`<div class="q">בחר את המשפט הנכון</div>`,opts:mix([good,...bad]),ans:good,optEn:1,sayT:good,rule}}
+function qTF(x){return{t:"mc",kind:"True / False",story:1,q:`<div class="q en">${x[0]}</div>`,opts:["true","false"],ans:x[1]?"true":"false",optEn:1,two:1,sayT:x[0],noSay:1,after:x[2]?`בטקסט כתוב: <span class="en">${x[2]}</span>`:""}}
+function qRMC(x,n){return{t:"mc",kind:"Reading",story:1,q:`<div class="q en">${x[0]}</div>`,opts:mix([x[1],...x[2].slice(0,n-1)]),ans:x[1],optEn:1,sayT:x[0],sayA:1}}
+function qFind(f){return{t:"find",story:1,kind:"מצא בטקסט",q:`<div class="q">מצא בסיפור את המילה שפירושה: <span style="color:var(--gold)">${f[0]}</span></div><div class="qhe">לחץ על המילה בסיפור</div>`,ans:f[1]}}
+function mutate(s,other){const m=[];
+ if(s.includes(" am "))m.push(s.replace(" am "," is "));if(s.includes(" have "))m.push(s.replace(" have "," has "));if(s.includes(" is "))m.push(s.replace(" is "," are "));
+ if(s.startsWith("I "))m.push("i "+s.slice(2));else m.push(s[0].toLowerCase()+s.slice(1));
+ m.push(s.replace(/\.$/,""));if(other&&other!==s)m.push(other);return mix([...new Set(m)].filter(x=>x!==s))}
+function qWriteChoose(name){const k=KIDS[name],o=KIDS[name==="Dina"?"Omer":"Dina"],i=Math.random()*k.s.length|0,s=k.s[i];
+ return{t:"mc",kind:"Writing – fact file",ff:name,q:`<div class="q">${name==="Dina"?"את":"אתה"} ${name}. איזה משפט נכון ומתאים לכרטיס?</div>`,opts:mix([s,...mutate(s,o.s[i]).slice(0,2)]),ans:s,optEn:1,sayT:s,
+  rule:"בודקים: האם המידע מתאים לכרטיס? I am / I have / My name is / I like. אות גדולה בהתחלה ונקודה בסוף."}}
+function qWriteTiles(name,decoys){const k=KIDS[name],s=pick(k.s),t=s.split(" ");let d=[];
+ if(decoys){const pool=["is","has","are","i","my","me"].filter(x=>!t.includes(x));d=mix(pool).slice(0,2);if(/\d/.test(s))d.push(s.includes("11")?"12":"11")}
+ return{t:"tiles",kind:"Writing – בנה משפט",ff:name,q:`<div class="q">סדר את המילים למשפט נכון לפי הכרטיס של ${name}</div>`,tiles:mix([...t,...d]),ans:t,sayT:s}}
+function qSpell(d){const[s,a]=d;const ex="abcdefghiklmnoprstuy".split("").filter(c=>!a.includes(c));
+ return{t:"spell",kind:"Write the correct word",q:`<div class="q en">${s.includes("___")?fill(s,"?"):s}</div><div class="qhe">בנה את המילה מהאותיות</div>`,ans:a,letters:mix([...a.split(""),...mix(ex).slice(0,3)]),sayT:s}}
+
+const take=(a,n)=>mix(a).slice(0,n);
+const STATIONS=[
+ {id:"voc",name:"מחנה 1 · אוצר מילים",sub:"פירושים, השלמת משפטים, מצבים",ic:"📚",col:"#2a7de1",lv:[
+  ["מילים",()=>take(V,10).map((v,i)=>qTrans(v,3,i%2))],
+  ["משפטים",()=>mix([...take(DEF.slice(0,10),4).map(d=>qDef(d,4)),...take(VB,4).map(b=>qVB(b,2)),...take(SIT,4).map(qSit)])],
+  ["כתיבה",()=>mix([...take(DEF,5).map(qSpell),...take(DEF,2).map(d=>qDef(d,10)),...take(VB,3).map(b=>qVB(b,4))])]]},
+ {id:"gram",name:"מחנה 2 · דקדוק",sub:"am/is/are · have/has · הווה פשוט",ic:"🧩",col:"#8a4fe8",lv:[
+  ["להיות / יש",()=>mix([...take(BE,5).map(x=>qBe(x,2)),...take(HV,5).map(qHv)])],
+  ["הווה פשוט",()=>mix([...take(BE,3).map(x=>qBe(x,3)),...take(MIX,3).map(qMix),...take(PS,4).map(x=>qPS(x,3))])],
+  ["אלוף דקדוק",()=>mix([...take(PS,5).map(x=>qPS(x,4)),...take(MIX,2).map(qMix),...Array.from({length:3},qFixSent)])]]},
+ {id:"read",name:"מחנה 3 · הבנת הנקרא",sub:"A Day on the Mountain",ic:"📖",col:"#e5394f",lv:[
+  ["נכון / לא נכון",()=>take(TF,8).map(qTF)],
+  ["בחירת תשובה",()=>mix([...take(TF,4).map(qTF),...take(RMC.slice(0,3),3).map(x=>qRMC(x,2)),...take(RMC.slice(3),2).map(x=>qRMC(x,3))])],
+  ["בלש טקסט",()=>mix([...take(FIND,4).map(qFind),...take(RMC.slice(3),4).map(x=>qRMC(x,3))])]]},
+ {id:"write",name:"מחנה 4 · כתיבה",sub:"משפטים לפי כרטיס מידע",ic:"✍️",col:"#ff8f3f",lv:[
+  ["משפט נכון",()=>Array.from({length:8},(_,i)=>qWriteChoose(i%2?"Omer":"Dina"))],
+  ["בנה משפט",()=>Array.from({length:6},(_,i)=>qWriteTiles(i%2?"Omer":"Dina",0))],
+  ["מאסטר כתיבה",()=>Array.from({length:6},(_,i)=>qWriteTiles(i%2?"Omer":"Dina",1))]]}];
+function examQs(){return[
+ ...take(DEF.slice(0,10),2).map(d=>qDef(d,10)),qSpell(pick(DEF)),...take(VB,2).map(b=>qVB(b,2)),...take(SIT,1).map(qSit),
+ ...take(BE,2).map(x=>qBe(x,3)),...take(HV,1).map(qHv),...take(MIX,1).map(qMix),...take(PS,2).map(x=>qPS(x,4)),
+ ...take(TF,2).map(qTF),...take(RMC,2).map(x=>qRMC(x,x[2].length+1)),
+ qWriteChoose("Dina"),qWriteChoose("Omer"),qWriteTiles(pick(["Dina","Omer"]),0),qWriteTiles(pick(["Dina","Omer"]),1)].map((q,i)=>(q.sec=i<6?0:i<12?1:i<16?2:3,q))}
+const SECN=["📚 אוצר מילים","🧩 דקדוק","📖 הבנת הנקרא","✍️ כתיבה"];
+
+/* ================= HOME ================= */
+function starsTotal(){let t=0;STATIONS.forEach(s=>s.lv.forEach((_,i)=>t+=(prog[s.id+i]||0)));return t}
+function renderHome(){const max=36,t=starsTotal(),pct=t/max;
+ const path=document.querySelector("#trail"),L=path.getTotalLength(),pt=path.getPointAtLength(L*pct),box=$("mtn").getBoundingClientRect();
+ $("climber").style.left=(pt.x/400*100)+"%";$("climber").style.top=(pt.y/190*100)+"%";
+ $("alt").innerHTML=`${Math.round(pct*2800)} m <small>⭐ ${t}/${max}</small>`;
+ $("examBest").textContent=examBest!=null?`🏆 ${examBest}`:"";
+ $("stations").innerHTML=STATIONS.map(s=>`<div class="station"><div class="st-h"><div class="st-ic" style="background:${s.col}">${s.ic}</div><div><b>${s.name}</b><small>${s.sub}</small></div></div>
+  <div class="lvls">${s.lv.map((l,i)=>{const st=prog[s.id+i]||0,lock=i>0&&!prog[s.id+(i-1)],nx=!lock&&!st;
+   return `<button class="lv ${lock?"lock":""} ${nx?"next":""}" data-s="${s.id}" data-l="${i}" ${lock?"disabled":""}>${lock?"🔒 ":""}שלב ${i+1}<br>${l[0]}<span class="s">${"⭐".repeat(st)}${"☆".repeat(3-st)}</span></button>`}).join("")}</div></div>`).join("");
+ document.querySelectorAll(".lv").forEach(b=>b.onclick=()=>{if(!b.disabled)startLevel(b.dataset.s,+b.dataset.l)})}
+function showS(id){["homeS","gameS"].forEach(x=>$(x).classList.toggle("hidden",x!==id));scrollTo(0,0)}
+function goHome(){G={};showS("homeS");renderHome()}
+
+/* ================= RUNNER ================= */
+let G={};
+function startLevel(sid,l){const s=STATIONS.find(x=>x.id===sid);G={sid,l,s,qs:s.lv[l][1](),i:0,ok:0,streak:0,title:`${s.ic} ${s.lv[l][0]}`};showS("gameS");nextQ()}
+function startExam(){G={exam:1,qs:examQs(),i:0,ok:0,streak:0,secOk:[0,0,0,0],secN:[0,0,0,0],title:"🏔️ מבחן הפסגה"};G.qs.forEach(q=>G.secN[q.sec]++);showS("gameS");nextQ()}
+function hud(){$("hud").innerHTML=`<span>${G.title}</span><span><b>${G.i+1}</b>/${G.qs.length}</span><span>✅ ${G.ok}</span>`;$("pg").style.width=(G.i/G.qs.length*100)+"%"}
+function storyHTML(open,find){const words=new Set(V.flatMap(v=>v.en.split(" ")).filter(w=>w.length>3&&w!=="take"));
+ const tok=STORY.map(p=>`<p>${p.split(" ").map(w=>{const c=w.replace(/[^A-Za-z']/g,"").toLowerCase(),base=c.replace(/(es|s)$/,"");
+  const v=words.has(c)||words.has(base)||words.has(c.replace(/s$/,""));return `<span class="wd ${v&&!find?"v":""}" data-w="${c}">${w}</span>`}).join(" ")}</p>`).join("");
+ return `<details class="story" ${open?"open":""}><summary>📖 A Day on the Mountain</summary><div class="storytxt"><h4>A Day on the Mountain</h4>${tok}</div></details>`}
+function ffHTML(n){return `<div class="ff">${KIDS[n].rows.map(r=>`<span>${r[0]}</span><span>${r[1]}</span>`).join("")}</div>`}
+function nextQ(){if(G.i>=G.qs.length)return finish();hud();const q=G.qs[G.i];G.lock=0;G.findMiss=0;
+ let h=`<div class="card"><span class="kind">${q.kind}</span>${q.ff?ffHTML(q.ff)+"<div style='height:10px'></div>":""}${q.q}`;
+ if(q.sayT&&q.t!=="find")h+=`<div style="text-align:center;margin-top:6px"><button class="spk" id="spk">🔊</button></div>`;
+ if(q.t==="mc")h+=`<div class="opts ${q.two?"two":""}">${q.opts.map((o,k)=>`<button class="opt ${q.optEn?"en":""}" data-k="${k}">${o}</button>`).join("")}</div>`;
+ if(q.t==="tiles")h+=`<div class="answer" id="ans"></div><div class="pool" id="pool">${q.tiles.map((t,k)=>`<button class="tile" data-k="${k}">${t}</button>`).join("")}</div><div class="row" style="margin-top:14px"><button class="btn b-d" id="clr">🧹 נקה</button><button class="btn b-g" id="chk">בדיקה ✓</button></div>`;
+ if(q.t==="spell")h+=`<div class="slots" id="slots">${q.ans.split("").map(()=>`<div class="slot"></div>`).join("")}</div><div class="pool letters" id="pool">${q.letters.map((t,k)=>`<button class="tile" data-k="${k}">${t}</button>`).join("")}</div>`;
+ h+=`<div id="fbw"></div></div>`;if(q.story)h+=storyHTML(q.t==="find"||!G.s||G.l<2,q.t==="find");$("stage").innerHTML=h;
+ if($("spk"))$("spk").onclick=()=>say(q.sayT);
+ // tap story words for translation
+ document.querySelectorAll(".wd").forEach(sp=>sp.onclick=()=>{const w=sp.dataset.w;
+  if(q.t==="find"){if(G.lock)return;const ok=w===q.ans||w.replace(/s$/,"")===q.ans.replace(/s$/,"");sp.classList.add(ok?"hit":"miss");
+   if(ok){say(sp.textContent.replace(/[^A-Za-z']/g,""));done(true)}else{setTimeout(()=>sp.classList.remove("miss"),500);G.findMiss=(G.findMiss||0)+1;sfx(false);if(G.findMiss>=2){G.findMiss=0;document.querySelectorAll(".wd").forEach(x=>{if(x.dataset.w===q.ans)x.classList.add("hit")});done(false)}}return}
+  const v=V.find(x=>x.en.split(" ").some(p=>p.length>3&&(w===p||w.replace(/(es|s)$/,"")===p||w.replace(/s$/,"")===p)));if(v)tip(`${v.en} = ${v.he}`)});
+ if(q.t==="mc"){if(q.autoSay)say(q.sayT);document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(G.lock)return;const ok=q.opts[+b.dataset.k]===q.ans;
+  b.classList.add(ok?"right":"wrong");if(!ok)document.querySelectorAll(".opt")[q.opts.indexOf(q.ans)].classList.add("right");done(ok)})}
+ if(q.t==="tiles"){const sel=[];const draw=()=>{$("ans").innerHTML=sel.map((k,j)=>`<button class="tile" data-j="${j}">${q.tiles[k]}</button>`).join("");
+   document.querySelectorAll("#pool .tile").forEach(b=>b.classList.toggle("used",sel.includes(+b.dataset.k)));
+   document.querySelectorAll("#ans .tile").forEach(b=>b.onclick=()=>{if(G.lock)return;sel.splice(+b.dataset.j,1);draw()})};
+  document.querySelectorAll("#pool .tile").forEach(b=>b.onclick=()=>{if(G.lock||sel.includes(+b.dataset.k))return;sel.push(+b.dataset.k);draw()});
+  $("clr").onclick=()=>{if(G.lock)return;sel.length=0;draw()};
+  $("chk").onclick=()=>{if(G.lock||!sel.length)return;const got=sel.map(k=>q.tiles[k]).join(" "),ok=got===q.ans.join(" ");$("ans").classList.add(ok?"ok":"no");
+   q.after=ok?"":`המשפט הנכון: <span class="en">${q.ans.join(" ")}</span>`;q.rule=ok?"":"זכור: אות גדולה בהתחלה (My / I), נקודה בסוף, ו-I am / I have.";done(ok)}}
+ if(q.t==="spell"){const sel=[],slots=[...document.querySelectorAll("#slots .slot")];
+  const draw=()=>{slots.forEach((s,i)=>s.textContent=sel[i]!=null?q.letters[sel[i]]:"");document.querySelectorAll("#pool .tile").forEach(b=>b.classList.toggle("used",sel.includes(+b.dataset.k)))};
+  slots.forEach((s,i)=>s.onclick=()=>{if(G.lock||i>=sel.length)return;sel.splice(i,1);draw()});
+  document.querySelectorAll("#pool .tile").forEach(b=>b.onclick=()=>{if(G.lock||sel.includes(+b.dataset.k)||sel.length>=slots.length)return;sel.push(+b.dataset.k);draw();
+   if(sel.length===slots.length){const got=sel.map(k=>q.letters[k]).join(""),ok=got===q.ans;
+    if(!ok&&!q.tried){q.tried=1;slots.forEach(s=>s.style.borderColor="var(--red)");sfx(false);$("fbw").innerHTML=`<div class="fb no">כמעט! יש לך עוד ניסיון אחד. רמז: המילה מתחילה ב-<b class="en">${q.ans[0]}</b></div>`;
+     setTimeout(()=>{sel.length=0;draw();slots.forEach(s=>s.style.borderColor="")},900);return}
+    slots.forEach(s=>s.style.borderColor=ok?"var(--neon)":"var(--red)");q.after=`${q.ans} = ${enHe(q.ans)}`;if(!ok)q.after="המילה הנכונה: <b class='en'>"+q.ans+"</b> ("+enHe(q.ans)+")";done(ok&&!q.tried?true:ok?"half":false)}})}
+}
+function done(ok){G.lock=1;const q=G.qs[G.i];const good=ok===true||ok==="half";
+ if(good){G.ok+=ok==="half"?.5:1;G.streak++;if(G.exam)G.secOk[q.sec]+=ok==="half"?.5:1;sfx(true);if(G.streak>=3&&G.streak%3===0)flashCombo(G.streak)}else{G.streak=0;sfx(false)}
+ if(q.t==="mc"&&!q.noSay)say(q.sayA?q.ans:(q.sayT.includes("___")?q.ans:q.sayT));
+ const fb=good?`<div class="fb ok">✅ ${pick(["Great!","Excellent!","Perfect!","Well done!","Super!"])} ${q.after?"<br>"+q.after:""}</div>`
+  :`<div class="fb no">❌ לא נכון.${q.t==="mc"?` התשובה: <b class="en">${q.ans}</b>`:""}${q.after?"<br>"+q.after:""}${q.rule?`<span class="rule">${q.rule}</span>`:""}</div>`;
+ $("fbw").innerHTML=fb+(good?"":`<div class="row" style="margin-top:10px"><button class="btn b-s" id="nx">המשך ←</button></div>`);
+ if(good)setTimeout(()=>{G.i++;nextQ()},q.after?1700:1000);else $("nx").onclick=()=>{G.i++;nextQ()};
+ if(!good)$("fbw").scrollIntoView({behavior:"smooth",block:"nearest"})}
+function finish(){$("pg").style.width="100%";const n=G.qs.length,pct=G.ok/n;
+ if(G.exam){const sc=Math.round(pct*100);if(examBest==null||sc>examBest){examBest=sc;store.set("u1exam",sc)}if(sc>=70)confetti();
+  $("stage").innerHTML=`<div class="card res"><div class="bigE">${sc>=90?"🏔️🚩":sc>=70?"🧗":"⛺"}</div><h2>מבחן הפסגה</h2><div class="grade">${sc}</div>
+   <p class="muted">${sc>=90?"הגעת לפסגה! מוכן למבחן":sc>=70?"טוב מאוד! עוד קצת תרגול ואתה בפסגה":"כדאי לחזור על המחנות ולנסות שוב"}</p>
+   <div class="brk">${SECN.map((s,i)=>`<div>${s}<br><b>${G.secOk[i]}/${G.secN[i]}</b></div>`).join("")}</div>
+   <div class="row"><button class="btn b-d" id="hm">למפה</button><button class="btn b-y" id="again">מבחן חדש</button></div></div>`;
+  $("hm").onclick=goHome;$("again").onclick=startExam;return}
+ const st=pct>=1?3:pct>=.85?2:pct>=.7?1:0,key=G.sid+G.l,prev=prog[key]||0;if(st>prev){prog[key]=st;store.set("u1prog",prog)}if(st)confetti();
+ const nextL=G.l<2&&st?G.l+1:null;
+ $("stage").innerHTML=`<div class="card res"><div class="bigE">${st?"🏅":"⛺"}</div><h2>${G.title}</h2><p style="font-size:18px">${G.ok} מתוך ${n} נכונות</p>
+  <div class="stars">${"⭐".repeat(st)}${"☆".repeat(3-st)}</div><p class="muted">${st?(st<3?"ל-3 כוכבים צריך את כל התשובות נכונות":"מושלם!"):"צריך 70% כדי לעבור את השלב. נסה שוב!"}</p>
+  <div class="row"><button class="btn b-d" id="hm">למפה</button><button class="btn b-s" id="again">שוב</button>${nextL!=null?`<button class="btn b-g" id="nxl">שלב ${nextL+1} ←</button>`:""}</div></div>`;
+ $("hm").onclick=goHome;$("again").onclick=()=>startLevel(G.sid,G.l);if(nextL!=null)$("nxl").onclick=()=>startLevel(G.sid,nextL)}
+function showTips(){G={};showS("gameS");$("hud").innerHTML=`<span>📘 הסברי דקדוק</span>`;$("pg").style.width="0";
+ $("stage").innerHTML=Object.values(TIP).map(t=>`<div class="rulecard">${t}</div>`).join("")+`<div class="row"><button class="btn b-s" id="hm">חזרה</button></div>`;$("hm").onclick=goHome}
+
+$("examBtn").onclick=startExam;$("tipsBtn").onclick=showTips;$("backBtn").onclick=goHome;
+renderHome();addEventListener("resize",renderHome);
+</script>
+</body>
+</html>
