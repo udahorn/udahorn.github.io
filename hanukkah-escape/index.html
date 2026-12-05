@@ -106,6 +106,19 @@
             display: block;
         }
         body { height: 100vh !important; height: 100dvh !important; }
+        .pan-arrow{position:fixed;top:50%;transform:translateY(-50%);z-index:41;width:46px;height:74px;border:none;border-radius:16px;
+            background:rgba(2,6,23,.72);border:2px solid rgba(251,191,36,.65);color:#fde047;font-size:30px;font-weight:900;
+            display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.6);transition:opacity .25s}
+        .pan-arrow.off{opacity:0;pointer-events:none}
+        #pan-left{left:6px} #pan-right{right:6px}
+        @keyframes nudgeL{0%,100%{transform:translateY(-50%) translateX(0)}50%{transform:translateY(-50%) translateX(-6px)}}
+        @keyframes nudgeR{0%,100%{transform:translateY(-50%) translateX(0)}50%{transform:translateY(-50%) translateX(6px)}}
+        #pan-left:not(.off){animation:nudgeL 1.2s infinite} #pan-right:not(.off){animation:nudgeR 1.2s infinite}
+        #swipe-hint{position:fixed;inset:0;z-index:42;display:flex;align-items:center;justify-content:center;pointer-events:none;transition:opacity .4s}
+        #swipe-hint.off{opacity:0}
+        #swipe-hint .card{background:rgba(2,6,23,.86);border:2px solid rgba(251,191,36,.7);border-radius:22px;padding:16px 22px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.8)}
+        @keyframes swipeHand{0%,100%{transform:translateX(-38px)}50%{transform:translateX(38px)}}
+        #swipe-hint .hand{font-size:44px;display:inline-block;animation:swipeHand 1.4s infinite ease-in-out}
         @media (orientation: portrait) {
             .room-wrapper {
                 overflow-x: auto;
@@ -151,9 +164,18 @@
         </div>
     </header>
 
+    <!-- חיצי סיור בחדר (מופיעים רק כשהחדר רחב מהמסך) -->
+    <button id="pan-left" class="pan-arrow off" onclick="panRoom(-1)" aria-label="סיור שמאלה">‹</button>
+    <button id="pan-right" class="pan-arrow off" onclick="panRoom(1)" aria-label="סיור ימינה">›</button>
+    <div id="swipe-hint" class="off"><div class="card">
+        <div class="hand">👆</div>
+        <div class="font-display font-black text-lg text-amber-300 mt-1">החדר גדול מהמסך!</div>
+        <div class="text-sm text-slate-200">החליקו ימינה ושמאלה (או לחצו על החיצים) כדי לסייר בכל החדר</div>
+    </div></div>
+
     <!-- באנר הנחיה תחתון בכל חדר -->
     <div id="hud-tip-bar" class="hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-xl bg-slate-950/85 backdrop-blur-md border border-amber-400/35 rounded-full px-4 py-2 text-center shadow-[0_6px_25px_rgba(0,0,0,0.75)] pointer-events-none">
-        <span class="text-xs sm:text-sm font-semibold text-amber-200">
+        <span id="tip-text" class="text-xs sm:text-sm font-semibold text-amber-200">
             🔍 סרקו את החדר ולחצו על חפצים ומנעולים כדי לגלות רמזים ולהתקדם!
         </span>
     </div>
@@ -192,6 +214,7 @@
                 </p>
                 <p class="text-amber-300/90 text-sm sm:text-base border-t border-slate-700/80 pt-2.5">
                     💡 <strong>איך משחקים?</strong> סרקו היטב כל חדר ולחצו על חפצים, פתקים ומנעולים כדי לבדוק אותם מקרוב ולמצוא את הפתרון.
+                    <br>📱 בטלפון החדר רחב מהמסך: <strong>החליקו ימינה ושמאלה</strong> כדי לראות את כולו!
                 </p>
             </div>
 
@@ -939,7 +962,7 @@
                 document.getElementById('hud-room-title').textContent = roomTitles[num];
                 const sc = document.getElementById(`scene-${num}`);
                 sc.classList.remove('hidden');
-                sc.scrollLeft = (sc.scrollWidth - sc.clientWidth) / 2;
+                setTimeout(() => startRoomTour(sc), 60);
                 sc.classList.add('warp-effect');
                 setTimeout(() => sc.classList.remove('warp-effect'), 850);
 
@@ -954,6 +977,7 @@
             } else {
                 hud.classList.add('hidden');
                 tipBar.classList.add('hidden');
+                curRoom = null; updateArrows(); hideSwipeHint();
                 document.getElementById(`scene-${num}`).classList.remove('hidden');
                 if (num === 5) {
                     document.getElementById('victory-time').textContent = document.getElementById('hud-timer').textContent;
@@ -1275,6 +1299,46 @@
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') closeZoom();
         });
+
+        // ===== סיור בחדר: חיצים, החלקה והדגמה אוטומטית =====
+        let curRoom = null, tourTimers = [];
+        const maxScroll = sc => sc.scrollWidth - sc.clientWidth;
+        function updateArrows() {
+            const L = document.getElementById('pan-left'), R = document.getElementById('pan-right');
+            const can = curRoom && maxScroll(curRoom) > 8;
+            L.classList.toggle('off', !can || curRoom.scrollLeft <= 4);
+            R.classList.toggle('off', !can || curRoom.scrollLeft >= maxScroll(curRoom) - 4);
+            document.getElementById('tip-text').textContent = can
+                ? '👈👉 החליקו לצדדים כדי לסייר בחדר · לחצו על חפצים כדי לבדוק אותם'
+                : '🔍 סרקו את החדר ולחצו על חפצים ומנעולים כדי לגלות רמזים ולהתקדם!';
+        }
+        function panRoom(dir) {
+            if (!curRoom) return;
+            stopTour();
+            AudioEngine.play('click');
+            curRoom.scrollBy({ left: dir * curRoom.clientWidth * 0.6, behavior: 'smooth' });
+        }
+        function hideSwipeHint() { document.getElementById('swipe-hint').classList.add('off'); }
+        function stopTour() { tourTimers.forEach(clearTimeout); tourTimers = []; hideSwipeHint(); }
+        function startRoomTour(sc) {
+            stopTour();
+            curRoom = sc;
+            const m = maxScroll(sc);
+            if (m <= 8) { updateArrows(); return; }
+            // הדגמה: מתחילים בקצה אחד, עוברים לשני, וחוזרים למרכז
+            sc.scrollLeft = 0;
+            updateArrows();
+            document.getElementById('swipe-hint').classList.remove('off');
+            tourTimers.push(setTimeout(() => sc.scrollTo({ left: m, behavior: 'smooth' }), 700));
+            tourTimers.push(setTimeout(() => sc.scrollTo({ left: m / 2, behavior: 'smooth' }), 2100));
+            tourTimers.push(setTimeout(hideSwipeHint, 3300));
+        }
+        document.querySelectorAll('.room-wrapper').forEach(sc => {
+            sc.addEventListener('scroll', updateArrows, { passive: true });
+            sc.addEventListener('touchstart', stopTour, { passive: true });
+            sc.addEventListener('mousedown', stopTour);
+        });
+        window.addEventListener('resize', () => { if (curRoom) updateArrows(); });
 
         function fitRooms() {
             const wide = window.innerWidth / window.innerHeight > 1.9;
