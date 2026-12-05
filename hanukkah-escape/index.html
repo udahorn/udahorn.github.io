@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>המרוץ להצלת החנוכה - חדר בריחה</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@700;900&family=Heebo:wght@400;600;700;900&family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Heebo', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            user-select: none;
+            background-color: #05070e;
+            color: #f8fafc;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        .font-display { font-family: 'Rubik', sans-serif; }
+        .font-ancient { font-family: 'Frank Ruhl Libre', serif; }
+
+        /* אנימציות סצנה */
+        @keyframes flicker {
+            0%, 100% { transform: scale(1) skewX(0deg); opacity: 0.95; }
+            25% { transform: scale(1.07) skewX(-3deg); opacity: 1; }
+            50% { transform: scale(0.94) skewX(2deg); opacity: 0.85; }
+            75% { transform: scale(1.05) skewX(-2deg); opacity: 1; }
+        }
+        .flame { transform-origin: 50% 90%; animation: flicker 1.2s infinite ease-in-out; }
+        .flame-delay { transform-origin: 50% 90%; animation: flicker 1.5s infinite ease-in-out 0.4s; }
+
+        @keyframes portalSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes portalSpinRev {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+        .portal-ring-1 { transform-origin: 500px 260px; animation: portalSpin 14s linear infinite; }
+        .portal-ring-2 { transform-origin: 500px 260px; animation: portalSpinRev 9s linear infinite; }
+
+        @keyframes pulseAlert {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.35; }
+        }
+        .blink-alert { animation: pulseAlert 1.3s infinite ease-in-out; }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+        .float-slow { animation: floatSlow 3.2s infinite ease-in-out; }
+
+        @keyframes roomShake {
+            0%, 100% { transform: translate(0, 0); }
+            20% { transform: translate(-4px, 2px); }
+            40% { transform: translate(4px, -2px); }
+            60% { transform: translate(-3px, -1px); }
+            80% { transform: translate(3px, 2px); }
+        }
+        .antiochus-knock { animation: roomShake 0.4s ease-in-out; }
+
+        @keyframes modalShake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-12px); }
+            40% { transform: translateX(12px); }
+            60% { transform: translateX(-8px); }
+            80% { transform: translateX(8px); }
+        }
+        .shake-error { animation: modalShake 0.4s ease-in-out; }
+
+        @keyframes warpFlash {
+            0% { filter: brightness(1) saturate(1); }
+            50% { filter: brightness(2.4) saturate(1.8) hue-rotate(45deg); }
+            100% { filter: brightness(1) saturate(1); }
+        }
+        .warp-effect { animation: warpFlash 0.8s ease-out; }
+
+        /* חפצים אינטראקטיביים בתוך הסצנה ללא הילה או סימון זוהר */
+        .scene-hotspot, .scene-hotspot-cyan {
+            cursor: pointer;
+        }
+
+        /* טקסטורות למודאלים */
+        .parchment-bg {
+            background: radial-gradient(circle at 50% 40%, #fbf0d9 0%, #e8cfa2 65%, #cfa96e 100%);
+            box-shadow: inset 0 0 40px rgba(101, 61, 16, 0.55), 0 25px 50px rgba(0, 0, 0, 0.85);
+        }
+        .stone-bg {
+            background: linear-gradient(145deg, #57534e 0%, #3f3b37 50%, #292524 100%);
+            box-shadow: inset 0 2px 6px rgba(255,255,255,0.18), inset 0 -6px 16px rgba(0,0,0,0.75), 0 25px 50px rgba(0,0,0,0.85);
+        }
+
+        /* התאמה מלאה למסך אנכי בטלפון כדי שהחפצים בצדדים לא ייחתכו */
+        .room-svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        body { height: 100vh !important; height: 100dvh !important; }
+        @media (orientation: portrait) {
+            .room-wrapper {
+                overflow-x: auto;
+                overflow-y: hidden;
+                -webkit-overflow-scrolling: touch;
+            }
+            .room-svg {
+                width: calc(100vh * 5 / 3);
+                width: calc(100dvh * 5 / 3);
+                max-width: none;
+                height: 100%;
+            }
+        }
+    </style>
+</head>
+<body class="relative w-screen h-screen overflow-hidden bg-slate-950">
+
+    <!-- ===================================================================== -->
+    <!-- סרגל עליון צף ומינימליסטי (HUD)                                       -->
+    <!-- ===================================================================== -->
+    <header id="hud-bar" class="hidden fixed top-3 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-4xl bg-slate-950/80 backdrop-blur-md border border-amber-400/35 rounded-2xl px-4 py-2 shadow-[0_8px_30px_rgba(0,0,0,0.7)] flex items-center justify-between gap-2">
+        <!-- שם החדר והשלב -->
+        <div class="flex items-center gap-2.5">
+            <span id="hud-stage-badge" class="bg-amber-500/20 border border-amber-400/50 text-amber-300 font-display font-bold text-xs px-2.5 py-1 rounded-lg">1/4</span>
+            <span id="hud-room-title" class="font-display font-bold text-sm sm:text-base text-slate-100 truncate">מעבדת המסע בזמן</span>
+        </div>
+
+        <!-- שעון ספירה לאחור -->
+        <div id="hud-timer-pill" class="flex items-center gap-2 bg-slate-900/95 border border-cyan-500/40 px-3.5 py-1 rounded-xl">
+            <span class="text-sm">⏳</span>
+            <span id="hud-timer" class="font-display font-black text-lg sm:text-xl text-cyan-300 tracking-wider" dir="ltr">05:00</span>
+        </div>
+
+        <!-- כפתורי רמז וסאונד -->
+        <div class="flex items-center gap-2">
+            <button onclick="toggleMute()" id="mute-btn" title="השתק / הפעל צלילים" class="w-9 h-9 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-600/70 flex items-center justify-center text-base transition active:scale-95">
+                🔊
+            </button>
+            <button onclick="openHint()" class="bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-slate-950 font-display font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl shadow-md flex items-center gap-1.5 transition active:scale-95">
+                <span>💡</span>
+                <span>רמז</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- באנר הנחיה תחתון בכל חדר -->
+    <div id="hud-tip-bar" class="hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-xl bg-slate-950/85 backdrop-blur-md border border-amber-400/35 rounded-full px-4 py-2 text-center shadow-[0_6px_25px_rgba(0,0,0,0.75)] pointer-events-none">
+        <span class="text-xs sm:text-sm font-semibold text-amber-200">
+            🔍 סרקו את החדר ולחצו על חפצים ומנעולים כדי לגלות רמזים ולהתקדם!
+        </span>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- מסך 0: פתיחה והקדמה דרמטית על כל המסך                                 -->
+    <!-- ===================================================================== -->
+    <section id="scene-0" class="relative w-full h-full flex justify-center p-4 overflow-y-auto bg-[radial-gradient(circle_at_50%_25%,#1e1b4b_0%,#090d16_65%,#02040a_100%)]">
+        <!-- רקע כוכבים ומערבולת זמן -->
+        <svg class="absolute inset-0 w-full h-full opacity-35 pointer-events-none" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice">
+            <circle cx="500" cy="300" r="240" fill="none" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="12 8" class="portal-ring-1"/>
+            <circle cx="500" cy="300" r="180" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="20 10" class="portal-ring-2"/>
+            <circle cx="150" cy="110" r="2" fill="#fff"/><circle cx="840" cy="140" r="2.5" fill="#fde047"/>
+            <circle cx="220" cy="480" r="2" fill="#38bdf8"/><circle cx="790" cy="460" r="2" fill="#fff"/>
+        </svg>
+
+        <div class="relative z-10 my-auto max-w-2xl w-full bg-slate-950/85 backdrop-blur-xl border-2 border-amber-500/45 rounded-3xl p-6 sm:p-9 shadow-[0_0_60px_rgba(0,0,0,0.9)] text-center">
+            <div class="inline-flex items-center gap-2 bg-red-500/20 border border-red-500/60 text-red-300 text-xs sm:text-sm font-bold px-4 py-1 rounded-full mb-4 blink-alert">
+                <span class="w-2 h-2 rounded-full bg-red-500"></span>
+                התרעת חירום בציר הזמן
+            </div>
+
+            <h1 class="font-display font-black text-3xl sm:text-5xl text-transparent bg-clip-text bg-gradient-to-l from-amber-300 via-yellow-200 to-amber-500 mb-5">
+                המרוץ להצלת החנוכה
+            </h1>
+
+            <div class="bg-slate-900/90 border border-slate-700/80 rounded-2xl p-5 sm:p-6 text-right space-y-3 text-base sm:text-lg leading-relaxed text-slate-200 mb-7 shadow-inner">
+                <p class="text-amber-200 font-semibold">
+                    אזעקת חירום בציר הזמן! נוסע בזמן בוגד חזר לעבר וגילה לאנטיוכוס את הסוד הגדול של ההיסטוריה: שפך שמן אחד קטן יספיק למכבים ל-8 ימים ויהפוך לחג החנוכה.
+                </p>
+                <p>
+                    אנטיוכוס והצבא שלו כבר בדרך להשיג את פך השמן לפני המכבים. אם הם יגיעו אליו ראשונים – <span class="text-red-400 font-bold">חג החנוכה יימחק מההיסטוריה לנצח!</span>
+                </p>
+                <p class="text-cyan-300 font-bold">
+                    יש לך 5 דקות לעבור 4 שלבים, לפתור את החידות, ולהשיג את פך השמן לפניהם.
+                </p>
+                <p class="text-amber-300/90 text-sm sm:text-base border-t border-slate-700/80 pt-2.5">
+                    💡 <strong>איך משחקים?</strong> סרקו היטב כל חדר ולחצו על חפצים, פתקים ומנעולים כדי לבדוק אותם מקרוב ולמצוא את הפתרון.
+                </p>
+            </div>
+
+            <button onclick="startGame()" class="bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 hover:from-amber-400 hover:to-yellow-300 text-slate-950 font-display font-black text-xl sm:text-2xl px-10 py-4 rounded-2xl shadow-[0_0_30px_rgba(251,191,36,0.5)] transition transform hover:scale-105 active:scale-95">
+                צאו למשימה! 🚀
+            </button>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- חדר 1: מעבדת המסע בזמן (סצנת גוף-ראשון מלאה)                         -->
+    <!-- ===================================================================== -->
+    <section id="scene-1" class="hidden relative w-full h-full room-wrapper" dir="ltr">
+        <svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" class="room-svg">
+            <defs>
+                <linearGradient id="labWall" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#091124"/>
+                    <stop offset="100%" stop-color="#132240"/>
+                </linearGradient>
+                <linearGradient id="labFloor" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#0b1326"/>
+                    <stop offset="100%" stop-color="#1e293b"/>
+                </linearGradient>
+                <radialGradient id="portalGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#67e8f9" stop-opacity="0.75"/>
+                    <stop offset="55%" stop-color="#0284c7" stop-opacity="0.35"/>
+                    <stop offset="100%" stop-color="#0284c7" stop-opacity="0"/>
+                </radialGradient>
+            </defs>
+
+            <!-- קיר אחורי, תקרה ורצפה בפרספקטיבה -->
+            <rect x="0" y="0" width="1000" height="440" fill="url(#labWall)"/>
+            <polygon points="0,0 180,90 820,90 1000,0" fill="#060b17"/>
+            <polygon points="0,600 180,440 820,440 1000,600" fill="url(#labFloor)"/>
+            <!-- קירות צדדיים בפרספקטיבה -->
+            <polygon points="0,0 180,90 180,440 0,600" fill="#0c172e" stroke="#1e3a5f" stroke-width="2"/>
+            <polygon points="1000,0 820,90 820,440 1000,600" fill="#0c172e" stroke="#1e3a5f" stroke-width="2"/>
+            <!-- קווי רשת עתידניים על הרצפה -->
+            <line x1="340" y1="440" x2="220" y2="600" stroke="#22d3ee" stroke-opacity="0.2" stroke-width="2"/>
+            <line x1="500" y1="440" x2="500" y2="600" stroke="#22d3ee" stroke-opacity="0.25" stroke-width="2"/>
+            <line x1="660" y1="440" x2="780" y2="600" stroke="#22d3ee" stroke-opacity="0.2" stroke-width="2"/>
+
+            <!-- שער הזמן המרכזי (פורטל) -->
+            <circle cx="500" cy="260" r="165" fill="url(#portalGlow)"/>
+            <circle cx="500" cy="260" r="135" fill="#040b16" stroke="#334155" stroke-width="14"/>
+            <circle cx="500" cy="260" r="120" fill="none" stroke="#22d3ee" stroke-width="4" stroke-dasharray="28 14" class="portal-ring-1"/>
+            <circle cx="500" cy="260" r="102" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="12 10" class="portal-ring-2"/>
+            <!-- מערבולת אנרגיה נעולה במרכז הפורטל -->
+            <circle cx="500" cy="260" r="88" fill="#082f49" opacity="0.65"/>
+            <path d="M475 245 L525 275 M525 245 L475 275" stroke="#ef4444" stroke-width="3" stroke-opacity="0.5"/>
+
+            <!-- מדף ספרים בצד שמאל של המעבדה -->
+            <g transform="translate(45, 165)">
+                <!-- גוף הכוננית -->
+                <polygon points="0,15 115,45 115,285 0,325" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+                <polygon points="10,95 108,115 108,125 10,107" fill="#334155"/>
+                <polygon points="10,185 108,195 108,205 10,197" fill="#334155"/>
+                <!-- ספרים רגילים על המדף -->
+                <polygon points="18,45 32,48 32,96 18,93" fill="#475569"/>
+                <polygon points="35,50 48,53 48,99 35,96" fill="#334155"/>
+                <polygon points="20,130 35,133 35,186 20,183" fill="#1e3a8a"/>
+                <polygon points="75,142 90,145 90,192 75,189" fill="#374151"/>
+
+                <!-- חפץ אינטראקטיבי 1: ספר ההיסטוריה על המדף (משתלב טבעי) -->
+                <g onclick="inspectObject('book')" class="scene-hotspot">
+                    <polygon points="50,132 72,136 72,190 50,186" fill="#7c2d12" stroke="#451a03" stroke-width="1.5"/>
+                    <line x1="55" y1="145" x2="67" y2="147" stroke="#d97706" stroke-width="1.8"/>
+                    <line x1="55" y1="153" x2="67" y2="155" stroke="#d97706" stroke-width="1.8"/>
+                    <circle cx="61" cy="170" r="3" fill="#b45309"/>
+                </g>
+            </g>
+
+            <!-- חפץ מבלבל חדר 1 (1): מסך מוניטור משני עם מספרים רצים -->
+            <g onclick="inspectDistraction('monitor')" class="scene-hotspot" transform="translate(230, 175)">
+                <polygon points="0,10 115,28 115,105 0,92" fill="#0f172a" stroke="#334155" stroke-width="2.5"/>
+                <polygon points="8,18 107,33 107,96 8,85" fill="#042f2e"/>
+                <text x="58" y="45" text-anchor="middle" fill="#2dd4bf" font-family="Rubik" font-size="11" font-weight="bold">LOG: 2026</text>
+                <text x="58" y="64" text-anchor="middle" fill="#5eead4" font-family="Rubik" font-size="11">TEST: 330 BCE</text>
+                <line x1="22" y1="76" x2="92" y2="83" stroke="#14b8a6" stroke-width="2" stroke-dasharray="6 4"/>
+            </g>
+
+            <!-- שולחן מעבדה בצד ימין שעליו מונח הפתק של הבוגד וספל הקפה -->
+            <g transform="translate(740, 320)">
+                <!-- רגלי השולחן -->
+                <polygon points="35,70 50,70 30,220 15,220" fill="#1e293b"/>
+                <polygon points="185,95 200,95 220,255 205,255" fill="#0f172a"/>
+                <!-- משטח השולחן בפרספקטיבה -->
+                <polygon points="0,55 150,25 235,75 85,115" fill="#334155" stroke="#64748b" stroke-width="2"/>
+                <polygon points="0,55 85,115 85,130 0,68" fill="#1e293b"/>
+                <polygon points="85,115 235,75 235,90 85,130" fill="#0f172a"/>
+
+                <!-- חפץ אינטראקטיבי 2: הפתק המקומט של הבוגד על השולחן -->
+                <g onclick="inspectObject('note')" class="scene-hotspot">
+                    <polygon points="85,62 138,52 155,75 100,88" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5"/>
+                    <line x1="98" y1="67" x2="132" y2="60" stroke="#475569" stroke-width="2"/>
+                    <line x1="104" y1="74" x2="138" y2="67" stroke="#475569" stroke-width="2"/>
+                    <line x1="110" y1="81" x2="130" y2="76" stroke="#dc2626" stroke-width="2"/>
+                </g>
+
+                <!-- חפץ מבלבל חדר 1 (2): ספל קפה חצי ריק על השולחן -->
+                <g onclick="inspectDistraction('coffee')" class="scene-hotspot" transform="translate(42, 46)">
+                    <ellipse cx="14" cy="22" rx="11" ry="4" fill="#0f172a" opacity="0.45"/>
+                    <path d="M5 4 H23 L21 21 C21 23 7 23 7 21 Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+                    <path d="M23 7 C29 7 29 16 22 16" fill="none" stroke="#cbd5e1" stroke-width="2.5"/>
+                    <ellipse cx="14" cy="4" rx="9" ry="3" fill="#451a03"/>
+                </g>
+
+                <!-- חפץ מבלבל חדר 1 (3): ארגז כלים מתכתי מתחת לשולחן -->
+                <g onclick="inspectDistraction('toolbox')" class="scene-hotspot" transform="translate(75, 165)">
+                    <polygon points="0,16 65,6 92,22 27,32" fill="#b91c1c" stroke="#7f1d1d" stroke-width="1.5"/>
+                    <polygon points="0,16 27,32 27,62 0,46" fill="#991b1b" stroke="#7f1d1d" stroke-width="1.5"/>
+                    <polygon points="27,32 92,22 92,52 27,62" fill="#7f1d1d" stroke="#450a0a" stroke-width="1.5"/>
+                    <path d="M35 12 L42 5 L62 15 L55 21" fill="none" stroke="#cbd5e1" stroke-width="2.5"/>
+                    <rect x="54" y="34" width="10" height="7" rx="1" fill="#94a3b8"/>
+                </g>
+            </g>
+
+            <!-- חפץ אינטראקטיבי 3: עמדת הבקרה המרכזית של מכונת הזמן -->
+            <g onclick="openConsoleModal()" class="scene-hotspot-cyan">
+                <!-- בסיס עמדת הבקרה -->
+                <polygon points="415,435 585,435 615,585 385,585" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
+                <polygon points="430,450 570,450 590,570 410,570" fill="#0f172a"/>
+                <!-- מסך העמדה האדום המהבהב -->
+                <polygon points="425,380 575,380 585,435 415,435" fill="#090d16" stroke="#ef4444" stroke-width="3"/>
+                <text x="500" y="405" text-anchor="middle" fill="#f87171" font-family="Rubik" font-weight="bold" font-size="14" class="blink-alert">🔒 נעול - הזן קוד</text>
+                <text x="500" y="423" text-anchor="middle" fill="#67e8f9" font-family="Heebo" font-size="11">לחץ להפעלת מכונת הזמן</text>
+                <!-- כפתורים קטנים מצוירים על הלוח -->
+                <rect x="455" y="468" width="90" height="55" rx="6" fill="#1e293b" stroke="#22d3ee" stroke-width="1.5"/>
+                <circle cx="475" cy="485" r="5" fill="#22d3ee"/><circle cx="500" cy="485" r="5" fill="#22d3ee"/><circle cx="525" cy="485" r="5" fill="#22d3ee"/>
+                <circle cx="475" cy="505" r="5" fill="#22d3ee"/><circle cx="500" cy="505" r="5" fill="#22d3ee"/><circle cx="525" cy="505" r="5" fill="#ef4444"/>
+            </g>
+        </svg>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- חדר 2: מערת המסתור של המכבים (סצנת גוף-ראשון מלאה)                   -->
+    <!-- ===================================================================== -->
+    <section id="scene-2" class="hidden relative w-full h-full room-wrapper" dir="ltr">
+        <svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" class="room-svg">
+            <defs>
+                <radialGradient id="caveWall" cx="50%" cy="40%" r="65%">
+                    <stop offset="0%" stop-color="#3b2f24"/>
+                    <stop offset="60%" stop-color="#221a13"/>
+                    <stop offset="100%" stop-color="#0f0b08"/>
+                </radialGradient>
+                <radialGradient id="torchLight" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.45"/>
+                    <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+                </radialGradient>
+            </defs>
+
+            <!-- קירות ורצפת המערה -->
+            <rect x="0" y="0" width="1000" height="600" fill="url(#caveWall)"/>
+            <!-- סלעים ותקרת מערה משוננת -->
+            <polygon points="0,0 1000,0 1000,110 860,75 720,105 500,65 290,100 140,70 0,115" fill="#140f0a"/>
+            <polygon points="0,600 0,460 220,440 780,440 1000,460 1000,600" fill="#1c150f"/>
+
+            <!-- פתח יציאה סלעי במרכז המערה -->
+            <path d="M415 445 V255 C415 190 585 190 585 255 V445 Z" fill="#0c0907" stroke="#574636" stroke-width="8"/>
+            <!-- 4 אבני רונות מעל הפתח שנדלקות לפי סדר הלחיצה על המגנים -->
+            <g id="cave-runes">
+                <circle id="rune-0" cx="452" cy="185" r="11" fill="#1c1917" stroke="#78716c" stroke-width="2.5"/>
+                <circle id="rune-1" cx="484" cy="176" r="11" fill="#1c1917" stroke="#78716c" stroke-width="2.5"/>
+                <circle id="rune-2" cx="516" cy="176" r="11" fill="#1c1917" stroke="#78716c" stroke-width="2.5"/>
+                <circle id="rune-3" cx="548" cy="185" r="11" fill="#1c1917" stroke="#78716c" stroke-width="2.5"/>
+            </g>
+
+            <!-- לפידים בוערים על קירות המערה -->
+            <circle cx="110" cy="210" r="120" fill="url(#torchLight)"/>
+            <g transform="translate(100, 185)">
+                <polygon points="6,35 16,35 14,85 8,85" fill="#451a03"/>
+                <path d="M11 0 C22 14 23 28 11 37 C-1 28 0 14 11 0 Z" fill="#f97316" class="flame"/>
+                <path d="M11 10 C17 19 17 28 11 34 C5 28 5 19 11 10 Z" fill="#fde047" class="flame"/>
+            </g>
+
+            <circle cx="890" cy="210" r="120" fill="url(#torchLight)"/>
+            <g transform="translate(880, 185)">
+                <polygon points="6,35 16,35 14,85 8,85" fill="#451a03"/>
+                <path d="M11 0 C22 14 23 28 11 37 C-1 28 0 14 11 0 Z" fill="#f97316" class="flame-delay"/>
+                <path d="M11 10 C17 19 17 28 11 34 C5 28 5 19 11 10 Z" fill="#fde047" class="flame-delay"/>
+            </g>
+
+            <!-- 4 המגנים תלויים ישירות על קירות הסלע (בסדר מעורבב!) -->
+            <!-- מגן 1 (שמאל למעלה): חרב - כמוכה -->
+            <g id="wall-shield-sword" onclick="clickWallShield('sword')" class="scene-hotspot" transform="translate(215, 165)">
+                <path d="M45 5 L85 20 V55 C85 82 45 105 45 105 C45 105 5 82 5 55 V20 Z" fill="#3f3f46" stroke="#f59e0b" stroke-width="3.5"/>
+                <path d="M45 18 L50 56 H40 Z" fill="#e2e8f0"/>
+                <rect x="31" y="56" width="28" height="5" rx="2" fill="#fbbf24"/>
+                <rect x="42" y="61" width="6" height="10" fill="#92400e"/>
+                <text x="45" y="88" text-anchor="middle" fill="#fde047" font-family="Frank Ruhl Libre" font-weight="900" font-size="16">כמוכה</text>
+            </g>
+
+            <!-- מגן 2 (שמאל למטה): לפיד - י' -->
+            <g id="wall-shield-torch" onclick="clickWallShield('torch')" class="scene-hotspot" transform="translate(295, 295)">
+                <path d="M45 5 L85 20 V55 C85 82 45 105 45 105 C45 105 5 82 5 55 V20 Z" fill="#3f3f46" stroke="#f59e0b" stroke-width="3.5"/>
+                <rect x="42" y="45" width="6" height="22" fill="#b45309"/>
+                <path d="M45 18 C54 28 55 39 45 46 C35 39 36 28 45 18 Z" fill="#f97316"/>
+                <path d="M45 26 C49 32 50 38 45 43 C40 38 41 32 45 26 Z" fill="#fde047"/>
+                <text x="45" y="88" text-anchor="middle" fill="#fde047" font-family="Frank Ruhl Libre" font-weight="900" font-size="19">י'</text>
+            </g>
+
+            <!-- מגן 3 (ימין למעלה): אריה - מי -->
+            <g id="wall-shield-lion" onclick="clickWallShield('lion')" class="scene-hotspot" transform="translate(695, 165)">
+                <path d="M45 5 L85 20 V55 C85 82 45 105 45 105 C45 105 5 82 5 55 V20 Z" fill="#3f3f46" stroke="#f59e0b" stroke-width="3.5"/>
+                <circle cx="45" cy="42" r="16" fill="#d97706"/>
+                <circle cx="45" cy="44" r="11" fill="#fbbf24"/>
+                <circle cx="41" cy="41" r="1.8" fill="#451a03"/><circle cx="49" cy="41" r="1.8" fill="#451a03"/>
+                <path d="M42 48 Q45 51 48 48" fill="none" stroke="#451a03" stroke-width="2" stroke-linecap="round"/>
+                <text x="45" y="88" text-anchor="middle" fill="#fde047" font-family="Frank Ruhl Libre" font-weight="900" font-size="18">מי</text>
+            </g>
+
+            <!-- מגן 4 (ימין למטה): מגן - באלים -->
+            <g id="wall-shield-shield" onclick="clickWallShield('shield')" class="scene-hotspot" transform="translate(615, 295)">
+                <path d="M45 5 L85 20 V55 C85 82 45 105 45 105 C45 105 5 82 5 55 V20 Z" fill="#3f3f46" stroke="#f59e0b" stroke-width="3.5"/>
+                <circle cx="45" cy="43" r="14" fill="none" stroke="#fde047" stroke-width="2.5"/>
+                <polygon points="45,32 54,49 36,49" fill="none" stroke="#fbbf24" stroke-width="2"/>
+                <polygon points="45,54 54,37 36,37" fill="none" stroke="#fbbf24" stroke-width="2"/>
+                <text x="45" y="88" text-anchor="middle" fill="#fde047" font-family="Frank Ruhl Libre" font-weight="900" font-size="16">באלים</text>
+            </g>
+
+            <!-- חפץ מבלבל חדר 2 (1): חריטה על סלע בצד שמאל ("מודיעין") -->
+            <g onclick="inspectDistraction('carving')" class="scene-hotspot" transform="translate(55, 325)">
+                <polygon points="10,15 115,0 130,85 5,95" fill="#292524" stroke="#44403c" stroke-width="2"/>
+                <text x="68" y="45" text-anchor="middle" fill="#a8a29e" font-family="Frank Ruhl Libre" font-weight="bold" font-size="18">מודיעין</text>
+                <line x1="28" y1="60" x2="105" y2="55" stroke="#57534e" stroke-width="2"/>
+                <line x1="35" y1="72" x2="95" y2="68" stroke="#57534e" stroke-width="2"/>
+            </g>
+
+            <!-- חפץ מבלבל חדר 2 (2): כד חרס גדול בפינה הימנית -->
+            <g onclick="inspectDistraction('amphora')" class="scene-hotspot" transform="translate(825, 365)">
+                <ellipse cx="45" cy="118" rx="34" ry="9" fill="#0c0a09" opacity="0.5"/>
+                <path d="M32 10 H58 V20 H53 V28 C72 36 78 58 76 82 C74 104 60 116 45 116 C30 116 16 104 14 82 C12 58 18 36 37 28 V20 H32 Z" fill="#9a3412" stroke="#431407" stroke-width="2.5"/>
+                <path d="M22 36 C8 38 8 62 18 66" fill="none" stroke="#7c2d12" stroke-width="4.5" stroke-linecap="round"/>
+                <path d="M68 36 C82 38 82 62 72 66" fill="none" stroke="#7c2d12" stroke-width="4.5" stroke-linecap="round"/>
+                <path d="M20 62 Q45 70 70 62" fill="none" stroke="#fdba74" stroke-width="2" opacity="0.6"/>
+            </g>
+
+            <!-- חפץ מבלבל חדר 2 (3): קסדה יוונית מונחת על רצפת המערה -->
+            <g onclick="inspectDistraction('helmet')" class="scene-hotspot" transform="translate(185, 485)">
+                <ellipse cx="36" cy="44" rx="32" ry="8" fill="#0c0a09" opacity="0.5"/>
+                <path d="M12 36 C12 12 60 12 60 36 L56 44 H44 L40 34 H32 L28 44 H16 Z" fill="#b45309" stroke="#78350f" stroke-width="2"/>
+                <path d="M24 6 Q36 -4 48 6 L44 15 H28 Z" fill="#dc2626"/>
+            </g>
+
+            <!-- שולחן סלע במרכז התחתון שעליו מונחת המגילה -->
+            <g transform="translate(380, 465)">
+                <ellipse cx="120" cy="65" rx="135" ry="42" fill="#292524" stroke="#57534e" stroke-width="3"/>
+                <path d="M-15 65 V125 C-15 150 255 150 255 125 V65" fill="#1c1917"/>
+                
+                <!-- חפץ אינטראקטיבי: מגילת המכבים הפרושה על הסלע -->
+                <g onclick="inspectObject('scroll')" class="scene-hotspot">
+                    <path d="M60 45 Q120 35 180 45 L175 80 Q120 70 65 80 Z" fill="#f5e6c8" stroke="#92400e" stroke-width="2"/>
+                    <ellipse cx="62" cy="62" rx="6" ry="18" fill="#d9ba82" stroke="#78350f" stroke-width="2"/>
+                    <ellipse cx="178" cy="62" rx="6" ry="18" fill="#d9ba82" stroke="#78350f" stroke-width="2"/>
+                    <line x1="82" y1="56" x2="158" y2="56" stroke="#78350f" stroke-width="2.5" stroke-linecap="round"/>
+                    <line x1="86" y1="65" x2="152" y2="65" stroke="#78350f" stroke-width="2.5" stroke-linecap="round"/>
+                </g>
+            </g>
+        </svg>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- חדר 3: חצר בית המקדש – מחסום החיילים היוונים (סצנת גוף-ראשון מלאה)    -->
+    <!-- ===================================================================== -->
+    <section id="scene-3" class="hidden relative w-full h-full room-wrapper" dir="ltr">
+        <svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" class="room-svg">
+            <defs>
+                <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#050a1f"/>
+                    <stop offset="100%" stop-color="#172554"/>
+                </linearGradient>
+                <linearGradient id="jerusalemStone" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#78716c"/>
+                    <stop offset="50%" stop-color="#a8a29e"/>
+                    <stop offset="100%" stop-color="#57534e"/>
+                </linearGradient>
+            </defs>
+
+            <!-- שמי לילה מעל חצר המקדש -->
+            <rect x="0" y="0" width="1000" height="450" fill="url(#nightSky)"/>
+            <circle cx="190" cy="85" r="2" fill="#fff"/><circle cx="310" cy="55" r="2.5" fill="#fde047"/>
+            <circle cx="710" cy="70" r="2" fill="#fff"/><circle cx="830" cy="110" r="2" fill="#fde047"/>
+
+            <!-- רצפת אבן ירושלמית -->
+            <polygon points="0,445 1000,445 1000,600 0,600" fill="#44403c"/>
+            <line x1="0" y1="495" x2="1000" y2="495" stroke="#292524" stroke-width="2"/>
+            <line x1="0" y1="550" x2="1000" y2="550" stroke="#292524" stroke-width="2"/>
+            <line x1="250" y1="445" x2="160" y2="600" stroke="#292524" stroke-width="2"/>
+            <line x1="500" y1="445" x2="500" y2="600" stroke="#292524" stroke-width="2"/>
+            <line x1="750" y1="445" x2="840" y2="600" stroke="#292524" stroke-width="2"/>
+
+            <!-- עמודי שיש ענקיים משמאל ומימין -->
+            <rect x="90" y="70" width="75" height="380" fill="url(#jerusalemStone)" stroke="#44403c" stroke-width="3"/>
+            <rect x="75" y="55" width="105" height="22" rx="4" fill="#d6d3d1"/>
+            <rect x="75" y="435" width="105" height="22" rx="4" fill="#a8a29e"/>
+
+            <rect x="835" y="70" width="75" height="380" fill="url(#jerusalemStone)" stroke="#44403c" stroke-width="3"/>
+            <rect x="820" y="55" width="105" height="22" rx="4" fill="#d6d3d1"/>
+            <rect x="820" y="435" width="105" height="22" rx="4" fill="#a8a29e"/>
+
+            <!-- צלליות חניתות של שומרים יוונים ברקע -->
+            <g opacity="0.45">
+                <line x1="230" y1="180" x2="230" y2="445" stroke="#0f172a" stroke-width="5"/>
+                <polygon points="230,155 222,185 238,185" fill="#0f172a"/>
+                <line x1="770" y1="180" x2="770" y2="445" stroke="#0f172a" stroke-width="5"/>
+                <polygon points="770,155 762,185 778,185" fill="#0f172a"/>
+            </g>
+
+            <!-- שער האבן המרכזי הנעול -->
+            <g transform="translate(345, 115)">
+                <!-- מסגרת אבן מסיבית -->
+                <rect x="0" y="0" width="310" height="335" rx="12" fill="#57534e" stroke="#292524" stroke-width="5"/>
+                <!-- דלתות אבן כפולות -->
+                <rect x="25" y="25" width="128" height="305" fill="#78716c" stroke="#292524" stroke-width="3"/>
+                <rect x="157" y="25" width="128" height="305" fill="#78716c" stroke="#292524" stroke-width="3"/>
+
+                <!-- חפץ אינטראקטיבי 1: מנעול הסביבון המוזהב במרכז השער -->
+                <g onclick="openDreidelModal()" class="scene-hotspot">
+                    <circle cx="155" cy="175" r="56" fill="#292524" stroke="#fbbf24" stroke-width="4.5"/>
+                    <!-- סביבון מוזהב חרוט -->
+                    <rect x="149" y="130" width="12" height="16" rx="2" fill="#f59e0b"/>
+                    <rect x="128" y="146" width="54" height="38" rx="4" fill="#d97706" stroke="#fef08a" stroke-width="2"/>
+                    <polygon points="128,184 182,184 155,212" fill="#b45309" stroke="#fef08a" stroke-width="2"/>
+                    <text x="155" y="171" text-anchor="middle" fill="#fef08a" font-family="Frank Ruhl Libre" font-weight="bold" font-size="14">נ ג ה פ</text>
+                </g>
+            </g>
+
+            <!-- חפץ אינטראקטיבי 2: לוח חריטות עתיק נשען על העמוד השמאלי -->
+            <g onclick="inspectObject('tablet')" class="scene-hotspot" transform="translate(155, 345)">
+                <polygon points="15,0 85,5 95,115 5,110" fill="#57534e" stroke="#d6d3d1" stroke-width="2.5"/>
+                <text x="50" y="38" text-anchor="middle" fill="#fbbf24" font-family="Frank Ruhl Libre" font-weight="bold" font-size="15">נ • ג</text>
+                <text x="50" y="64" text-anchor="middle" fill="#fbbf24" font-family="Frank Ruhl Libre" font-weight="bold" font-size="15">ה • פ</text>
+                <line x1="25" y1="82" x2="75" y2="84" stroke="#a8a29e" stroke-width="2"/>
+                <line x1="25" y1="94" x2="65" y2="96" stroke="#a8a29e" stroke-width="2"/>
+            </g>
+
+            <!-- חפץ מבלבל חדר 3 (1): לפיד קיר בוער על העמוד השמאלי -->
+            <g onclick="inspectDistraction('walltorch')" class="scene-hotspot" transform="translate(115, 175)">
+                <rect x="6" y="34" width="12" height="6" fill="#44403c"/>
+                <polygon points="8,40 16,40 14,85 10,85" fill="#78350f"/>
+                <path d="M12 0 C22 14 23 26 12 34 C1 26 2 14 12 0 Z" fill="#f97316" class="flame"/>
+                <path d="M12 9 C17 18 17 26 12 31 C7 26 7 18 12 9 Z" fill="#fde047" class="flame"/>
+            </g>
+
+            <!-- חפץ מבלבל חדר 3 (2): חנית ומגן יווני נשענים על העמוד הימני -->
+            <g onclick="inspectDistraction('greekgear')" class="scene-hotspot" transform="translate(765, 290)">
+                <line x1="58" y1="0" x2="46" y2="165" stroke="#78350f" stroke-width="5"/>
+                <polygon points="59,-14 53,4 64,4" fill="#cbd5e1"/>
+                <ellipse cx="42" cy="112" rx="34" ry="44" fill="#92400e" stroke="#fbbf24" stroke-width="4"/>
+                <ellipse cx="42" cy="112" rx="22" ry="30" fill="#78350f" stroke="#d97706" stroke-width="2"/>
+            </g>
+
+            <!-- חפץ מבלבל חדר 3 (3): שבר עמוד שיש עתיק על רצפת החצר -->
+            <g onclick="inspectDistraction('pillar')" class="scene-hotspot" transform="translate(220, 495)">
+                <ellipse cx="55" cy="46" rx="58" ry="12" fill="#1c1917" opacity="0.55"/>
+                <polygon points="10,20 95,12 102,42 15,50" fill="#a8a29e" stroke="#57534e" stroke-width="2"/>
+                <ellipse cx="12" cy="35" rx="8" ry="15" fill="#d6d3d1" stroke="#57534e" stroke-width="2"/>
+                <line x1="32" y1="22" x2="88" y2="17" stroke="#78716c" stroke-width="2"/>
+                <line x1="34" y1="33" x2="90" y2="28" stroke="#78716c" stroke-width="2"/>
+            </g>
+        </svg>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- חדר 4: גנזך הכהן הגדול (סצנת גוף-ראשון מלאה)                         -->
+    <!-- ===================================================================== -->
+    <section id="scene-4" class="hidden relative w-full h-full room-wrapper" dir="ltr">
+        <svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" class="room-svg">
+            <defs>
+                <radialGradient id="sanctuaryBg" cx="50%" cy="35%" r="65%">
+                    <stop offset="0%" stop-color="#3b1d54"/>
+                    <stop offset="60%" stop-color="#1e1035"/>
+                    <stop offset="100%" stop-color="#0d061a"/>
+                </radialGradient>
+                <linearGradient id="divineBeam" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#fef08a" stop-opacity="0.35"/>
+                    <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+                </linearGradient>
+            </defs>
+
+            <!-- רקע ההיכל המלכותי -->
+            <rect x="0" y="0" width="1000" height="600" fill="url(#sanctuaryBg)"/>
+            <!-- אלומת אור מלמעלה אל התיבה -->
+            <polygon points="390,0 610,0 730,520 270,520" fill="url(#divineBeam)"/>
+
+            <!-- פרוכות ארגמן ותכלת עם עיטורי זהב בצדדים -->
+            <path d="M0 0 H220 Q180 280 230 560 H0 Z" fill="#7f1d1d" stroke="#fbbf24" stroke-width="4"/>
+            <path d="M1000 0 H780 Q820 280 770 560 H1000 Z" fill="#1e3a8a" stroke="#fbbf24" stroke-width="4"/>
+
+            <!-- רצפת שיש מלכותית -->
+            <polygon points="0,470 1000,470 1000,600 0,600" fill="#1e1b4b"/>
+            <polygon points="290,470 710,470 760,540 240,540" fill="#312e81" stroke="#fbbf24" stroke-width="2"/>
+
+            <!-- התרעת מתח בחלק העליון של הסצנה (אנטיוכוס דופק מבחוץ) -->
+            <g transform="translate(500, 92)">
+                <rect x="-210" y="-18" width="420" height="34" rx="17" fill="#7f1d1d" fill-opacity="0.85" stroke="#ef4444" stroke-width="2"/>
+                <text x="0" y="4" text-anchor="middle" fill="#fecaca" font-family="Heebo" font-weight="bold" font-size="14" class="blink-alert">
+                    🚨 אנטיוכוס והצבא שלו דופקים על השער מבחוץ! פתחו את התיבה!
+                </text>
+            </g>
+
+            <!-- חפץ אינטראקטיבי מרכזי: תיבת האבן והזהב של הכהן הגדול -->
+            <g onclick="openChestModal()" class="scene-hotspot" transform="translate(345, 255)">
+                <!-- גוף התיבה -->
+                <rect x="20" y="75" width="270" height="145" rx="10" fill="#44403c" stroke="#fbbf24" stroke-width="4.5"/>
+                <rect x="38" y="92" width="234" height="110" rx="6" fill="#292524" stroke="#d97706" stroke-width="2"/>
+                <!-- מכסה התיבה -->
+                <path d="M10 75 L35 30 H275 L300 75 Z" fill="#57534e" stroke="#fde047" stroke-width="4"/>
+
+                <!-- חריטת מנורת 7 הקנים בחזית התיבה -->
+                <g transform="translate(105, 102) scale(0.72)">
+                    <polygon points="45,92 95,92 85,84 55,84" fill="#f59e0b"/>
+                    <rect x="67" y="25" width="6" height="60" fill="#fbbf24"/>
+                    <path d="M52 25 V42 C52 52 88 52 88 42 V25" fill="none" stroke="#fbbf24" stroke-width="4.5" stroke-linecap="round"/>
+                    <path d="M36 25 V48 C36 64 104 64 104 48 V25" fill="none" stroke="#fbbf24" stroke-width="4.5" stroke-linecap="round"/>
+                    <path d="M20 25 V54 C20 76 120 76 120 54 V25" fill="none" stroke="#fbbf24" stroke-width="4.5" stroke-linecap="round"/>
+                    <circle cx="20" cy="18" r="4" fill="#fef08a"/><circle cx="36" cy="18" r="4" fill="#fef08a"/>
+                    <circle cx="52" cy="18" r="4" fill="#fef08a"/><circle cx="70" cy="18" r="4.5" fill="#fef08a"/>
+                    <circle cx="88" cy="18" r="4" fill="#fef08a"/><circle cx="104" cy="18" r="4" fill="#fef08a"/>
+                    <circle cx="120" cy="18" r="4" fill="#fef08a"/>
+                </g>
+
+                <!-- מנעול חותם הכהן הגדול במרכז מכסה התיבה -->
+                <circle cx="155" cy="75" r="24" fill="#991b1b" stroke="#fde047" stroke-width="3.5"/>
+                <text x="155" y="81" text-anchor="middle" fill="#fef08a" font-family="Rubik" font-weight="bold" font-size="14">🔒</text>
+            </g>
+
+            <!-- חפץ מבלבל חדר 4 (1): צרור מפתחות חלודים תלוי על הקיר -->
+            <g onclick="inspectDistraction('keys')" class="scene-hotspot" transform="translate(260, 215)">
+                <circle cx="20" cy="8" r="4" fill="#78716c"/>
+                <circle cx="20" cy="20" r="11" fill="none" stroke="#a8a29e" stroke-width="3"/>
+                <line x1="16" y1="30" x2="10" y2="62" stroke="#78716c" stroke-width="3"/>
+                <rect x="6" y="54" width="6" height="4" fill="#78716c"/>
+                <line x1="24" y1="30" x2="30" y2="66" stroke="#92400e" stroke-width="3"/>
+                <rect x="29" y="57" width="6" height="5" fill="#92400e"/>
+            </g>
+
+            <!-- חפץ מבלבל חדר 4 (2): מעמד קטורת / מחתה מוזהבת -->
+            <g onclick="inspectDistraction('incense')" class="scene-hotspot" transform="translate(725, 360)">
+                <ellipse cx="32" cy="115" rx="24" ry="7" fill="#090d16" opacity="0.6"/>
+                <polygon points="16,114 48,114 38,98 26,98" fill="#d97706"/>
+                <rect x="29" y="42" width="6" height="58" fill="#fbbf24"/>
+                <path d="M12 32 H52 L45 46 H19 Z" fill="#f59e0b" stroke="#fef08a" stroke-width="1.5"/>
+                <path d="M26 24 Q20 14 28 6" fill="none" stroke="#e2e8f0" stroke-width="2" opacity="0.45"/>
+                <path d="M38 22 Q44 12 36 4" fill="none" stroke="#e2e8f0" stroke-width="2" opacity="0.45"/>
+            </g>
+
+            <!-- חפץ מבלבל חדר 4 (3): סדק באבן ליד השער שדרכו שומעים את אנטיוכוס -->
+            <g onclick="inspectDistraction('crack')" class="scene-hotspot" transform="translate(675, 195)">
+                <rect x="0" y="0" width="65" height="95" fill="transparent"/>
+                <polyline points="32,4 22,26 38,44 24,68 35,90" fill="none" stroke="#090d16" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <polyline points="38,44 50,52" fill="none" stroke="#090d16" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+        </svg>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- מסך 5: ניצחון – הצלת חג החנוכה!                                       -->
+    <!-- ===================================================================== -->
+    <section id="scene-5" class="hidden relative w-full h-full flex justify-center p-4 overflow-y-auto bg-[radial-gradient(circle_at_50%_35%,#451a03_0%,#1e1035_55%,#05070e_100%)]">
+        <div class="relative z-10 my-auto max-w-2xl w-full bg-slate-950/90 backdrop-blur-xl border-2 border-amber-400 rounded-3xl p-6 sm:p-10 text-center shadow-[0_0_70px_rgba(251,191,36,0.45)]">
+            <div class="inline-block bg-emerald-500/20 border border-emerald-400 text-emerald-300 text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full mb-4">
+                ✨ ההיסטוריה ניצלה! ✨
+            </div>
+
+            <h1 class="font-display font-black text-3xl sm:text-5xl text-transparent bg-clip-text bg-gradient-to-l from-amber-200 via-yellow-300 to-amber-500 mb-4">
+                השגתם את פך השמן!
+            </h1>
+
+            <!-- איור פך השמן החתום -->
+            <div class="my-5 flex justify-center">
+                <div class="w-36 h-36 rounded-full bg-amber-500/15 border-2 border-amber-400 flex items-center justify-center shadow-[0_0_40px_rgba(251,191,36,0.5)]">
+                    <svg viewBox="0 0 80 80" class="w-28 h-28 float-slow">
+                        <path d="M32 12 H48 V18 H45 V24 C56 28 60 38 60 50 C60 63 51 70 40 70 C29 70 20 63 20 50 C20 38 24 28 35 24 V18 H32 Z" fill="#f59e0b" stroke="#fef08a" stroke-width="2.5"/>
+                        <path d="M56 32 C66 32 68 46 58 49" fill="none" stroke="#f59e0b" stroke-width="4.5" stroke-linecap="round"/>
+                        <circle cx="40" cy="48" r="10" fill="#991b1b" stroke="#fde047" stroke-width="2"/>
+                        <polygon points="40,41 45,51 35,51" fill="none" stroke="#fef08a" stroke-width="1.5"/>
+                        <polygon points="40,54 45,44 35,44" fill="none" stroke="#fef08a" stroke-width="1.5"/>
+                    </svg>
+                </div>
+            </div>
+
+            <p class="text-slate-200 text-base sm:text-lg leading-relaxed mb-6">
+                חילצתם את פך השמן החתום בחותם הכהן הגדול רגע לפני שאנטיוכוס פרץ לגנזך! המכבים ידליקו את המנורה, הנס יאיר 8 ימים, וחג החנוכה ימשיך להתקיים לנצח!
+            </p>
+
+            <div class="inline-flex items-center gap-3 bg-slate-900 border border-amber-500/40 rounded-2xl px-6 py-3 mb-7">
+                <span class="text-2xl">⏱️</span>
+                <div class="text-right">
+                    <div class="text-xs text-slate-400">זמן שנותר על השעון:</div>
+                    <div id="victory-time" class="font-display font-black text-2xl text-emerald-400" dir="ltr">15:00</div>
+                </div>
+            </div>
+
+            <div>
+                <button onclick="resetGame()" class="bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-slate-950 font-display font-black text-lg px-8 py-3.5 rounded-2xl shadow-lg transition transform hover:scale-105">
+                    🔄 שחקו שוב
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- מסך 6: הפסד (נגמר הזמן)                                              -->
+    <!-- ===================================================================== -->
+    <section id="scene-6" class="hidden relative w-full h-full flex justify-center p-4 overflow-y-auto bg-slate-950">
+        <div class="my-auto max-w-xl w-full bg-slate-900 border-2 border-red-500/70 rounded-3xl p-8 text-center shadow-2xl">
+            <div class="text-6xl mb-4">⏳💔</div>
+            <h1 class="font-display font-black text-3xl sm:text-4xl text-red-400 mb-4">
+                הזמן נגמר! אנטיוכוס הקדים אתכם...
+            </h1>
+            <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-8">
+                צבא אנטיוכוס הגיע ראשון אל פך השמן. חזרו שוב בזמן ואל תתנו להיסטוריה להימחק!
+            </p>
+            <button onclick="resetGame()" class="bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-500 hover:to-amber-500 text-white font-display font-black text-lg px-8 py-4 rounded-2xl shadow-lg transition">
+                נסו שוב להציל את החג 🚀
+            </button>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- מודאל התקרבות (Zoom-In) לחפצים ולמנעולים בחדר                         -->
+    <!-- ===================================================================== -->
+    <div id="zoom-overlay" onclick="closeZoomOnBackdrop(event)" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div id="zoom-box" class="relative w-full max-w-lg rounded-3xl p-6 sm:p-8 transition-all">
+            <button onclick="closeZoom()" aria-label="סגור" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-black/35 hover:bg-black/60 text-current flex items-center justify-center font-bold text-lg transition">
+                ✕
+            </button>
+            <div id="zoom-content"></div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- מנוע המשחק, האנימציות והסאונד (JavaScript)                            -->
+    <!-- ===================================================================== -->
+    <script>
+        // משתני מצב המשחק
+        let stage = 0;
+        let secondsLeft = 5 * 60;
+        let timerId = null;
+        let knockInterval = null;
+        let isMuted = false;
+        let gameOver = false;
+
+        // מצב חדר 1 וחדר 2
+        let r1Input = [];
+        let shieldSequence = [];
+        const targetSequence = ['lion', 'sword', 'shield', 'torch'];
+
+        // כותרות החדרים לסרגל העליון
+        const roomTitles = {
+            1: "מעבדת המסע בזמן",
+            2: "מערת המסתור של המכבים",
+            3: "חצר בית המקדש",
+            4: "גנזך הכהן הגדול"
+        };
+
+        const hints = {
+            1: "לחצו על הפתק שעל השולחן ועל ספר ההיסטוריה שעל המדף. חברו יחד את שנת טיהור המקדש (3 ספרות) ומיד אחריה את מספר ימי החנוכה (ספרה אחת), ואז לחצו על מסך מכונת הזמן כדי להקיש את הקוד.",
+            2: "לחצו על המגילה שעל סלע המערה. סדרו את ארבעת המגנים על הקיר לפי הפסוק 'מי כמוכה באלים י'' (יוצר את ראשי התיבות מ-כ-ב-י).",
+            3: "לחצו על לוח החריטות שליד העמוד השמאלי כדי לראות את ערך הגימטריה של נ, ג, ה, פ. חברו את ארבעת המספרים ולחצו על מנעול הסביבון שבשער.",
+            4: "לחצו על תיבת האבן במרכז ההיכל. הכפילו את מספר קני המנורה (7) במספר ימי הנס (8), והוסיפו 1 עבור השמש."
+        };
+
+        // חפצים מבלבלים (הסחות דעת אינטראקטיביות בכל חדר)
+        const distractions = {
+            // חדר 1
+            coffee: {
+                icon: "☕",
+                title: "ספל קפה על השולחן",
+                text: "ספל קפה חצי ריק... נראה שהנוסע בזמן הבוגד מיהר מאוד לצאת מכאן."
+            },
+            monitor: {
+                icon: "📟",
+                title: "מוניטור כיול משני",
+                text: "יומן קפיצות קודמות: שנת 2026, שנת 330 לפנה״ס. נראה שאלו רק ניסויי כיול ישנים."
+            },
+            toolbox: {
+                icon: "🧰",
+                title: "ארגז כלים מתכתי",
+                text: "מפתחות ברגים וכבלים. שום דבר שיעזור לפתוח נעילה דיגיטלית."
+            },
+            // חדר 2
+            amphora: {
+                icon: "🏺",
+                title: "כד חרס גדול",
+                text: "כד מלא במים וצידה לדרך עבור הלוחמים בהרי מודיעין. אין כאן שום רמז."
+            },
+            carving: {
+                icon: "🪨",
+                title: "חריטה באבן",
+                text: "חריטה ישנה באבן: 'כאן החל המרד'. לא נראה שזה קשור למנעול."
+            },
+            helmet: {
+                icon: "🪖",
+                title: "קסדה יוונית",
+                text: "קסדה יוונית שלקחו המכבים שלל בקרב האחרון."
+            },
+            // חדר 3
+            greekgear: {
+                icon: "🛡️",
+                title: "חנית ומגן יווני",
+                text: "ציוד של אחד השומרים היוונים. עדיף לא לגעת כדי לא לעשות רעש!"
+            },
+            pillar: {
+                icon: "🏛️",
+                title: "שבר עמוד שיש",
+                text: "שרידים מהקרבות בחצר המקדש. אין עליו מספרים."
+            },
+            walltorch: {
+                icon: "🔥",
+                title: "לפיד קיר בוער",
+                text: "לפיד שמאיר את החצר בלילה. חם מדי מכדי לגעת בו."
+            },
+            // חדר 4
+            keys: {
+                icon: "🗝️",
+                title: "צרור מפתחות חלודים",
+                text: "מפתחות ישנים שלא מתאימים לתיבת האבן – התיבה נפתחת רק באמצעות קוד מספרי."
+            },
+            incense: {
+                icon: "⚱️",
+                title: "מחתת קטורת מוזהבת",
+                text: "כלי קודש של הכהן הגדול, אבל פך השמן לא נמצא כאן."
+            },
+            crack: {
+                icon: "👂",
+                title: "סדק באבן ליד השער",
+                text: "מבעד לסדק שומעים את צעדי החיילים של אנטיוכוס מתקרבים! מהר, אין זמן!"
+            }
+        };
+
+        // מערכת סאונד סינתטית (Web Audio API - ללא קבצים חיצוניים)
+        const AudioEngine = {
+            ctx: null,
+            init() {
+                if (!this.ctx) {
+                    this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (this.ctx.state === 'suspended') this.ctx.resume();
+            },
+            play(type) {
+                if (isMuted) return;
+                try {
+                    this.init();
+                    const now = this.ctx.currentTime;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+
+                    if (type === 'click') {
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(620, now);
+                        osc.frequency.exponentialRampToValueAtTime(300, now + 0.06);
+                        gain.gain.setValueAtTime(0.12, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+                        osc.start(now); osc.stop(now + 0.06);
+                    } else if (type === 'paper') {
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(240, now);
+                        osc.frequency.linearRampToValueAtTime(420, now + 0.12);
+                        gain.gain.setValueAtTime(0.1, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+                        osc.start(now); osc.stop(now + 0.12);
+                    } else if (type === 'error') {
+                        osc.type = 'sawtooth';
+                        osc.frequency.setValueAtTime(150, now);
+                        osc.frequency.linearRampToValueAtTime(110, now + 0.28);
+                        gain.gain.setValueAtTime(0.15, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+                        osc.start(now); osc.stop(now + 0.28);
+                    } else if (type === 'unlock') {
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(523.25, now); // C5
+                        osc.frequency.setValueAtTime(659.25, now + 0.1); // E5
+                        osc.frequency.setValueAtTime(783.99, now + 0.2); // G5
+                        osc.frequency.setValueAtTime(1046.5, now + 0.3); // C6
+                        gain.gain.setValueAtTime(0.18, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+                        osc.start(now); osc.stop(now + 0.55);
+                    }
+                } catch (e) {}
+            }
+        };
+
+        function toggleMute() {
+            isMuted = !isMuted;
+            document.getElementById('mute-btn').textContent = isMuted ? '🔇' : '🔊';
+        }
+
+        // התחלת המשחק
+        function startGame() {
+            AudioEngine.play('unlock');
+            gameOver = false;
+            r1Input = [];
+            resetWallShields();
+            secondsLeft = 5 * 60;
+            updateClockUI();
+            switchScene(1);
+            clearInterval(timerId);
+            timerId = setInterval(() => {
+                secondsLeft--;
+                updateClockUI();
+                if (secondsLeft <= 0) {
+                    gameOver = true;
+                    clearInterval(timerId);
+                    closeZoom();
+                    switchScene(6);
+                }
+            }, 1000);
+        }
+
+        function updateClockUI() {
+            const m = Math.floor(Math.max(0, secondsLeft) / 60);
+            const s = Math.max(0, secondsLeft) % 60;
+            const str = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+            const el = document.getElementById('hud-timer');
+            const pill = document.getElementById('hud-timer-pill');
+            el.textContent = str;
+            if (secondsLeft <= 60) {
+                el.classList.replace('text-cyan-300', 'text-red-400');
+                el.classList.add('blink-alert');
+                pill.classList.replace('border-cyan-500/40', 'border-red-500');
+            } else {
+                el.classList.replace('text-red-400', 'text-cyan-300');
+                el.classList.remove('blink-alert');
+                pill.classList.replace('border-red-500', 'border-cyan-500/40');
+            }
+        }
+
+        function switchScene(num) {
+            stage = num;
+            for (let i = 0; i <= 6; i++) {
+                document.getElementById(`scene-${i}`).classList.add('hidden');
+            }
+            const hud = document.getElementById('hud-bar');
+            const tipBar = document.getElementById('hud-tip-bar');
+            clearInterval(knockInterval);
+
+            if (num >= 1 && num <= 4) {
+                hud.classList.remove('hidden');
+                tipBar.classList.remove('hidden');
+                document.getElementById('hud-stage-badge').textContent = `${num}/4`;
+                document.getElementById('hud-room-title').textContent = roomTitles[num];
+                const sc = document.getElementById(`scene-${num}`);
+                sc.classList.remove('hidden');
+                sc.scrollLeft = (sc.scrollWidth - sc.clientWidth) / 2;
+                sc.classList.add('warp-effect');
+                setTimeout(() => sc.classList.remove('warp-effect'), 850);
+
+                // בחדר 4: רעידות קלות מדי פעם שמדמות את הדפיקות של אנטיוכוס על השער
+                if (num === 4) {
+                    knockInterval = setInterval(() => {
+                        sc.classList.remove('antiochus-knock');
+                        void sc.offsetWidth;
+                        sc.classList.add('antiochus-knock');
+                    }, 4500);
+                }
+            } else {
+                hud.classList.add('hidden');
+                tipBar.classList.add('hidden');
+                document.getElementById(`scene-${num}`).classList.remove('hidden');
+                if (num === 5) {
+                    document.getElementById('victory-time').textContent = document.getElementById('hud-timer').textContent;
+                }
+            }
+        }
+
+        // פתיחת חפצים מתוך הסצנה בהגדלה (פתק, ספר, מגילה, לוח אבן)
+        function inspectObject(key) {
+            AudioEngine.play('paper');
+            const box = document.getElementById('zoom-box');
+            const content = document.getElementById('zoom-content');
+
+            if (key === 'note') {
+                box.className = "relative w-full max-w-lg rounded-3xl p-6 sm:p-8 bg-amber-50 text-slate-900 border-4 border-amber-400 shadow-2xl";
+                content.innerHTML = `
+                    <div class="text-center">
+                        <span class="inline-block bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-full mb-3">הפתק שעל שולחן המעבדה</span>
+                        <h3 class="font-display font-black text-2xl mb-4">הודעת הנוסע בזמן הבוגד</h3>
+                        <div class="bg-yellow-100 border-2 border-dashed border-amber-500 rounded-2xl p-5 text-right text-lg leading-relaxed font-semibold text-slate-800">
+                            "נעלתי את מכונת הזמן! הקוד בן 4 הספרות הוא: <span class="text-red-700 font-black">השנה שבה המכבים טיהרו את בית המקדש (לפנה"ס)</span>, ומיד אחריה <span class="text-blue-800 font-black">מספר ימי החג שבהם דלקה המנורה</span>."
+                        </div>
+                    </div>`;
+            } else if (key === 'book') {
+                box.className = "relative w-full max-w-lg rounded-3xl p-6 sm:p-8 bg-amber-950 text-amber-100 border-4 border-amber-500 shadow-2xl";
+                content.innerHTML = `
+                    <div class="text-center">
+                        <span class="inline-block bg-amber-500 text-slate-950 text-xs font-bold px-3 py-1 rounded-full mb-3">ספר היסטוריה • פרק ז'</span>
+                        <h3 class="font-ancient font-black text-3xl text-amber-300 mb-4">מרד החשמונאים</h3>
+                        <div class="bg-amber-900/60 border border-amber-500/40 rounded-2xl p-5 text-right text-lg leading-relaxed">
+                            "מרד החשמונאים: בשנת <span class="text-yellow-300 font-black text-2xl underline">164 לפנה"ס</span> שחררו המכבים את ירושלים וטיהרו את בית המקדש."
+                        </div>
+                    </div>`;
+            } else if (key === 'scroll') {
+                box.className = "relative w-full max-w-lg rounded-3xl p-6 sm:p-8 parchment-bg text-stone-950 border-4 border-amber-900";
+                content.innerHTML = `
+                    <div class="text-center">
+                        <span class="inline-block bg-amber-900 text-amber-100 text-xs font-bold px-3 py-1 rounded-full mb-3">מגילת המכבים</span>
+                        <h3 class="font-ancient font-black text-3xl text-amber-950 mb-4">קריאת הקרב</h3>
+                        <div class="bg-amber-100/75 border-2 border-amber-800/40 rounded-2xl p-5 font-ancient text-2xl font-bold leading-relaxed text-stone-900">
+                            "סדרו את ארבעת הסמלים לפי סדר קריאת הקרב שלנו, שיוצרת את השם שלנו."
+                        </div>
+                        <p class="text-xs font-bold text-amber-900 mt-3">סגרו את המגילה ולחצו על 4 המגנים שעל קיר המערה לפי הסדר!</p>
+                    </div>`;
+            } else if (key === 'tablet') {
+                box.className = "relative w-full max-w-lg rounded-3xl p-6 sm:p-8 stone-bg text-stone-100 border-4 border-stone-400";
+                content.innerHTML = `
+                    <div class="text-center">
+                        <span class="inline-block bg-amber-500 text-stone-950 text-xs font-bold px-3 py-1 rounded-full mb-3">לוח חריטות עתיק</span>
+                        <h3 class="font-ancient font-black text-3xl text-amber-300 mb-4">מפתח הגימטריה</h3>
+                        <div class="grid grid-cols-2 gap-3 max-w-xs mx-auto font-ancient text-2xl font-black">
+                            <div class="bg-stone-900/90 border border-amber-400/50 rounded-xl py-3 text-amber-200">נ = 50</div>
+                            <div class="bg-stone-900/90 border border-amber-400/50 rounded-xl py-3 text-amber-200">ג = 3</div>
+                            <div class="bg-stone-900/90 border border-amber-400/50 rounded-xl py-3 text-amber-200">ה = 5</div>
+                            <div class="bg-stone-900/90 border border-amber-400/50 rounded-xl py-3 text-amber-200">פ = 80</div>
+                        </div>
+                    </div>`;
+            }
+
+            document.getElementById('zoom-overlay').classList.remove('hidden');
+        }
+
+        // הצגת הודעה כשלוחצים על חפץ מבלבל (הסחת דעת)
+        function inspectDistraction(key) {
+            const item = distractions[key];
+            if (!item) return;
+            AudioEngine.play('click');
+            const box = document.getElementById('zoom-box');
+            box.className = "relative w-full max-w-md rounded-3xl p-6 sm:p-7 bg-slate-900/95 text-slate-100 border-2 border-slate-600 shadow-2xl";
+            document.getElementById('zoom-content').innerHTML = `
+                <div class="text-center">
+                    <div class="text-4xl mb-3">${item.icon}</div>
+                    <h3 class="font-display font-bold text-xl text-slate-200 mb-3">${item.title}</h3>
+                    <p class="text-slate-300 text-base leading-relaxed bg-slate-950/80 border border-slate-700/80 rounded-2xl p-4 mb-5">
+                        ${item.text}
+                    </p>
+                    <button onclick="closeZoom()" class="w-full bg-slate-700 hover:bg-slate-600 text-white font-bold py-2.5 rounded-xl transition">
+                        המשך לחפש
+                    </button>
+                </div>`;
+            document.getElementById('zoom-overlay').classList.remove('hidden');
+        }
+
+        // =================================================================
+        // חדר 1: תקריב מסך מכונת הזמן והמקלדת (קוד: 1648)
+        // =================================================================
+        function openConsoleModal() {
+            AudioEngine.play('click');
+            r1Input = [];
+            const box = document.getElementById('zoom-box');
+            box.className = "relative w-full max-w-md rounded-3xl p-6 sm:p-7 bg-slate-900 text-slate-100 border-2 border-cyan-400 shadow-[0_0_50px_rgba(34,211,238,0.35)]";
+            document.getElementById('zoom-content').innerHTML = `
+                <div class="text-center">
+                    <div class="bg-slate-950 border-2 border-red-500/80 rounded-2xl p-4 mb-4">
+                        <p class="font-display font-bold text-red-400 text-lg">🔒 מכונת הזמן נעולה!</p>
+                        <p class="text-cyan-200 text-sm mt-1">להפעלת שער הזמן ויציאה למשימה, <span class="font-bold text-white underline">הזינו את קוד הגישה בן 4 הספרות</span></p>
+                        <div class="flex justify-center gap-2.5 mt-4" dir="ltr">
+                            <div id="c1-d0" class="w-12 h-14 bg-slate-900 border-2 border-cyan-500/60 rounded-xl flex items-center justify-center font-display font-black text-2xl text-cyan-300">_</div>
+                            <div id="c1-d1" class="w-12 h-14 bg-slate-900 border-2 border-cyan-500/60 rounded-xl flex items-center justify-center font-display font-black text-2xl text-cyan-300">_</div>
+                            <div id="c1-d2" class="w-12 h-14 bg-slate-900 border-2 border-cyan-500/60 rounded-xl flex items-center justify-center font-display font-black text-2xl text-cyan-300">_</div>
+                            <div id="c1-d3" class="w-12 h-14 bg-slate-900 border-2 border-cyan-500/60 rounded-xl flex items-center justify-center font-display font-black text-2xl text-cyan-300">_</div>
+                        </div>
+                        <p id="c1-msg" class="h-5 text-xs font-bold text-red-400 mt-2"></p>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 max-w-[260px] mx-auto" dir="ltr">
+                        ${[1,2,3,4,5,6,7,8,9].map(n => `<button onclick="typeC1('${n}')" class="bg-slate-800 hover:bg-cyan-900/70 border border-slate-600 hover:border-cyan-400 font-display font-bold text-xl py-2.5 rounded-xl active:scale-95 transition">${n}</button>`).join('')}
+                        <button onclick="clearC1()" class="bg-red-950/80 hover:bg-red-900 border border-red-500/60 text-red-200 font-bold text-xs py-2.5 rounded-xl">נקה</button>
+                        <button onclick="typeC1('0')" class="bg-slate-800 hover:bg-cyan-900/70 border border-slate-600 hover:border-cyan-400 font-display font-bold text-xl py-2.5 rounded-xl active:scale-95 transition">0</button>
+                        <button onclick="checkC1()" class="bg-gradient-to-r from-cyan-500 to-blue-500 text-slate-950 font-display font-black text-sm py-2.5 rounded-xl">שגר 🚀</button>
+                    </div>
+                </div>`;
+            document.getElementById('zoom-overlay').classList.remove('hidden');
+        }
+
+        function typeC1(d) {
+            if (r1Input.length < 4) {
+                AudioEngine.play('click');
+                r1Input.push(d);
+                renderC1();
+            }
+        }
+        function clearC1() {
+            AudioEngine.play('click');
+            r1Input = [];
+            renderC1();
+            document.getElementById('c1-msg').textContent = '';
+        }
+        function renderC1() {
+            for (let i = 0; i < 4; i++) {
+                document.getElementById(`c1-d${i}`).textContent = r1Input[i] ?? '_';
+            }
+        }
+        function checkC1() {
+            const msg = document.getElementById('c1-msg');
+            if (stage !== 1) return;
+            if (r1Input.join('') === '1648') {
+                AudioEngine.play('unlock');
+                msg.className = "h-5 text-xs font-bold text-emerald-400 mt-2";
+                msg.textContent = "✅ קוד אומת! משתגרים אל הרי מודיעין...";
+                setTimeout(() => { if (gameOver) return; closeZoom(); switchScene(2); }, 850);
+            } else {
+                AudioEngine.play('error');
+                msg.className = "h-5 text-xs font-bold text-red-400 mt-2";
+                msg.textContent = "❌ קוד שגוי! בדקו בפתק ובספר ההיסטוריה.";
+                shakeZoomBox();
+                r1Input = [];
+                renderC1();
+            }
+        }
+
+        // =================================================================
+        // חדר 2: לחיצה ישירה על המגנים שעל קיר המערה (מ.כ.ב.י)
+        // =================================================================
+        function clickWallShield(id) {
+            if (stage !== 2 || shieldSequence.length >= 4 || shieldSequence.includes(id)) return;
+            AudioEngine.play('click');
+            shieldSequence.push(id);
+
+            // הדלקת המגן על הקיר והרוּנה שמעל פתח המערה
+            const shieldEl = document.getElementById(`wall-shield-${id}`);
+            shieldEl.style.filter = "drop-shadow(0 0 18px #fbbf24) brightness(1.35)";
+
+            const runeIdx = shieldSequence.length - 1;
+            const runeEl = document.getElementById(`rune-${runeIdx}`);
+            runeEl.setAttribute('fill', '#fbbf24');
+            runeEl.setAttribute('stroke', '#fef08a');
+
+            if (shieldSequence.length === 4) {
+                const ok = shieldSequence.every((val, idx) => val === targetSequence[idx]);
+                if (ok) {
+                    AudioEngine.play('unlock');
+                    setTimeout(() => {
+                        if (gameOver) return;
+                        resetWallShields();
+                        switchScene(3);
+                    }, 800);
+                } else {
+                    AudioEngine.play('error');
+                    // הבהוב אדום על הרוּנות ואיפוס
+                    for (let i = 0; i < 4; i++) {
+                        document.getElementById(`rune-${i}`).setAttribute('fill', '#ef4444');
+                    }
+                    setTimeout(resetWallShields, 750);
+                }
+            }
+        }
+
+        function resetWallShields() {
+            shieldSequence = [];
+            ['sword', 'torch', 'lion', 'shield'].forEach(id => {
+                const el = document.getElementById(`wall-shield-${id}`);
+                if (el) el.style.filter = '';
+            });
+            for (let i = 0; i < 4; i++) {
+                const r = document.getElementById(`rune-${i}`);
+                if (r) {
+                    r.setAttribute('fill', '#1c1917');
+                    r.setAttribute('stroke', '#78716c');
+                }
+            }
+        }
+
+        // =================================================================
+        // חדר 3: תקריב מנעול הסביבון בשער המקדש (קוד: 138)
+        // =================================================================
+        function openDreidelModal() {
+            AudioEngine.play('click');
+            const box = document.getElementById('zoom-box');
+            box.className = "relative w-full max-w-md rounded-3xl p-6 sm:p-8 stone-bg text-stone-100 border-4 border-amber-500/80";
+            document.getElementById('zoom-content').innerHTML = `
+                <div class="text-center">
+                    <div class="w-20 h-20 mx-auto mb-3 bg-stone-950 border-2 border-amber-400 rounded-full flex items-center justify-center font-ancient font-black text-amber-300 text-lg">
+                        נ•ג•ה•פ
+                    </div>
+                    <p class="font-ancient text-xl text-amber-100 leading-relaxed mb-5">
+                        "היוונים חושבים שזה רק משחק תמים, אבל <span class="text-amber-400 font-bold underline">סכום האותיות של הנס</span> פותח את הדלת."
+                    </p>
+                    <div class="flex gap-2 max-w-xs mx-auto" dir="ltr">
+                        <input id="r3-code" type="number" inputmode="numeric" placeholder="???" class="w-full bg-stone-950 border-2 border-amber-500 rounded-xl px-4 py-3 text-center font-display font-black text-2xl text-amber-300 outline-none" onkeydown="if(event.key==='Enter') checkR3()">
+                        <button onclick="checkR3()" class="bg-gradient-to-r from-amber-500 to-yellow-400 text-stone-950 font-display font-black px-5 py-3 rounded-xl shrink-0">פתח 🔓</button>
+                    </div>
+                    <p id="r3-msg" class="h-5 text-xs font-bold text-red-400 mt-2"></p>
+                </div>`;
+            document.getElementById('zoom-overlay').classList.remove('hidden');
+            setTimeout(() => document.getElementById('r3-code')?.focus(), 100);
+        }
+
+        function checkR3() {
+            if (stage !== 3) return;
+            const inp = document.getElementById('r3-code');
+            const msg = document.getElementById('r3-msg');
+            if (inp.value.trim() === '138') {
+                AudioEngine.play('unlock');
+                msg.className = "h-5 text-xs font-bold text-emerald-400 mt-2";
+                msg.textContent = "✅ שער האבן נפתח! נכנסים אל גנזך הכהן הגדול!";
+                setTimeout(() => { if (gameOver) return; closeZoom(); switchScene(4); }, 850);
+            } else {
+                AudioEngine.play('error');
+                msg.className = "h-5 text-xs font-bold text-red-400 mt-2";
+                msg.textContent = "❌ המנעול נעול. חברו את ערכי נ-ג-ה-פ מלוח החריטות!";
+                shakeZoomBox();
+                inp.value = '';
+                inp.focus();
+            }
+        }
+
+        // =================================================================
+        // חדר 4: תקריב תיבת הכהן הגדול (קוד: 57)
+        // =================================================================
+        function openChestModal() {
+            AudioEngine.play('click');
+            const box = document.getElementById('zoom-box');
+            box.className = "relative w-full max-w-lg rounded-3xl p-6 sm:p-8 bg-gradient-to-b from-slate-900 to-purple-950 text-amber-100 border-4 border-amber-400 shadow-[0_0_50px_rgba(251,191,36,0.4)]";
+            document.getElementById('zoom-content').innerHTML = `
+                <div class="text-center">
+                    <span class="inline-block bg-amber-500/20 border border-amber-400 text-amber-300 text-xs font-bold px-3 py-1 rounded-full mb-3">חותם הכהן הגדול</span>
+                    <p class="font-ancient text-xl sm:text-2xl text-amber-100 leading-relaxed mb-5">
+                        "במקדש דלקה מנורה בעלת <span class="text-amber-400 font-bold">A</span> קנים. השמן הספיק ל-<span class="text-amber-400 font-bold">B</span> ימים, למרות שהיה אמור להספיק רק ליום אחד.
+                        <br><span class="text-yellow-300 font-bold">הכפילו את מספר הקנים במספר הימים שהנס נמשך, והוסיפו 1 עבור השמש שיאיר לכולם.</span>"
+                    </p>
+                    <div class="flex gap-2 max-w-xs mx-auto" dir="ltr">
+                        <input id="r4-code" type="number" inputmode="numeric" placeholder="??" class="w-full bg-slate-950 border-2 border-amber-400 rounded-xl px-4 py-3 text-center font-display font-black text-2xl text-amber-300 outline-none" onkeydown="if(event.key==='Enter') checkR4()">
+                        <button onclick="checkR4()" class="bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-display font-black px-5 py-3 rounded-xl shrink-0">חלץ את הפך! 🏺</button>
+                    </div>
+                    <p id="r4-msg" class="h-5 text-xs font-bold text-red-400 mt-2"></p>
+                </div>`;
+            document.getElementById('zoom-overlay').classList.remove('hidden');
+            setTimeout(() => document.getElementById('r4-code')?.focus(), 100);
+        }
+
+        function checkR4() {
+            const inp = document.getElementById('r4-code');
+            const msg = document.getElementById('r4-msg');
+            if (inp.value.trim() === '57' && !gameOver) {
+                gameOver = true;
+                clearInterval(timerId);
+                AudioEngine.play('unlock');
+                msg.className = "h-5 text-xs font-bold text-emerald-400 mt-2";
+                msg.textContent = "✨ התיבה נפתחה! פך השמן בידיכם!";
+                setTimeout(() => { closeZoom(); switchScene(5); }, 850);
+            } else {
+                AudioEngine.play('error');
+                msg.className = "h-5 text-xs font-bold text-red-400 mt-2";
+                msg.textContent = "❌ קוד שגוי! (קני המנורה × ימי הנס + 1 לשמש)";
+                shakeZoomBox();
+                inp.value = '';
+                inp.focus();
+            }
+        }
+
+        // רמז לכל חדר
+        function openHint() {
+            AudioEngine.play('click');
+            const box = document.getElementById('zoom-box');
+            box.className = "relative w-full max-w-md rounded-3xl p-6 sm:p-7 bg-slate-900 text-slate-100 border-2 border-amber-400 shadow-2xl";
+            document.getElementById('zoom-content').innerHTML = `
+                <div>
+                    <div class="flex items-center gap-2 text-amber-300 font-display font-black text-xl mb-3">
+                        <span>💡</span><span>רמז לחדר ${stage}</span>
+                    </div>
+                    <p class="text-slate-200 text-base leading-relaxed mb-5">${hints[stage] || ''}</p>
+                    <button onclick="closeZoom()" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-2.5 rounded-xl">הבנתי, חזרה לחדר!</button>
+                </div>`;
+            document.getElementById('zoom-overlay').classList.remove('hidden');
+        }
+
+        function closeZoom() {
+            document.getElementById('zoom-overlay').classList.add('hidden');
+        }
+        function closeZoomOnBackdrop(e) {
+            if (e.target.id === 'zoom-overlay') closeZoom();
+        }
+        function shakeZoomBox() {
+            const box = document.getElementById('zoom-box');
+            box.classList.remove('shake-error');
+            void box.offsetWidth;
+            box.classList.add('shake-error');
+        }
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeZoom();
+        });
+
+        function fitRooms() {
+            const wide = window.innerWidth / window.innerHeight > 1.9;
+            document.querySelectorAll('.room-svg').forEach(svg =>
+                svg.setAttribute('preserveAspectRatio', wide ? 'xMidYMid meet' : 'xMidYMid slice'));
+        }
+        window.addEventListener('resize', fitRooms);
+        fitRooms();
+
+        function resetGame() {
+            clearInterval(timerId);
+            clearInterval(knockInterval);
+            r1Input = [];
+            resetWallShields();
+            switchScene(0);
+        }
+    </script>
+</body>
+</html>
