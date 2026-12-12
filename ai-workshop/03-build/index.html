@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>בונים ביחד: איך תוכנה בנויה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&family=Karantina:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Same visual language as the opening deck. This block's colour is the route's blue; survey orange still marks the one thing to look at. */
+  --paper:#eef1ea;
+  --ink:#12302a;
+  --muted:#586b65;
+  --line:#c6cfc5;
+  --card:#fbfcf9;
+  --survey:#f2541b;
+  --survey-on-dark:#ff8a57;
+  --mutedd:#b7c6bf;
+  --block:#1d63d8;
+  --display:"Karantina","Heebo","Arial Hebrew",Arial,sans-serif;
+  --body:"Heebo","Segoe UI","Arial Hebrew",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);overflow:hidden}
+.deck{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;outline:none}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;overflow:hidden;
+  font-size:max(9px,min(1.42vw,2.5vh));padding:3.2em 4.6em;display:flex;flex-direction:column;justify-content:center;gap:1.4em}
+.slide.dark{background:var(--ink);color:var(--paper)}
+h1,h2{font-family:var(--display);font-weight:700;line-height:.95;text-wrap:balance}
+h1{font-size:8em}
+h2{font-size:4.6em}
+.sub{font-size:1.45em;color:var(--muted);max-width:34em;line-height:1.45}
+.dark .sub{color:var(--mutedd)}
+.hl{color:var(--survey)}
+.dark .hl{color:var(--survey-on-dark)}
+.grid{display:grid;gap:1em}
+.g2{grid-template-columns:repeat(2,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border:1px solid var(--line);padding:1.2em 1.3em;min-width:0}
+.card b{display:block;font-size:1.4em;font-weight:700;margin-bottom:.25em;line-height:1.2}
+.card span{color:var(--muted);font-size:1.12em;line-height:1.4;display:block}
+.num{font-family:var(--mono);color:var(--survey);font-size:.9em;margin-bottom:.6em;display:block}
+.cols{display:flex;gap:2.6em;align-items:center}
+.cols>*{flex:1;min-width:0}
+
+.js .rv{opacity:0;transform:translateY(.4em);transition:opacity .35s,transform .35s}
+.js .rv.on{opacity:1;transform:none}
+
+/* cover */
+.cover h1{font-size:10em}
+.cover .rule{width:6em;height:.35em;background:var(--block)}
+.cover .sub{font-size:2em;color:var(--ink)}
+
+/* code vs result */
+.code{background:#0b211d;color:#dfe6dc;font-family:var(--mono);direction:ltr;text-align:left;padding:1.2em 1.4em;font-size:1.05em;line-height:1.7;white-space:pre}
+.code .t{color:#8fb8ff}.code .s{color:var(--survey-on-dark)}
+.browser{border:.15em solid var(--ink);background:#fff}
+.browser .bar{background:#dfe6dc;padding:.4em .8em;font-family:var(--mono);direction:ltr;text-align:left;font-size:.8em;color:var(--muted)}
+.browser .page{padding:1.4em 1.6em;min-height:8em}
+.browser .page h3{font-size:2em;font-weight:800}
+.browser .page p{font-size:1.15em;margin-top:.3em}
+.lbl{font-size:.85em;font-weight:700;color:var(--muted);margin-bottom:.4em;display:block}
+
+/* architecture row (shared by restaurant and the examples) */
+.arch{position:relative}
+.row{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6em;position:relative}
+.row::before{content:"";position:absolute;top:3.2em;inset-inline:8%;border-top:.15em dashed var(--muted);opacity:.6}
+.part{position:relative;z-index:1;display:flex;flex-direction:column;gap:.5em}
+.part .box{background:var(--card);border:.15em solid var(--ink);padding:.8em 1em;min-height:6.4em;display:flex;flex-direction:column;justify-content:center}
+.part .box b{font-family:var(--display);font-size:2.6em;line-height:1}
+.part .box span{color:var(--muted);font-size:.95em;font-family:var(--mono);direction:ltr;text-align:right}
+.part .step{display:flex;gap:.5em;align-items:baseline;font-size:1.3em;line-height:1.35;font-weight:500}
+.part .step i{font-style:normal;font-family:var(--mono);background:var(--survey);color:#fff;font-size:.8em;padding:.05em .45em;flex:none}
+.part .where{font-size:1em;font-weight:700;letter-spacing:.02em;color:var(--block)}
+.part .where.cloud{color:var(--muted)}
+.part.on .box{background:var(--ink);border-color:var(--ink)}
+.part.on .box b{color:var(--paper)}
+.part.on .box span{color:var(--mutedd)}
+.part.off{opacity:.32}
+.part.off .box{border-style:dashed}
+.addr{margin-top:1em;border:.15em dashed var(--muted);padding:.6em 1em;display:flex;justify-content:space-between;align-items:center;font-size:1.1em}
+.addr b{font-family:var(--display);font-size:1.8em;line-height:1}
+.takeaway{font-size:1.5em;font-weight:700;margin-top:.8em}
+.takeaway::before{content:"";display:inline-block;width:.5em;height:.5em;background:var(--survey);margin-inline-end:.6em;transform:translateY(-.1em)}
+
+/* quiz: the blocks show first, the answers appear on click */
+.js .quiz.rv{opacity:1;transform:none}
+.quiz .step,.quiz .where,.quiz .takeaway{transition:opacity .35s}
+.quiz:not(.on) .step,.quiz:not(.on) .where,.quiz:not(.on) .takeaway{opacity:0}
+.quiz .part,.quiz .part .box,.quiz .part .box b,.quiz .part .box span{transition:all .35s}
+.quiz:not(.on) .part{opacity:1}
+.quiz:not(.on) .part .box{background:var(--card);border-color:var(--ink);border-style:solid}
+.quiz:not(.on) .part .box b{color:var(--ink)}
+.quiz:not(.on) .part .box span{color:var(--muted)}
+
+/* built with vs uses */
+.g3x{grid-template-columns:repeat(3,1fr)}
+.withai{display:flex;flex-direction:column;gap:.6em;padding:1.3em}
+.withai .when{font-size:.9em;font-weight:700;color:var(--block)}
+.withai b{font-family:var(--display);font-size:2.5em;line-height:1;margin:0}
+.withai .mini{min-height:6.5em;justify-content:center;flex-wrap:nowrap}
+.withai .aichip{color:#fff;display:inline-block}
+.withai .ar{color:var(--survey);font-size:1.4em;display:flex;flex-direction:column;align-items:center;line-height:1}
+.withai .ar small{font-size:.5em;font-weight:700}
+.aichip{background:var(--survey);color:#fff;font-weight:800;padding:.4em .8em;font-size:1.05em}
+.dev i.ai{background:var(--survey)}
+.facts{display:flex;flex-direction:column;gap:.25em}
+.facts span{font-size:1.12em;color:var(--ink);line-height:1.35}
+.withai.both{border-color:var(--survey)}
+.vibe{max-width:none}
+.vibe b{color:var(--ink);font-weight:700;margin-inline-end:.4em}
+
+/* advanced */
+.adv .lbl{color:var(--survey-on-dark);font-size:.95em}
+.adv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.7em}
+.adv-grid div{border:1px solid #3d5a53;padding:.7em .9em}
+.adv-grid b{display:block;font-size:1.2em;margin-bottom:.15em}
+.adv-grid span{display:block;color:var(--mutedd);font-size:1em;line-height:1.35}
+
+/* local server */
+.lserver{display:grid;grid-template-columns:1.2fr 1fr;gap:1em;background:var(--ink);color:var(--paper);padding:1.2em 1.4em}
+.lserver b{display:block;font-size:1.3em;margin-bottom:.3em;color:var(--survey-on-dark)}
+.lserver span{display:block;color:var(--mutedd);font-size:1.08em;line-height:1.4}
+.lserver code{display:block;font-family:var(--mono);direction:ltr;text-align:left;background:#0b211d;color:#fff;padding:.35em .7em;margin:.25em 0 .45em;font-size:1em}
+.ls-how{border-inline-start:1px solid #3d5a53;padding-inline-start:1em}
+
+/* security */
+.sec .part .box{border-color:var(--ink)}
+.sec .step.risk{font-size:1.2em}
+.sec .step.risk::before{content:"";width:.55em;height:.55em;border:.15em solid var(--survey);transform:rotate(45deg);flex:none;margin-top:.25em}
+.quiz:not(.on) .step.risk{opacity:0}
+.secaddr{margin-top:1.2em;border-color:var(--survey)}
+.secaddr .step{display:flex;gap:.6em;align-items:baseline;font-weight:500}
+.quiz:not(.on) .secaddr .step{opacity:0}
+
+/* code slide */
+.code-cols{align-items:flex-start}
+.code{padding:.6em 0;font-size:.88em;line-height:1.45}
+.code .ln{padding:.25em 1.2em;border-left:.3em solid transparent}
+.code .ln.html{border-left-color:#5b8def}.code .ln.css{border-left-color:#a77ce6}.code .ln.js{border-left-color:var(--survey)}
+.legend{display:flex;gap:1.2em;margin-top:.6em;font-size:.9em;font-weight:500;flex-wrap:wrap}
+.legend .k::before{content:"";display:inline-block;width:.8em;height:.8em;margin-inline-end:.4em;vertical-align:-.05em}
+.legend .html::before{background:#5b8def}.legend .css::before{background:#a77ce6}.legend .js::before{background:var(--survey)}
+.demo-card{padding:24px;border-radius:14px;background:#12302a;color:#fff;max-width:18em}
+.demo-card h3{font-size:1.8em;font-weight:800}
+.demo-card button{background:#f2541b;color:#fff;border:0;font:700 1.1em var(--body);padding:.4em 1.2em;margin-top:.6em;cursor:pointer}
+.demo-card button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.demo-card p{margin-top:.6em;font-size:1.2em}
+
+/* restaurant */
+.resto{display:flex;flex-direction:column;gap:1em}
+.flowlbl{display:flex;justify-content:space-between;font-weight:700;color:var(--survey);font-size:1em;padding:0 2%}
+.rrow{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4em;position:relative}
+.rrow::before{content:"";position:absolute;top:3.6em;inset-inline:10%;border-top:.18em dashed var(--survey);opacity:.7}
+.rpart{position:relative;z-index:1;background:var(--card);border:1px solid var(--line);padding:1.2em;display:flex;flex-direction:column;align-items:flex-start;gap:.15em;box-shadow:0 .3em 1em rgba(18,48,42,.07)}
+.rpart b{font-family:var(--display);font-size:3em;line-height:1;margin-top:.3em}
+.rpart p{color:var(--muted);font-size:1.05em;line-height:1.35;margin-top:.3em}
+.en{font-family:var(--mono);color:var(--block);font-size:.9em;font-weight:500}
+.ico{width:4.2em;height:4.2em;border-radius:50%;background:var(--ink);display:grid;place-items:center}
+.ico svg{width:58%;height:58%;fill:none;stroke:var(--paper);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ico.sm{width:3em;height:3em;background:var(--block)}
+.raddr{display:flex;align-items:center;gap:1em;border:.15em dashed var(--block);padding:.8em 1.2em;background:rgba(29,99,216,.05)}
+.raddr b{font-family:var(--display);font-size:2.4em;line-height:1}
+.raddr p{color:var(--muted);font-size:1.1em}
+
+/* architecture */
+.g3q{grid-template-columns:repeat(3,1fr)}
+.dark .card{background:transparent;border-color:#3d5a53}
+.dark .card span{color:var(--mutedd)}
+.types .type{display:flex;flex-direction:column;gap:.6em;padding:1.4em}
+.types .type b{font-family:var(--display);font-size:2.6em;line-height:1}
+.mini{display:flex;align-items:center;gap:.6em;padding:1em;background:#e4eae1;min-height:7em;flex-wrap:wrap}
+.dev{border:.15em solid var(--ink);background:var(--card);padding:.5em .6em;display:flex;flex-wrap:wrap;gap:.35em;align-items:center}
+.dev em{font-style:normal;font-size:.8em;font-weight:700;width:100%;color:var(--muted)}
+.dev.cloud{border-style:dashed;border-color:var(--block)}
+.dev.cloud em{color:var(--block)}
+.dev i,.svc i{font-style:normal;background:var(--ink);color:var(--paper);padding:.2em .6em;font-size:.95em;font-weight:500}
+.svc{display:flex;flex-direction:column;gap:.35em}
+.svc i{background:var(--block)}
+.ar{font-size:1.8em;color:var(--survey);font-weight:700}
+.pc{display:flex;gap:1.4em;flex-wrap:wrap;font-weight:500;font-size:1.05em}
+.pc .p::before{content:"+ ";color:#1f8a4c;font-weight:800}
+.pc .c::before{content:"− ";color:var(--survey);font-weight:800}
+
+/* file vs db */
+.vs .card{padding:1.5em}
+.vs .card b{font-family:var(--display);font-size:3em;line-height:1;margin-bottom:.3em}
+.vs .tagline{font-family:var(--mono);direction:ltr;text-align:right;color:var(--block);font-weight:500;margin-bottom:.5em}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1em}
+.steps .card{padding:1.4em}.steps .card b{font-size:1.9em}.steps .card span{font-size:1.25em}
+
+/* prompts */
+.pr .card{padding:1.5em}
+.pr .card p{font-size:1.4em;line-height:1.45;font-weight:500}
+.pr .bad{opacity:.75}
+.pr .bad .lbl{color:var(--muted)}
+.pr .good{border:.15em solid var(--survey)}
+.pr .good .lbl{color:var(--survey)}
+.pr .good{position:relative}
+.copy{position:absolute;top:.9em;inset-inline-end:.9em;background:transparent;border:1px solid var(--line);color:var(--muted);font:500 .85em var(--body);padding:.25em .8em;cursor:pointer}
+.copy:hover{border-color:var(--survey);color:var(--survey)}
+.copy:focus-visible{outline:2px solid var(--survey);outline-offset:2px}
+.pr em{font-style:normal;background:#ffe2d4;padding:0 .15em}
+
+/* loop */
+.loop{display:flex;align-items:center;gap:.6em}
+.node{flex:1;border:.15em solid var(--ink);background:var(--card);padding:1em .5em;text-align:center;font-family:var(--display);font-size:2.1em;font-weight:700;line-height:1}
+.node.hot{flex:1.4;background:var(--survey);border-color:var(--survey);color:#fff}
+.arrow{font-size:1.6em;color:var(--survey);font-weight:700}
+.back{border:.15em dashed var(--ink);border-top:0;height:1.6em;margin:0 10%;position:relative}
+.back span{position:absolute;bottom:-.75em;inset-inline:0;text-align:center}
+.back span b{background:var(--paper);padding:0 .8em;font-size:.95em;font-weight:500;color:var(--muted)}
+
+/* go prompt */
+.prompt{background:#0b211d;color:var(--paper);padding:1.4em 1.6em;border-inline-start:.4em solid var(--survey)}
+.prompt .lbl{color:var(--survey-on-dark)}
+.prompt p{font-size:1.6em;line-height:1.45;font-weight:500}
+
+@media (max-width:760px){
+  .slide{padding:3em 1.8em;font-size:max(9px,min(3vw,2.3vh))}
+  .row,.steps,.g4,.rrow{grid-template-columns:repeat(2,1fr)} .row::before,.rrow::before{display:none}
+  .g3q,.lserver,.g3x{grid-template-columns:1fr} .adv-grid{grid-template-columns:repeat(2,1fr)}
+  .g2{grid-template-columns:1fr}
+  .cols{flex-direction:column;align-items:stretch}
+  .loop{flex-wrap:wrap}
+}
+@media (prefers-reduced-motion:reduce){.js .rv,.quiz *{transition:none}}
+</style>
+</head>
+<body>
+<main class="deck" id="deck" tabindex="0" aria-label="מצגת. לחיצה, רווח או חץ שמאלה מתקדמים. חץ ימינה חוזר.">
+
+<!-- 1 -->
+<section class="slide cover">
+  <div class="rule"></div>
+  <h1>בונים ביחד</h1>
+  <p class="sub">לא מפחדים לכתוב קוד</p>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <h2>קוד הוא <span class="hl">רק טקסט</span></h2>
+  <div class="cols code-cols">
+    <div><span class="lbl">מה שכתוב בקובץ</span>
+<div class="code"><div class="ln css"><span class="t">&lt;style&gt;</span>
+  .card { padding: 24px; border-radius: 14px;
+          background: #12302a; color: white; }
+  button { background: #f2541b; }
+<span class="t">&lt;/style&gt;</span></div><div class="ln html"><span class="t">&lt;div</span> class=<span class="s">"card"</span><span class="t">&gt;</span>
+  <span class="t">&lt;h3&gt;</span><bdi>לוח בקרה</bdi><span class="t">&lt;/h3&gt;</span>
+  <span class="t">&lt;button</span> onclick=<span class="s">"add()"</span><span class="t">&gt;</span><bdi>הוסף</bdi><span class="t">&lt;/button&gt;</span>
+  <span class="t">&lt;p</span> id=<span class="s">"out"</span><span class="t">&gt;</span><bdi>0 רשומות</bdi><span class="t">&lt;/p&gt;</span>
+<span class="t">&lt;/div&gt;</span></div><div class="ln js"><span class="t">&lt;script&gt;</span>
+  let n = 0;
+  function add() {
+    n = n + 1;
+    out.textContent = n + <span class="s">"<bdi> רשומות</bdi>"</span>;
+  }
+<span class="t">&lt;/script&gt;</span></div></div>
+      <div class="legend"><span class="k html">מבנה · HTML</span><span class="k css">עיצוב · CSS</span><span class="k js">התנהגות · JavaScript</span></div>
+    </div>
+    <div class="rv"><span class="lbl">מה שהדפדפן מציג (אפשר ללחוץ)</span>
+      <div class="browser"><div class="bar">file:///C:/workshop/index.html</div>
+        <div class="page"><div class="demo-card"><h3>לוח בקרה</h3><button type="button" id="demoBtn">הוסף</button><p id="demoOut">0 רשומות</p></div></div>
+      </div>
+    </div>
+  </div>
+  <p class="sub">כל אפליקציה היא הרבה קבצים כאלה. אין שם קסם.</p>
+</section>
+
+<!-- 3 restaurant -->
+<section class="slide">
+  <h2>כל תוכנה היא <span class="hl">מסעדה</span></h2>
+  <div class="resto">
+    <div class="flowlbl"><span>הזמנה ←</span><span>→ מנה</span></div>
+    <div class="rrow">
+      <div class="rpart"><div class="ico"><svg viewBox="0 0 48 48"><rect x="5" y="8" width="38" height="25" rx="3"/><path d="M18 41h12M24 33v8"/></svg></div><b>חזית</b><span class="en">Frontend</span><p>מה שהלקוח רואה ולוחץ עליו</p></div>
+      <div class="rpart"><div class="ico"><svg viewBox="0 0 48 48"><path d="M8 17h30M30 10l8 7-8 7"/><path d="M40 31H10M18 24l-8 7 8 7"/></svg></div><b>מלצר</b><span class="en">API</span><p>מעביר הזמנות ומחזיר מנות</p></div>
+      <div class="rpart"><div class="ico"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="7"/><path d="M24 5v7M24 36v7M5 24h7M36 24h7M10.6 10.6l5 5M32.4 32.4l5 5M37.4 10.6l-5 5M15.6 32.4l-5 5"/></svg></div><b>מטבח</b><span class="en">Backend</span><p>איפה שהעבודה נעשית</p></div>
+      <div class="rpart"><div class="ico"><svg viewBox="0 0 48 48"><ellipse cx="24" cy="11" rx="15" ry="5"/><path d="M9 11v26c0 2.8 6.7 5 15 5s15-2.2 15-5V11M9 24c0 2.8 6.7 5 15 5s15-2.2 15-5"/></svg></div><b>מחסן</b><span class="en">Database</span><p>איפה שהחומרים שמורים</p></div>
+    </div>
+    <div class="raddr"><div class="ico sm"><svg viewBox="0 0 48 48"><path d="M24 44s-13-13.5-13-23a13 13 0 0 1 26 0c0 9.5-13 23-13 23z"/><circle cx="24" cy="21" r="4.5"/></svg></div><b>כתובת</b><span class="en">Hosting</span><p>איפה כל זה יושב: במחשב שלי, בשרת של הארגון או בענן</p></div>
+  </div>
+</section>
+
+<!-- 4 architecture -->
+<section class="slide dark">
+  <h2>ארכיטקטורה היא <span class="hl">תוכנית הבניין</span></h2>
+  <div class="grid g3q">
+    <div class="card"><span class="num">01</span><b>אילו חלקים יש?</b><span>חזית, מלצר, מטבח, מחסן, או רק חלק מהם</span></div>
+    <div class="card"><span class="num">02</span><b>איפה כל חלק יושב?</b><span>אצלי, בשרת של הארגון, או בענן</span></div>
+    <div class="card"><span class="num">03</span><b>מי מדבר עם מי?</b><span>ומה קורה כשאין רשת</span></div>
+  </div>
+  <p class="sub">את זה מחליטים לפני שמבקשים מה־AI לבנות. הוא יבנה בדיוק את מה שתבקשו.</p>
+</section>
+
+<!-- 5 types A -->
+<section class="slide types">
+  <h2><span class="hl">תבניות</span> נפוצות</h2>
+  <div class="grid g2">
+    <div class="card type">
+      <span class="num">01</span><b>הכול במחשב אחד</b>
+      <div class="mini"><div class="dev"><em>המחשב שלי</em><i>חזית</i><i>מחסן</i></div></div>
+      <span>למשל: אקסל, QGIS עם קובץ</span>
+      <div class="pc"><span class="p">פשוט ופרטי</span><span class="c">קשה לשתף</span></div>
+    </div>
+    <div class="card type">
+      <span class="num">02</span><b>לקוח ושרת</b>
+      <div class="mini"><div class="dev"><em>דפדפן</em><i>חזית</i></div><span class="ar">⇄</span><div class="dev cloud"><em>שרת</em><i>מלצר</i><i>מטבח</i><i>מחסן</i></div></div>
+      <span>למשל: רוב האתרים ומערכות הארגון</span>
+      <div class="pc"><span class="p">כולם רואים אותו דבר</span><span class="c">תלוי ברשת ובשרת</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 types B -->
+<section class="slide types">
+  <h2><span class="hl">תבניות</span> נפוצות</h2>
+  <div class="grid g2">
+    <div class="card type">
+      <span class="num">03</span><b>מחובר לשירותים</b>
+      <div class="mini"><div class="dev"><em>האפליקציה</em><i>חזית</i></div><span class="ar">⇄</span><div class="svc"><i>מפות</i><i>תשלום</i><i>AI</i></div></div>
+      <span>למשל: אפליקציית משלוחים, וכל מה שמשתמש במודל</span>
+      <div class="pc"><span class="p">לא בונים הכול לבד</span><span class="c">תלות בספקים, והמידע יוצא</span></div>
+    </div>
+    <div class="card type">
+      <span class="num">04</span><b>עובד בשטח, מסתנכרן אחר כך</b>
+      <div class="mini"><div class="dev"><em>טאבלט</em><i>חזית</i><i>מחסן מקומי</i></div><span class="ar dash">⇢</span><div class="dev cloud"><em>כשיש קליטה</em><i>מחסן מרכזי</i></div></div>
+      <span>למשל: אפליקציות סקר ופיקוח בשטח</span>
+      <div class="pc"><span class="p">עובד בלי קליטה</span><span class="c">סנכרון והתנגשויות</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- security -->
+<section class="slide">
+  <h2>איפה אפשר <span class="hl">לתקוף</span>?</h2>
+  <div class="arch sec">
+    <div class="row">
+      <div class="part on"><div class="box"><b>חזית</b><span>Frontend</span></div><div class="step risk">קישור מתחזה</div><div class="step risk">קלט זדוני בטופס</div></div>
+      <div class="part on"><div class="box"><b>מלצר</b><span>API</span></div><div class="step risk">מפתח או סיסמה שדלפו בקוד</div><div class="step risk">תעבורה לא מוצפנת</div></div>
+      <div class="part on"><div class="box"><b>מטבח</b><span>Backend</span></div><div class="step risk">תוכנה לא מעודכנת</div><div class="step risk">סוכן שמציית להוראה מתוך מסמך</div></div>
+      <div class="part on"><div class="box"><b>מחסן</b><span>Database</span></div><div class="step risk">דליפה או מחיקה</div><div class="step risk">כופרה</div></div>
+    </div>
+    <div class="addr secaddr"><b>כתובת</b><span class="step risk">שרת שנפתח לכולם בטעות · ספק חיצוני שנפרץ</span></div>
+    <p class="takeaway">כל חיבור הוא דלת, וכל דלת צריכה מנעול. גם קוד שה־AI כתב</p>
+  </div>
+</section>
+
+<!-- 7 WhatsApp -->
+<section class="slide">
+  <h2>מה קורה כששולחים <span class="hl">הודעה בוואטסאפ</span>?</h2>
+  <div class="arch quiz rv">
+      <div class="row">
+        <div class="part on"><div class="box"><b>חזית</b><span>האפליקציה בטלפון</span></div><div class="step"><i>1</i>מקלידים ולוחצים שלח</div><div class="where">אצלי</div></div>
+        <div class="part on"><div class="box"><b>מלצר</b><span>API</span></div><div class="step"><i>2</i>ההודעה יוצאת מוצפנת</div><div class="where cloud">ברשת</div></div>
+        <div class="part on"><div class="box"><b>מטבח</b><span>שרתי וואטסאפ</span></div><div class="step"><i>3</i>מוצא את הטלפון של החבר</div><div class="where cloud">בענן</div></div>
+        <div class="part on"><div class="box"><b>מחסן</b><span>Database</span></div><div class="step"><i>4</i>ממתינה שם עד שנמסרה</div><div class="where cloud">בענן</div></div>
+      </div>
+      <p class="takeaway">גם הודעה פשוטה עוברת דרך שרת של מישהו אחר</p>
+  </div>
+</section>
+
+<!-- 8 Maps -->
+<section class="slide">
+  <h2>מה קורה כשמחפשים <span class="hl">כתובת במפה</span>?</h2>
+  <div class="arch quiz rv">
+      <div class="row">
+        <div class="part on"><div class="box"><b>חזית</b><span>Google Maps</span></div><div class="step"><i>1</i>מקלידים ״הרצל 10, רחובות״</div><div class="where">אצלי</div></div>
+        <div class="part on"><div class="box"><b>מלצר</b><span>API</span></div><div class="step"><i>2</i>בקשת חיפוש יוצאת</div><div class="where cloud">ברשת</div></div>
+        <div class="part on"><div class="box"><b>מטבח</b><span>שרתי גוגל</span></div><div class="step"><i>3</i>מתרגם כתובת לנקודה על המפה</div><div class="where cloud">בענן</div></div>
+        <div class="part on"><div class="box"><b>מחסן</b><span>Database</span></div><div class="step"><i>4</i>מאגר כתובות ואריחי מפה</div><div class="where cloud">בענן</div></div>
+      </div>
+      <p class="takeaway">המפה לא שמורה אצלכם. היא נטענת בחתיכות, לפי מה שרואים</p>
+  </div>
+</section>
+
+<!-- 9 Chat -->
+<section class="slide">
+  <h2>מה קורה כששואלים <span class="hl">את הצ׳אט</span>?</h2>
+  <div class="arch quiz rv">
+      <div class="row">
+        <div class="part on"><div class="box"><b>חזית</b><span>האתר או האפליקציה</span></div><div class="step"><i>1</i>כותבים שאלה ומצרפים קובץ</div><div class="where">אצלי</div></div>
+        <div class="part on"><div class="box"><b>מלצר</b><span>API</span></div><div class="step"><i>2</i>השאלה והקובץ נשלחים</div><div class="where cloud">ברשת</div></div>
+        <div class="part on"><div class="box"><b>מטבח</b><span>המודל, על שרתי החברה</span></div><div class="step"><i>3</i>המודל רץ ומנסח תשובה</div><div class="where cloud">בענן</div></div>
+        <div class="part on"><div class="box"><b>מחסן</b><span>Database</span></div><div class="step"><i>4</i>השיחה נשמרת בהיסטוריה</div><div class="where cloud">בענן</div></div>
+      </div>
+      <p class="takeaway">המודל לא נמצא במחשב שלכם. כל מה שהעליתם יצא החוצה</p>
+  </div>
+</section>
+
+
+<!-- automation -->
+<section class="slide">
+  <h2>מה קורה כשסקריפט <span class="hl">רץ לבד כל לילה</span>?</h2>
+  <div class="arch quiz rv">
+      <div class="row">
+        <div class="part off"><div class="box"><b>חזית</b><span>אין מסך</span></div><div class="step">אף אחד לא לוחץ</div></div>
+        <div class="part off"><div class="box"><b>מלצר</b><span>API</span></div><div class="step">לא צריך</div></div>
+        <div class="part on"><div class="box"><b>מטבח</b><span>סקריפט במחשב</span></div><div class="step"><i>1</i>מתעורר לבד ב־02:00</div><div class="where">אצלי</div></div>
+        <div class="part on"><div class="box"><b>מחסן</b><span>תיקיית הדיווחים</span></div><div class="step"><i>2</i>קורא, מנקה כפילויות ושומר קובץ חדש</div><div class="where">אצלי</div></div>
+      </div>
+      <p class="takeaway">אוטומציה היא מטבח בלי חזית. נפגוש אותה בבלוק הדאטה</p>
+  </div>
+</section>
+
+<!-- 10 local GIS -->
+<section class="slide">
+  <h2>מה קורה כשפותחים <span class="hl">שכבה מקובץ</span>?</h2>
+  <div class="arch quiz rv">
+      <div class="row">
+        <div class="part on"><div class="box"><b>חזית</b><span>תוכנת GIS או דפדפן</span></div><div class="step"><i>1</i>בוחרים קובץ מהתיקייה</div><div class="where">אצלי</div></div>
+        <div class="part off"><div class="box"><b>מלצר</b><span>API</span></div><div class="step">לא צריך</div></div>
+        <div class="part off"><div class="box"><b>מטבח</b><span>שרת</span></div><div class="step">לא צריך</div></div>
+        <div class="part on"><div class="box"><b>מחסן</b><span>קובץ GeoJSON</span></div><div class="step"><i>2</i>הקובץ נקרא ומוצג</div><div class="where">אצלי</div></div>
+      </div>
+      <p class="takeaway">בלי שרת ובלי רשת. הנתונים לא זזו. זה מה שנבנה היום</p>
+  </div>
+</section>
+
+<!-- 11 file vs db -->
+<section class="slide vs">
+  <h2>קובץ <span class="hl">או</span> מסד נתונים</h2>
+  <div class="grid g2">
+    <div class="card"><b>פנקס</b><div class="tagline">CSV · GeoJSON · Excel</div><span>קובץ אחד, פותחים וקוראים. מספיק לרוב העבודה של אדם אחד.</span></div>
+    <div class="card"><b>מחסן מסודר</b><div class="tagline">Database</div><span>הרבה אנשים כותבים בו בבת אחת, ומחפשים בו מהר. צריך כשזה גדל.</span></div>
+  </div>
+  <p class="sub">כשמבקשים מה־AI, אומרים לו במפורש באיזה מהשניים מדובר.</p>
+</section>
+
+<!-- 12 local vs cloud -->
+<section class="slide vs">
+  <h2>אצלי <span class="hl">או</span> בענן</h2>
+  <div class="grid g2">
+    <div class="card"><b>אצלי</b><div class="tagline">localhost · file://</div><span>רק מי שיושב מול המחשב רואה. אפשר לעבוד גם בלי רשת.</span></div>
+    <div class="card"><b>בענן</b><div class="tagline">https://…</div><span>כל מי שיש לו קישור או הרשאה. נוח לשתף, וצריך לחשוב מי רואה מה.</span></div>
+  </div>
+  <div class="lserver">
+    <div class="ls-why"><b>למה שרת מקומי?</b><span>דף שנפתח ישר מקובץ חסום בדפדפן: הוא לא יכול לטעון קבצים אחרים מהתיקייה. שרת מקומי פותר את זה, והנתונים לא עוזבים את המחשב.</span></div>
+    <div class="ls-how"><b>איך?</b><span>פקודה אחת בתיקיית הפרויקט:</span><code>python -m http.server 8000</code><span>ואז פותחים בדפדפן:</span><code>http://localhost:8000</code></div>
+  </div>
+  <p class="sub">השאלה החשובה היא לא איפה זה רץ, אלא מי רואה את הנתונים.</p>
+</section>
+
+<!-- built with AI vs uses AI -->
+<section class="slide">
+  <h2>בנוי <span class="hl">בעזרת</span> AI, או <span class="hl">משתמש</span> ב־AI?</h2>
+  <div class="grid g3x">
+    <div class="card withai">
+      <b>בנוי בעזרת AI</b>
+      <div class="mini"><span class="aichip">AI</span><span class="ar">←<small>בונה</small></span><div class="dev"><em>האפליקציה</em><i>חזית</i><i>מחסן</i></div></div>
+      <div class="facts"><span>ה־AI כתב את הקוד והלך</span><span>אין עלות לכל שימוש</span><span>אותה תוצאה בכל פעם</span></div>
+    </div>
+    <div class="card withai">
+      <b>משתמש ב־AI</b>
+      <div class="mini"><div class="dev"><em>האפליקציה</em><i>חזית</i><i class="ai">מודל AI</i><i>מחסן</i></div></div>
+      <div class="facts"><span>המודל נקרא בכל הפעלה</span><span>כל שימוש עולה כסף</span><span>הנתונים יוצאים, התשובה משתנה</span></div>
+    </div>
+    <div class="card withai both">
+      <b>שניהם</b>
+      <div class="mini"><span class="aichip">AI</span><span class="ar">←<small>בונה</small></span><div class="dev"><em>האפליקציה</em><i>חזית</i><i class="ai">מודל AI</i><i>מחסן</i></div></div>
+      <div class="facts"><span>למשל: כלי שבניתם בשיחה,</span><span>ששולח כל תצ״א חדש לניתוח במודל</span></div>
+    </div>
+  </div>
+  <p class="sub vibe"><b>כלים ל־Vibe Coding:</b><bdi dir="ltr">Base44 · Lovable · Bolt · Replit · v0 · Google AI Studio · Cursor · Claude Code</bdi></p>
+</section>
+
+<!-- 13 hands -->
+<section class="slide">
+  <h2>בואו ננסה <span class="hl">לגעת בידיים</span></h2>
+  <div class="steps">
+    <div class="card"><span class="num">01</span><b>פותחים</b><span>את index.html בפנקס רשימות</span></div>
+    <div class="card"><span class="num">02</span><b>משנים</b><span>את הכותרת ואת צבע הכפתור</span></div>
+    <div class="card"><span class="num">03</span><b>שומרים</b><span>Ctrl+S</span></div>
+    <div class="card"><span class="num">04</span><b>מרעננים</b><span>את הדפדפן ורואים</span></div>
+  </div>
+</section>
+
+<!-- 14 broke it -->
+<section class="slide dark">
+  <h1>שברתם? <span class="hl">מעולה.</span></h1>
+  <p class="sub">מחקו סימן &lt; אחד, שמרו ורעננו. ואז הדביקו את הקוד בצ׳אט ובקשו: ״תקן״.</p>
+  <p class="sub">שגיאה היא לא כישלון. היא חצי מהעבודה.</p>
+</section>
+
+<!-- 15 prompts -->
+<section class="slide pr">
+  <h2>מילים נכונות <span class="hl">שוות פרומפט</span></h2>
+  <div class="grid g2">
+    <div class="card bad"><span class="lbl">לפני</span><p>״תעשה לי אפליקציה למפה״</p></div>
+    <div class="card good rv"><span class="lbl">אחרי</span><button type="button" class="copy" aria-label="העתקת הפרומפט">העתק</button><p>״בנה <em>עמוד HTML אחד</em> שמציג מפה עם המידע <em>מקובץ ה־GeoJSON המצורף</em>, <em>בלי שרת</em>״</p></div>
+  </div>
+</section>
+
+<!-- 16 what we build -->
+<section class="slide">
+  <h2>מה <span class="hl">בונים</span> עכשיו</h2>
+  <div class="arch">
+    <div class="row">
+      <div class="part on"><div class="box"><b>חזית</b><span>index.html</span></div><div class="step">מפה, נקודות, חלונית מידע</div><div class="where">אצלי</div></div>
+      <div class="part off"><div class="box"><b>מלצר</b><span>API</span></div><div class="step">לא היום</div></div>
+      <div class="part off"><div class="box"><b>מטבח</b><span>שרת</span></div><div class="step">למתקדמים</div></div>
+      <div class="part on"><div class="box"><b>מחסן</b><span>sample.geojson</span></div><div class="step">קובץ הנתונים שלכם</div><div class="where">אצלי</div></div>
+    </div>
+  </div>
+  <p class="sub">שני קבצים בתיקייה אחת. שום דבר לא יוצא מהמחשב.</p>
+</section>
+
+<!-- 17 loop -->
+<section class="slide">
+  <h2>ככה <span class="hl">עובדים</span></h2>
+  <div>
+    <div class="loop">
+      <div class="node">מבקשים</div><span class="arrow">←</span>
+      <div class="node">מריצים</div><span class="arrow">←</span>
+      <div class="node hot">רואים מה נשבר</div><span class="arrow">←</span>
+      <div class="node">מתארים</div><span class="arrow">←</span>
+      <div class="node">מתקנים</div>
+    </div>
+    <div class="back"><span><b>שוב ושוב, עד שזה עובד</b></span></div>
+  </div>
+  <p class="sub" style="margin-top:1.2em">תיאור טוב של מה נשבר שווה יותר מכל ידע בקוד.</p>
+</section>
+
+<!-- 18 go -->
+<section class="slide dark">
+  <h2>יוצאים <span class="hl">לדרך</span></h2>
+  <div class="prompt">
+    <span class="lbl">הפרומפט הראשון, להעתקה</span>
+    <p>בנה לי עמוד HTML אחד בעברית שמציג מפה של ישראל, ומאפשר לבחור קובץ GeoJSON מהמחשב ולהציג את הנקודות שבו על המפה. בלי שרת ובלי התקנות.</p>
+  </div>
+  <div class="adv">
+    <span class="lbl">למתקדמים: הבקשה הבאה</span>
+    <div class="adv-grid">
+      <div><b>פילטר</b><span>״הוסף תפריט שמסנן את הנקודות לפי שדה הסטטוס״</span></div>
+      <div><b>חלונית מידע</b><span>״כשלוחצים על נקודה, הצג כותרת, תאריך ותמונה אם יש״</span></div>
+      <div><b>סימבולוגיה</b><span>״צבע כל נקודה לפי סטטוס, והוסף מקרא״</span></div>
+      <div><b>מפת רקע</b><span>״הוסף כפתור למעבר בין מפה לתצלום אוויר״</span></div>
+      <div><b>פוליגון</b><span>״אפשר לצייר אזור ולספור כמה נקודות בתוכו״</span></div>
+      <div><b>ייצוא</b><span>״הוסף כפתור שמוריד את הנקודות המסוננות כ־CSV״</span></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var deck=document.getElementById('deck');
+  var slides=[].slice.call(deck.querySelectorAll('.slide'));
+  var cur=0;
+  function go(i){
+    i=Math.max(0,Math.min(slides.length-1,i));
+    var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    slides[i].scrollIntoView({behavior:reduce?'auto':'smooth',inline:'start',block:'nearest'});
+  }
+  function next(){var h=slides[cur].querySelector('.rv:not(.on)'); if(h) h.classList.add('on'); else go(cur+1);}
+  function prev(){var on=slides[cur].querySelectorAll('.rv.on'); if(on.length) on[on.length-1].classList.remove('on'); else go(cur-1);}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting) cur=slides.indexOf(e.target);});},{root:deck,threshold:0.6});
+    slides.forEach(function(s){io.observe(s);});
+  }
+  deck.addEventListener('click',function(e){ if(e.button===0 && !(e.target.closest&&e.target.closest('button'))) next(); });
+  deck.addEventListener('contextmenu',function(e){ e.preventDefault(); prev(); });
+  document.addEventListener('keydown',function(e){
+    var k=e.key;
+    if(k==='ArrowLeft'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();next();}
+    else if(k==='ArrowRight'||k==='PageUp'||k==='Backspace'){e.preventDefault();prev();}
+    else if(k==='Home'){e.preventDefault();go(0);}
+    else if(k==='End'){e.preventDefault();go(slides.length-1);}
+    else if(k==='f'||k==='F'){try{if(document.fullscreenElement)document.exitFullscreen();else{var p=document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(function(){});}}catch(err){}}
+  });
+  var db=document.getElementById('demoBtn'),dout=document.getElementById('demoOut'),dn=0;
+  if(db){db.addEventListener('click',function(e){e.stopPropagation();dn++;dout.textContent=dn+' רשומות';});}
+  [].forEach.call(document.querySelectorAll('.copy'),function(b){
+    b.addEventListener('click',function(e){
+      e.stopPropagation();
+      var p=b.parentNode.querySelector('p');
+      var t=p.textContent.replace(/[״"]/g,'').trim();
+      function done(){b.textContent='הועתק';setTimeout(function(){b.textContent='העתק';},1500);}
+      function fallback(){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(err){}document.body.removeChild(ta);done();}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,fallback);}else fallback();
+    });
+  });
+  deck.focus();
+})();
+</script>
+</body>
+</html>

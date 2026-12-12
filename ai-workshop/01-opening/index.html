@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI ו-GeoAI: הרצאת פתיחה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&family=Karantina:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout: one idea per slide, big display type, lots of air. Paper and deep green, survey orange marks the one thing to look at. */
+  --paper:#eef1ea;
+  --ink:#12302a;
+  --muted:#586b65;
+  --line:#c6cfc5;
+  --card:#fbfcf9;
+  --survey:#f2541b;
+  --survey-on-dark:#ff8a57;
+  --mutedd:#b7c6bf;
+  --b1:#f2541b; --b2:#1d63d8; --b3:#7a3fd1; --b4:#1f8a4c;
+  --display:"Karantina","Heebo","Arial Hebrew",Arial,sans-serif;
+  --body:"Heebo","Segoe UI","Arial Hebrew",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);overflow:hidden;cursor:default}
+.deck{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;outline:none}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;overflow:hidden;
+  font-size:max(9px,min(1.42vw,2.5vh));padding:3.2em 4.6em;display:flex;flex-direction:column;justify-content:center;gap:1.4em}
+.slide.dark{background:var(--ink);color:var(--paper)}
+h1,h2{font-family:var(--display);font-weight:700;line-height:.95;text-wrap:balance}
+h1{font-size:8em}
+h2{font-size:4.6em}
+.sub{font-size:1.45em;color:var(--muted);max-width:32em;line-height:1.45}
+.dark .sub{color:var(--mutedd)}
+.hl{color:var(--survey)}
+.dark .hl{color:var(--survey-on-dark)}
+.src{font-size:.8em;color:var(--muted)}
+.dark .src{color:var(--mutedd)}
+.tag{display:inline-flex;align-items:center;gap:.5em;font-size:.85em;font-weight:700;padding:.3em .9em;border:1px solid currentColor;align-self:flex-start}
+.tag::before{content:"";width:.6em;height:.6em;background:var(--survey);border-radius:50%}
+.grid{display:grid;gap:1em}
+.g4{grid-template-columns:repeat(4,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--card);border:1px solid var(--line);padding:1.1em 1.25em;min-width:0}
+.card b{display:block;font-size:1.35em;font-weight:700;margin-bottom:.25em;line-height:1.2}
+.card span{color:var(--muted);font-size:1.12em;line-height:1.4;display:block}
+.dark .card{background:transparent;border-color:#3d5a53}
+.dark .card span{color:var(--mutedd)}
+.num{font-family:var(--mono);color:var(--survey);font-size:.9em;margin-bottom:.6em;display:block}
+.cols{display:flex;gap:2.6em;align-items:center}
+.cols>*{flex:1;min-width:0}
+.stack{display:flex;flex-direction:column;gap:1em}
+.li{display:flex;gap:.7em;align-items:baseline;font-size:1.3em;line-height:1.35}
+.li::before{content:"";width:.5em;height:.5em;background:var(--survey);flex:none;transform:translateY(-.1em)}
+.mono{font-family:var(--mono);direction:ltr;unicode-bidi:isolate}
+
+/* reveal: click, space or left arrow shows the next .rv before moving on */
+.js .rv{opacity:0;transform:translateY(.4em);transition:opacity .35s,transform .35s}
+.js .rv.on{opacity:1;transform:none}
+
+/* prompt */
+.prompt{background:var(--ink);color:var(--paper);padding:1.1em 1.3em;border-inline-start:.35em solid var(--survey)}
+.prompt .lbl{font-size:.8em;font-weight:700;color:var(--survey-on-dark);display:block;margin-bottom:.4em}
+.prompt p{font-size:1.4em;line-height:1.4;font-weight:500}
+
+/* cover */
+.cover h1{font-size:11em}
+.cover .rule{width:6em;height:.35em;background:var(--survey)}
+
+/* about */
+.photo{width:12em;height:12em;border:1px dashed var(--ink);display:grid;place-items:center;color:var(--muted);flex:none !important}
+.ph{border-bottom:1px dashed var(--ink);height:1.9em;max-width:22em;color:var(--muted);font-size:1.2em}
+
+/* headline wall: newspaper and web clippings covering the whole slide */
+.wall-slide{background:#cfd5cb}
+.wall{position:absolute;inset:0;padding:1.1em;display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:repeat(5,1fr);gap:.6em}
+.clip{min-width:0;min-height:0;overflow:hidden;padding:.5em .9em;display:flex;flex-direction:column;justify-content:center;gap:.25em;box-shadow:0 .15em .5em rgba(0,0,0,.22);opacity:0;transform:scale(.93) rotate(var(--r,0deg))}
+.clip p{line-height:1.12}
+.clip .s1{font-size:1.9em}.clip .s2{font-size:1.55em}.clip .s3{font-size:1.25em}
+.clip .srcn{font:700 .82em var(--body);letter-spacing:.02em;color:var(--muted)}
+.clip.np{background:#fff;color:#111;font-family:"Frank Ruhl Libre",Georgia,serif;border-top:.3em solid #111}
+.clip.np p{font-weight:900}
+.clip.cream{background:#f4ecd8;color:#1d1a14;font-family:"Frank Ruhl Libre",Georgia,serif}
+.clip.cream p{font-weight:700}
+.clip.web{background:#14181c;color:#fff;font-family:var(--body)}
+.clip.web p{font-weight:800}
+.clip.web .srcn{color:#8fb8ff}
+.clip.red{border-top-color:#c0392b}
+.clip.red .srcn{color:#c0392b}
+.clip.en{direction:ltr;text-align:left}
+.slide.active .clip{animation:pop .35s forwards;animation-delay:calc(var(--i)*.22s)}
+@keyframes pop{to{opacity:1;transform:scale(1) rotate(var(--r,0deg))}}
+.wall-q{position:relative;z-index:2;align-self:center;background:var(--ink);color:var(--paper);padding:1.6em 3em 2em;text-align:center;box-shadow:0 .8em 3.5em rgba(0,0,0,.55)}
+.wall-q h2{font-size:12.5em;line-height:.92;white-space:nowrap}
+
+
+/* about me */
+.me-wrap{display:flex;align-items:center;gap:5em;height:100%}
+.me-av{width:27em;height:27em;border-radius:50%;object-fit:cover;flex:none}
+.me-txt{white-space:nowrap}.me-txt h1{max-width:none;white-space:nowrap}
+.me-txt h1{font-size:7em;line-height:.95}
+.me-role{font:700 2.6em var(--display);margin:.2em 0 .9em}
+.me-yrs{font-size:2.6em;margin-top:.5em}.me-yrs b{font-family:var(--display);font-size:1.5em;color:var(--survey)}
+.me-where{font-size:1.6em;font-weight:600}
+.me-link{display:inline-block;margin-top:1.2em;font-size:1.8em;font-weight:500;color:var(--survey);text-decoration:none;border-bottom:.08em solid currentColor}
+.me-where2{font-size:1.6em;color:var(--muted);margin-top:.3em}
+
+/* route */
+.route{display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+.route::before{content:"";position:absolute;top:1.1em;inset-inline:6%;border-top:.18em dashed var(--ink);opacity:.45}
+.stop{padding:0 .8em;position:relative}
+.stop i{display:block;width:2.2em;height:2.2em;border-radius:50%;border:.3em solid var(--paper);margin-bottom:.9em;position:relative}
+.stop b{display:block;font-family:var(--display);font-size:2.6em;line-height:1}
+.stop span{display:block;color:var(--muted);margin-top:.4em;line-height:1.35;font-size:1.05em}
+.stop.here::after{content:"אנחנו כאן";position:absolute;top:-1.9em;inset-inline-start:.8em;font-size:.8em;font-weight:700;color:var(--survey)}
+
+/* next word */
+.sentence{font-size:3em;white-space:nowrap;font-family:var(--display);font-weight:700;line-height:1}
+.blank{display:inline-block;min-width:2.6em;border-bottom:.1em solid var(--survey);color:var(--survey);text-align:center}
+.bars{display:flex;flex-direction:column;gap:.55em}
+.bar{display:grid;grid-template-columns:4em 1fr 3.4em;align-items:center;gap:.8em;font-size:1.6em;font-weight:500}
+.bar i{display:block;height:1.15em;background:var(--ink)}
+.bar:first-child i{background:var(--survey)}
+.bar em{font-style:normal;font-family:var(--mono);color:var(--muted);font-size:.85em;direction:ltr}
+
+/* context */
+.ctx{display:grid;grid-template-columns:1fr 1fr;gap:2em}
+.ctx .box{border:.15em solid var(--ink);padding:1.2em;min-height:11em;position:relative;background:var(--card)}
+.ctx .box>b{position:absolute;top:-1.4em;inset-inline-start:0;font-size:.9em}
+.pile{display:flex;flex-wrap:wrap;gap:.4em}
+.pile span{background:#dfe6dc;padding:.3em .7em;font-size:1.15em;color:var(--muted)}
+.tight{display:flex;flex-direction:column;gap:.6em}
+.tight span{background:var(--ink);color:var(--paper);padding:.5em .9em;font-weight:500;font-size:1.35em;align-self:flex-start}
+.box.good{border-color:var(--survey)}
+.box.good>b{color:var(--survey)}
+
+/* coordinates test */
+.coords{display:grid;grid-template-columns:1.1fr 1fr;gap:2.4em;align-items:center;flex:1;min-height:0}
+.cq{display:flex;flex-direction:column;gap:1.1em}
+.cq .prompt p{font-size:1.5em}
+.shotmap{margin:0;display:flex;flex-direction:column;gap:.4em;min-height:0}
+.shotmap img{display:block;width:100%;max-height:62vh;object-fit:contain;border:1px solid var(--line);background:#fff}
+.shotmap.tall img{max-height:70vh;width:auto;align-self:center}
+.shotmap figcaption{font-weight:700;font-size:1.2em;color:var(--survey)}
+.coords2{display:grid;grid-template-columns:1.15fr 1.3fr;gap:2em;align-items:center}
+.coords2 .shotmap img{max-height:80vh}
+.shotmap.wide img{max-height:none}
+.shotmap .mname{color:var(--ink);font-size:1.6em;font-weight:800;text-align:center}
+
+/* footnote */
+.star{color:var(--survey);font-family:var(--body);font-weight:800}
+.mm .card b sup.star{font-size:.5em;vertical-align:super;margin-inline-start:.05em}
+.footnote{font-size:1.25em;color:var(--muted)}
+
+/* context window size */
+.cwin{display:flex;align-items:center;gap:1.6em;background:var(--ink);color:var(--paper);padding:.9em 1.4em;margin-top:.4em}
+.cw-big b{font-family:var(--display);font-size:3.6em;line-height:.9;color:var(--survey-on-dark);display:block;direction:ltr}
+.cw-big span{font-size:.95em;color:var(--mutedd)}
+.cw-eq{display:flex;gap:1em;flex-wrap:wrap;font-size:1.15em;font-weight:500}
+.cw-note{margin-inline-start:auto;display:flex;flex-direction:column;gap:.3em;font-size:.95em;color:var(--mutedd);text-align:start}
+.cw-note .mono{color:var(--paper)}
+
+/* magic / mine */
+.mm .card{padding:1.5em}
+.mm .card b{font-family:var(--display);font-size:3em;line-height:1;margin-bottom:.4em}
+.mm .card .li{font-size:1.45em;margin-top:.4em}
+.mm .mine{border-color:var(--survey)}
+.mm .mine b{color:var(--survey)}
+
+/* question vs analysis */
+.qa .card{padding:1.4em}
+.qa .card b{font-family:var(--display);font-size:2.8em;line-height:1}
+.qa .ex{font-size:1.15em;margin-top:.6em;font-weight:500}
+.flow{display:flex;gap:.4em;margin-top:1em;flex-wrap:wrap;align-items:center}
+.flow span{border:1px solid var(--ink);padding:.3em .7em;font-weight:500}
+.flow em{font-style:normal;color:var(--survey);font-weight:700}
+
+/* full-screen picture */
+.slide.full{padding:2.5vh 2.5vw;background:#0b1512;align-items:center}
+.slide.full img{width:100%;height:100%;object-fit:contain;display:block}
+
+/* koko */
+.koko{align-self:flex-start;padding:1.4em 2em}
+.koko p{font-size:3.4em;font-family:var(--display);font-weight:700;line-height:1}
+
+/* real or AI */
+.pics-slide{padding:2.2vh 2vw;gap:1.2vh}
+.pics-title{font-size:3em}
+.pics{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:1vh 1vw}
+.pic{position:relative;margin:0;min-height:0;overflow:hidden;outline:.3em solid transparent;outline-offset:-.3em}
+.pic img{display:block;width:100%;height:100%;object-fit:cover}
+.pic .lt{position:absolute;top:.4em;inset-inline-start:.5em;font-family:var(--display);font-weight:700;font-size:3em;line-height:1;color:#fff;text-shadow:0 .05em .25em rgba(0,0,0,.6)}
+.pic .note{position:absolute;bottom:0;inset-inline:0;background:rgba(11,21,18,.82);color:#fff;font-weight:700;font-size:1.35em;padding:.4em .8em}
+.pic .note.good{background:var(--survey)}
+.pic.real.mark{outline-color:var(--survey)}
+
+/* players */
+.card.cn{position:relative;border-color:#c0392b}
+.flag{position:absolute;top:.6em;inset-inline-end:.7em;font-style:normal;font-size:.75em;font-weight:700;color:#fff;background:#c0392b;padding:.1em .6em}
+.more{font-size:1.15em;color:var(--muted)}
+.more .cnt{color:#c0392b;font-weight:700}
+.more .cnt::after{content:" (סין)";font-weight:400;font-size:.8em}
+
+/* engines */
+.models{font-family:var(--mono);direction:ltr;text-align:right;font-size:.95em;color:var(--ink);font-weight:500}
+.eng{display:grid;grid-template-columns:repeat(3,1fr);gap:1em}
+.eng .card{display:flex;flex-direction:column;gap:.4em}
+.eng .card b{font-family:var(--display);font-size:2.4em;line-height:1}
+.meter{display:flex;gap:.3em;margin-top:.3em;font-size:.9em;color:var(--muted);align-items:center}
+.meter i{width:1.4em;height:.45em;background:var(--line);display:block}
+.meter i.f{background:var(--ink)}
+.task{margin-top:.6em;padding-top:.6em;border-top:1px dashed var(--line);font-weight:500;font-size:1.1em}
+.task::before{content:"למשל: ";color:var(--survey);font-weight:700}
+
+/* maturity */
+.stairs{display:flex;align-items:flex-end;gap:.6em}
+.step{flex:1;color:var(--paper);background:var(--ink);padding:1em .9em;min-width:0}
+.step b{display:block;font-family:var(--display);font-size:2.4em;line-height:1}
+.step span{display:block;font-size:1em;margin-top:.35em;opacity:.85;line-height:1.35}
+.step:nth-child(1){height:8em;background:#55706a}.step:nth-child(2){height:11.5em}.step:nth-child(3){height:15em;background:var(--survey)}
+.costax{display:flex;justify-content:space-between;border-top:1px solid var(--ink);padding-top:.5em;color:var(--muted);font-weight:500}
+
+/* harness */
+.eqn{display:flex;align-items:center;gap:.8em;font-family:var(--display);font-size:3.6em;font-weight:700;line-height:1;flex-wrap:wrap}
+.eqn .box{border:.05em solid var(--paper);padding:.3em .6em}
+.eqn .box.h{border-color:var(--survey-on-dark);color:var(--survey-on-dark)}
+
+/* assistant */
+.shot{height:68vh;max-height:34em;width:auto;display:block;border:.5em solid var(--ink);border-radius:1.2em;box-shadow:0 1em 2.5em rgba(18,48,42,.2)}
+.as{align-items:center}
+.as>.shotwrap{flex:none}
+.warn{border:1px solid var(--survey);color:var(--survey);padding:.6em 1em;font-weight:700;font-size:1.2em;align-self:flex-start}
+
+/* chart */
+.chart{width:100%;height:auto;max-height:48vh;direction:ltr}
+.chart text{font-family:var(--body);fill:var(--muted);font-size:13px}
+.chart .lab{fill:var(--ink);font-weight:700;font-size:14px}
+.guess{font-size:1.5em;font-weight:500}
+.guess .opt{display:inline-block;border:1px solid var(--ink);padding:.2em .7em;margin:.2em .2em 0 0;font-weight:700}
+
+/* how the model is built */
+.build{display:flex;align-items:flex-start;gap:1em}
+.bpart{flex:1;display:flex;flex-direction:column;gap:.35em;min-width:0}
+.bpart b{font-family:var(--display);font-size:2.6em;line-height:1;margin-top:.3em}
+.bpart>span{color:var(--muted);font-size:1.25em}
+.viz{height:11em;border:.15em solid var(--ink);display:flex}
+.cloud{flex-wrap:wrap;gap:.35em;padding:.8em;align-content:center;justify-content:center;background:var(--card)}
+.cloud i{font-style:normal;background:#dfe6dc;padding:.15em .55em;color:var(--muted);font-size:1em}
+.brain{background:var(--ink);color:var(--paper);flex-direction:column;align-items:center;justify-content:center}
+.brain em{font-style:normal;font-family:var(--display);font-size:3.4em;line-height:1}
+.brain small{color:var(--mutedd);font-size:1.1em}
+.win{border-color:var(--survey);flex-direction:column;gap:.7em;padding:1em;justify-content:center;background:var(--card)}
+.win i{display:block;height:1.5em;width:70%;background:#dfe6dc}
+.win i.me{background:var(--survey);align-self:flex-end;width:55%}
+.barrow{flex:none;height:5.5em;font-size:2em;color:var(--survey);font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.barrow small{font-size:.42em;color:var(--muted);font-weight:500}
+
+/* next pixel */
+.px{display:flex;align-items:center;gap:.6em}
+.px canvas{flex:1;min-width:0;width:0;height:auto;aspect-ratio:4/3;display:block;border:1px solid #3d5a53}
+.pxa{color:var(--survey-on-dark);font-size:2em;font-weight:700}
+
+/* how smart */
+.smart .card{padding:1.5em}
+.smart .card b{font-family:var(--display);font-size:2.8em;line-height:1}
+.smart .card.but{border-color:var(--survey)}
+.smart .card.but .num{color:var(--survey)}
+
+/* agent team */
+.org{display:flex;flex-direction:column;align-items:center;gap:0}
+.onode{border:.12em solid var(--paper);padding:.35em 1.1em;font-weight:700;font-size:1.3em;position:relative;background:var(--ink)}
+.onode.you{border-style:dashed;color:var(--mutedd);border-color:var(--mutedd);margin-bottom:1.1em}
+.onode.lead{background:var(--survey);border-color:var(--survey);color:#fff;margin-bottom:1.1em}
+.onode.you::after,.onode.lead::after{content:"";position:absolute;top:100%;left:50%;height:1.1em;border-left:.12em solid var(--mutedd);margin-top:.12em}
+.obranch{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4em;border-top:.12em solid var(--mutedd);padding-top:1em;width:70%}
+.obranch .onode{text-align:center}
+.obranch .onode::before{content:"";position:absolute;bottom:100%;left:50%;height:1em;border-left:.12em solid var(--mutedd);margin-bottom:.12em}
+
+/* fears */
+.g5{grid-template-columns:repeat(5,1fr)}
+.fears .card{border-top:.3em solid var(--survey);padding:1.3em 1.1em}
+.fears .card b{font-size:1.55em}
+.eqs.two{grid-template-columns:repeat(2,1fr)}
+.goal{font-family:var(--display);font-weight:700;font-size:5.2em;line-height:1}
+
+/* time horizon steps */
+.th{display:grid;grid-template-columns:repeat(3,1fr);gap:1em;align-items:end}
+.th4{grid-template-columns:repeat(4,1fr)}
+.th4 .tstep{border-top:0;padding-top:0}
+.th4 .tstep i{display:block;background:var(--ink);margin-bottom:.6em}
+.th4 .tstep.hot i{background:var(--survey)}
+.th4 .tstep b{font-size:3em;white-space:nowrap}
+.th4 .tstep span:last-child{display:block}
+.tstep{border-top:.3em solid var(--ink);padding-top:.7em}
+.tstep .yr{font-family:var(--mono);color:var(--muted);font-size:.95em;display:block}
+.tstep b{display:block;font-family:var(--display);font-size:4.2em;line-height:1}
+.tstep span{color:var(--muted);font-size:1.1em}
+.tstep.hot{border-color:var(--survey)}.tstep.hot b{color:var(--survey)}
+.big2{font-family:var(--display);font-weight:700;font-size:3.4em;line-height:1}
+
+/* big number */
+.big{font-family:var(--display);font-weight:700;font-size:14em;line-height:.8;color:var(--survey-on-dark)}
+.shift{display:flex;align-items:center;gap:1em;font-family:var(--mono);font-size:1.5em;direction:ltr;justify-content:flex-end}
+
+/* squares */
+.eqs{display:grid;grid-template-columns:repeat(3,1fr);gap:1em}
+.eq{border:1px solid #3d5a53;padding:1.2em;text-align:center}
+.eq{padding:1.8em 1em}.eq strong{font-family:var(--mono);font-weight:500;font-size:2.4em;white-space:nowrap;display:block;direction:ltr}
+.eq span{color:var(--mutedd);font-size:1.3em}
+.eq.bad{border-color:var(--survey-on-dark)}.eq.bad strong{color:var(--survey-on-dark)}
+
+.rules .card{border-top:.3em solid var(--ink);padding:1.6em}.rules .card b{font-size:1.7em}.rules .card span{font-size:1.25em}
+
+@media (max-width:760px){
+  .slide{padding:3em 1.8em;font-size:max(9px,min(3vw,2.3vh))}
+  .g4,.pics,.g5,.th4{grid-template-columns:repeat(2,1fr)} .build{flex-direction:column} .barrow{height:auto;align-self:center} .wall{grid-template-columns:repeat(6,1fr);grid-template-rows:none;grid-auto-rows:auto} .clip{grid-column:span 3 !important} .clip .s1,.clip .s2{font-size:1.3em} .g3,.eqs,.eng,.ctx{grid-template-columns:1fr}
+  .cols{flex-direction:column;align-items:stretch}
+  .coords,.coords2{grid-template-columns:1fr}
+  .route{grid-template-columns:repeat(2,1fr);row-gap:1.6em}.route::before{display:none}
+  .shot{height:46vh}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .rv{transition:none}
+  .slide.active .clip{animation:none;opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<main class="deck" id="deck" tabindex="0" aria-label="מצגת. לחיצה, רווח או חץ שמאלה מתקדמים. חץ ימינה חוזר.">
+
+<!-- 1 -->
+<section class="slide cover">
+  <div class="rule"></div>
+  <h1>AI ו־GeoAI</h1>
+</section>
+
+<!-- 2 -->
+<section class="slide me">
+  <div class="me-wrap">
+    <img class="me-av" src="img/avatar.jpg" alt="אווטר של יהודה הורן">
+    <div class="me-txt">
+      <h1>יהודה הורן</h1>
+      <p class="me-yrs"><b><bdi>15+</bdi></b> שנים בדאטה ו־GIS</p>
+      <a class="me-link mono" href="https://geoint.co.il/" target="_blank" rel="noopener">geoint.co.il</a>
+    </div>
+  </div>
+</section>
+
+<!-- 3 FOMO wall -->
+<section class="slide wall-slide" data-anim>
+  <div class="wall" aria-label="כותרות מהשנה האחרונה. אלה שמופיעות עם שם מקור אמיתיות, והשאר להמחשה">
+    <div class="clip np he" style="--i:0;--r:-1deg;grid-column:span 5"><span class="srcn">כלכליסט</span><p class="s2">בנק ישראל: עובדים שלא יעברו הכשרה ב־AI ימצאו עצמם מחוץ לשוק העבודה</p></div>
+    <div class="clip web en" style="--i:1;--r:0.8deg;grid-column:span 4"><span class="srcn">Quanta Magazine</span><p class="s1">The AI Revolution in Math Has Arrived</p></div>
+    <div class="clip cream he" style="--i:2;--r:-0.6deg;grid-column:span 3"><p class="s2">השקה שלישית החודש: ״הדור הבא כבר כאן״</p></div>
+    <div class="clip web he" style="--i:3;--r:1.1deg;grid-column:span 3"><p class="s2">עוד כלי חדש שכולם כבר משתמשים בו</p></div>
+    <div class="clip np en" style="--i:4;--r:-0.4deg;grid-column:span 5"><span class="srcn">Nature</span><p class="s2">Humans outperform AI at this highly rigorous mathematics test</p></div>
+    <div class="clip np red he" style="--i:5;--r:0.7deg;grid-column:span 4"><span class="srcn">מעריב</span><p class="s2">עליית המכונות: 99% מהמנכ״לים נערכים להחליף את העובדים ב־AI</p></div>
+    <div class="clip cream en" style="--i:6;--r:-0.9deg;grid-column:span 4"><span class="srcn">TechCrunch</span><p class="s2">AI models are starting to crack high-level math problems</p></div>
+    <div class="clip np he" style="--i:7;--r:0.5deg;grid-column:span 3"><p class="s2">רחפן אוטונומי סורק מחוז שלם ומדווח על חריגות</p></div>
+    <div class="clip web he" style="--i:8;--r:-0.7deg;grid-column:span 5"><span class="srcn">ביזפורטל</span><p class="s3">המירוץ לסוכן האישי: ענקיות הטכנולוגיה הופכות כל משתמש למפתח</p></div>
+    <div class="clip np en" style="--i:9;--r:1deg;grid-column:span 4"><span class="srcn">eWeek</span><p class="s2">OpenAI Just Solved 5 of 10 ‘Impossible’ Math Problems</p></div>
+    <div class="clip web en" style="--i:10;--r:-0.5deg;grid-column:span 4"><span class="srcn">Admix</span><p class="s3">METR Says AI Agents Can Now Run 40-Hour Tasks. The Fine Print Says Not Really.</p></div>
+    <div class="clip cream he" style="--i:11;--r:0.9deg;grid-column:span 4"><p class="s1">מפות שמתעדכנות לבד מתצלומי לוויין</p></div>
+    <div class="clip np red he" style="--i:12;--r:-1.1deg;grid-column:span 3"><p class="s2">״מי שלא ילמד עכשיו יישאר מאחור״</p></div>
+    <div class="clip np en" style="--i:13;--r:0.4deg;grid-column:span 4"><span class="srcn">Scientific American</span><p class="s2">AI just got its toughest math test yet. The results are mixed</p></div>
+    <div class="clip web he" style="--i:14;--r:-0.8deg;grid-column:span 5"><p class="s1">נחיל סוכנים בנה דפדפן במשך שבוע, בלי מגע יד אדם</p></div>
+  </div>
+  <div class="wall-q rv">
+    <h2>מי מרגיש<br><span class="hl">מאחור</span>?</h2>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide dark">
+  <h1>בלי לחץ.<br><span class="hl">תבואו עם סקרנות ותעיזו.</span></h1>
+  <p class="sub">כולם מרגישים FOMO. גם מי שבונה את זה מרגיש את זה.</p>
+  <div class="grid g3">
+    <div class="card"><b>פחות רעש</b><span>לא כל השקה מחייבת אתכם</span></div>
+    <div class="card"><b>עקרונות</b><span>מה שלא משתנה כל חודש</span></div>
+    <div class="card"><b>מחר בבוקר</b><span>שלושה דברים שעובדים בעבודה</span></div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <h2>המסלול של היום</h2>
+  <div class="route">
+    <div class="stop here"><i style="background:var(--b1)"></i><b>שפה משותפת</b><span>עקרונות בסיס, איך זה עובד וממה להיזהר</span></div>
+    <div class="stop"><i style="background:var(--b2)"></i><b>בונים ביחד</b><span>לא מפחדים לכתוב קוד</span></div>
+    <div class="stop"><i style="background:var(--b3)"></i><b>דאטה</b><span>איסוף, ניקוי ואוטומציה</span></div>
+    <div class="stop"><i style="background:var(--b4)"></i><b>GeoAI</b><span>כלים, תצ״א, רחפנים ועוד</span></div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <h2>השלימו את המשפט</h2>
+  <div class="cols">
+    <div class="stack" style="flex:1.5">
+      <p class="sentence">בבוקר אני שותה כוס <span class="blank">?</span></p>
+      <div class="prompt">
+        <span class="lbl">הקלידו בצ׳אט שלכם</span>
+        <p>השלם במילה אחת בלבד: בבוקר אני שותה כוס</p>
+      </div>
+    </div>
+    <div class="stack rv">
+      <div class="bars">
+        <div class="bar"><span>קפה</span><i style="width:71%"></i><em>71%</em></div>
+        <div class="bar"><span>תה</span><i style="width:18%"></i><em>18%</em></div>
+        <div class="bar"><span>מים</span><i style="width:8%"></i><em>8%</em></div>
+        <div class="bar"><span>מיץ</span><i style="width:3%"></i><em>3%</em></div>
+      </div>
+      <p class="src">מספרים להמחשה. מי קיבל משהו אחר?</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide dark">
+  <h1>הוא לא יודע.<br><span class="hl">הוא משלים.</span></h1>
+  <p class="sub">מילה אחרי מילה, לפי מה שהכי סביר. גם כשהוא טועה, זה נשמע בטוח.</p>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <div class="build">
+    <div class="bpart"><div class="viz cloud"><i>ויקיפדיה</i><i>ספרים</i><i>קוד</i><i>חדשות</i><i>פורומים</i><i>מאמרים</i><i>מדריכים</i><i>חוקים</i><i>שירים</i><i>בלוגים</i><i>מתכונים</i><i>מפות</i><i>עוד ועוד</i></div><b>כל מה שנכתב</b><span>נקרא פעם אחת, עד תאריך מסוים</span></div>
+    <span class="barrow rv" data-g="m">←<small>אימון</small></span>
+    <div class="bpart rv" data-g="m"><div class="viz brain"><em>דפוסים</em><small>לא טקסטים</small></div><b>המודל</b><span>קפוא מאז האימון</span></div>
+    <span class="barrow rv" data-g="c">←</span>
+    <div class="bpart rv" data-g="c"><div class="viz win"><i></i><i class="me"></i><i></i></div><b>הצ׳אט שלכם</b><span>רק כאן אתם שולטים</span></div>
+  </div>
+</section>
+
+<!-- context -->
+<section class="slide">
+  <h2>קונטקסט מהודק <span class="hl">הוא המלך</span></h2>
+  <p class="sub">המודל רואה רק מה שנתתם לו. הוא לא מכיר את התיק שלכם.</p>
+  <div class="ctx" style="margin-top:1.4em">
+    <div class="box"><b>ערימה</b>
+      <div class="pile"><span>12 קבצים</span><span>כל המיילים</span><span>תקנון 2019</span><span>טיוטה ישנה</span><span>צילומי מסך</span><span>עוד דוח</span><span>תיקייה שלמה</span><span>״תסתדר״</span><span>גרסה 3 סופית</span><span>גרסה 4</span></div>
+    </div>
+    <div class="box good"><b>מהודק</b>
+      <div class="tight"><span>המטרה במשפט אחד</span><span>הקובץ הרלוונטי</span><span>איך נראית תשובה טובה</span></div>
+    </div>
+  </div>
+  <div class="cwin">
+    <div class="cw-big"><b>~1M</b><span>טוקנים בחלון</span></div>
+    <div class="cw-eq"><span>≈ 750 אלף מילים באנגלית</span><span>≈ 3,000 עמודים</span><span>≈ 8 רומנים</span></div>
+    <div class="cw-note"><span class="mono">Claude · GPT · Gemini · DeepSeek</span><span>בעברית נכנס פחות, ובחלון מלא הוא קורא פחות טוב</span></div>
+  </div>
+</section>
+
+<!-- 9 tweet -->
+<section class="slide full">
+  <img src="img/tweet.jpg" alt="ציוץ של רן בר-זיק: אני רואה את הטעויות של האייג׳נט ודואג למנוע אותן באמצעות קונטקסט. בתמונה ערימת פסולת מתחת לשלט שאוסר להשליך פסולת">
+</section>
+
+<!-- 10 -->
+<section class="slide mm">
+  <h2>צל״ש <span class="hl">או</span> טר״ש</h2>
+  <div class="grid g2">
+    <div class="card"><b>צל״ש</b>
+      <div class="li">ניסוח וסיכום</div><div class="li">תרגום והסבר</div><div class="li">קוד ונוסחאות</div><div class="li">טיוטה ראשונה לכל דבר</div>
+    </div>
+    <div class="card mine"><b>טר״ש<sup class="star">*</sup></b>
+      <div class="li">עובדות ותאריכים</div><div class="li">מספרים וחישובים</div><div class="li">מקורות וציטוטים</div><div class="li">מה שקרה אתמול</div>
+    </div>
+  </div>
+  <p class="footnote"><span class="star">*</span> המודלים הולכים ונהיים טובים ומדויקים יותר ויותר</p>
+</section>
+
+<!-- 11a coords: famous place -->
+<section class="slide">
+  <div class="coords">
+    <div class="cq">
+      <h2>תשאלו את המודל <span class="hl">המועדף עליכם</span></h2>
+      <div class="prompt">
+        <span class="lbl">שאלה ראשונה</span>
+        <p>״בלי להפעיל אף כלי: תן לינק לגוגל מפות לקואורדינטות של הכותל המערבי״</p>
+      </div>
+      <p class="sub">העתיקו את התשובה לגוגל מפות. איפה נחתתם?</p>
+    </div>
+    <figure class="shotmap rv"><img src="img/kotel.jpg" alt="מפה של אזור הכותל עם שלוש נקודות של מודלים שונים, כולן על הכותל"><figcaption>כל המודלים נחתו על הכותל</figcaption></figure>
+  </div>
+</section>
+
+<!-- 11b coords: local place -->
+<section class="slide">
+  <div class="coords">
+    <div class="cq">
+      <h2>ועכשיו</h2>
+      <div class="prompt">
+        <span class="lbl">שאלה שנייה</span>
+        <p>״בלי להפעיל אף כלי: תן לינק לגוגל מפות לקואורדינטות של חוות נחל מכוך״</p>
+      </div>    </div>
+    <figure class="shotmap tall rv"><img src="img/michuch_all.jpg" alt="מפת ישראל עם שלוש נקודות של מודלים שונים, רחוקות מאוד זו מזו"><figcaption>כל מודל, מקום אחר</figcaption></figure>
+  </div>
+</section>
+
+<!-- 11c coords: the lesson -->
+<section class="slide">
+  <div class="coords2">
+    <figure class="shotmap"><img src="img/michuch_zoom.jpg" alt="מפה מקורבת של אזור חוות נחל מכוך, עם קו מהחווה אל הנקודה שהמודל הקרוב ביותר החזיר"><figcaption class="mname">Gemini</figcaption></figure>
+    <figure class="shotmap wide"><img src="img/michuch_text.jpg" alt="תשובת מודל: קואורדינטות משוערות עם הסתייגות, ותיאור של אזור אחר לגמרי"><figcaption class="mname">Claude</figcaption></figure>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide dark">
+  <h2>לא רק המילה הבאה. גם <span class="hl">הפיקסל הבא.</span></h2>
+  <div class="px" id="px">
+    <canvas width="480" height="360" aria-hidden="true"></canvas><span class="pxa">←</span>
+    <canvas width="480" height="360" aria-hidden="true"></canvas><span class="pxa">←</span>
+    <canvas width="480" height="360" aria-hidden="true"></canvas><span class="pxa">←</span>
+    <canvas width="480" height="360" role="img" aria-label="תמונה שמתבהרת בהדרגה מרעש"></canvas>
+  </div>
+  <p class="sub">אותו עיקרון: מרעש לתמונה, צעד אחרי צעד. וגם לקול ולווידאו.</p>
+</section>
+
+<!-- real or AI -->
+<section class="slide dark pics-slide">
+  <h2 class="pics-title">רק אחת <span class="hl">אמיתית</span>. איזו?</h2>
+  <div class="pics">
+    <figure class="pic"><img src="img/g1.jpg" alt="תצלום אוויר א"><span class="lt">א</span><span class="note rv" data-g="n">נוסף מבנה גדול</span></figure>
+    <figure class="pic"><img src="img/g2.jpg" alt="תצלום אוויר ב"><span class="lt">ב</span><span class="note rv" data-g="n">נוסף כביש סלול</span></figure>
+    <figure class="pic real"><img src="img/real.jpg" alt="תצלום אוויר ג"><span class="lt">ג</span><span class="note good rv" data-g="n">אמיתית: זה המקור</span></figure>
+    <figure class="pic"><img src="img/g3.jpg" alt="תצלום אוויר ד"><span class="lt">ד</span><span class="note rv" data-g="n">נוספו חממות</span></figure>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide">
+  <h2>מפת השחקנים</h2>
+  <div class="grid g4">
+    <div class="card"><b>OpenAI</b><span>ChatGPT · סגור</span></div>
+    <div class="card"><b>Anthropic</b><span>Claude · סגור</span></div>
+    <div class="card"><b>Google</b><span>Gemini · סגור</span></div>
+    <div class="card"><b>xAI</b><span>Grok · סגור</span></div>
+    <div class="card"><b>Meta</b><span>Llama · פתוח</span></div>
+    <div class="card"><b>Mistral</b><span>אירופה · פתוח</span></div>
+    <div class="card cn"><b>DeepSeek</b><span>DeepSeek · פתוח</span><em class="flag">סין</em></div>
+    <div class="card cn"><b>Alibaba</b><span>Qwen · פתוח</span><em class="flag">סין</em></div>
+  </div>
+  <p class="more">ועוד: <span class="cnt">Kimi</span> · <span class="cnt">GLM</span> · <span class="cnt">MiniMax</span> · Microsoft Phi · Cohere · AI21 Jamba · IBM Granite</p>
+  <p class="sub">סגור בענן: חזק ונוח, והמידע יוצא. פתוח ומקומי: המידע נשאר אצלכם.</p>
+</section>
+
+<!-- 14 -->
+<section class="slide">
+  <h2>לא הורגים יתוש <span class="hl">עם תותח</span></h2>
+  <div class="eng">
+    <div class="card"><b>קטן ומהיר</b>
+      <div class="models">Claude Haiku · Gemini Flash</div>
+      <div class="meter">מהירות <i class="f"></i><i class="f"></i><i class="f"></i></div>
+      <div class="meter">עלות <i class="f"></i><i></i><i></i></div>
+      <div class="task">לתקן ניסוח של מייל</div>
+    </div>
+    <div class="card"><b>אמצע הדרך</b>
+      <div class="models">Claude Sonnet · GPT</div>
+      <div class="meter">מהירות <i class="f"></i><i class="f"></i><i></i></div>
+      <div class="meter">עלות <i class="f"></i><i class="f"></i><i></i></div>
+      <div class="task">לסכם דוח של 40 עמודים</div>
+    </div>
+    <div class="card"><b>חזק וחושב</b>
+      <div class="models">Claude Opus · Gemini Pro</div>
+      <div class="meter">מהירות <i class="f"></i><i></i><i></i></div>
+      <div class="meter">עלות <i class="f"></i><i class="f"></i><i class="f"></i></div>
+      <div class="task">לבנות אפליקציה</div>
+    </div>
+  </div>
+  <p class="sub">החזק ביותר הוא לרוב איטי, יקר וחופר.</p>
+</section>
+
+<!-- 15 -->
+<section class="slide dark">
+  <p class="sub">אותה רמת ביצוע עולה כל שנה</p>
+  <div class="cols">
+    <div class="big">÷13</div>
+    <div class="stack">
+      <div class="shift"><span>$0.30</span><span style="color:var(--survey-on-dark)">→</span><span>$0.0004</span></div>
+      <p class="sub">מחיר לשאלה באותו מבחן, בתוך שנה וחצי</p>
+    </div>
+  </div>
+  <p class="src">מקור: Epoch AI, 2026. המודלים החזקים ביותר דווקא לא הוזלו.</p>
+</section>
+
+<!-- how smart -->
+<section class="slide smart">
+  <h2>כמה הוא חכם? <span class="hl">חכם מאוד.</span></h2>
+  <div class="grid g3">
+    <div class="card"><span class="num">מתמטיקה</span><b>פתר בעיה פתוחה בת 80 שנה</b></div>
+    <div class="card"><span class="num">קוד</span><b>30 אלף שורות קוד ב־25 שעות רצופות</b></div>
+    <div class="card"><span class="num">רפואה</span><b>אבחן מקרי מיון טוב יותר מרופאים מנוסים</b></div>
+  </div>
+  <p class="src">OpenAI · Science · 2026</p>
+</section>
+
+<!-- maturity -->
+<section class="slide">
+  <div>
+    <div class="stairs">
+      <div class="step"><b>צ׳אט</b><span>שואלים ועונים, כל פעם מאפס</span></div>
+      <div class="step rv"><b>צ׳אט שמכיר אתכם</b><span>מחובר למסמכים ולנתונים של הארגון</span></div>
+      <div class="step rv"><b>סוכנים</b><span>מבצעים משימה בכמה שלבים, לבד</span></div>
+    </div>
+    <div class="costax"><span>זול ומהיר</span><span>כל מדרגה עולה עוד זמן וכסף</span></div>
+  </div>
+</section>
+
+<!-- 17 -->
+<section class="slide dark">
+  <div class="eqn"><span class="box">מודל</span><span>+</span><span class="box h">Harness</span><span>=</span><span>סוכן</span></div>
+  <p class="sub">המודל הוא המוח. ה־Harness הוא כל מה שעוטף אותו והופך אותו לעובד.</p>
+  <div class="grid g4 rv">
+    <div class="card"><b>כלים</b><span>חיפוש, קבצים, הרצת קוד</span></div>
+    <div class="card"><b>זיכרון</b><span>מה נעשה ומה נשאר</span></div>
+    <div class="card"><b>לולאה</b><span>מתכנן, פועל, בודק, מתקן</span></div>
+    <div class="card"><b>הרשאות</b><span>מה מותר בלי לשאול</span></div>
+  </div>
+</section>
+
+<!-- 18 -->
+<section class="slide">
+  <div class="cols as">
+    <div class="shotwrap"><img class="shot" src="img/wa.jpg" alt="צילום מסך של שיחת וואטסאפ עם עוזר אישי שעוצר לפני הרשמה לאירוע"></div>
+    <div class="stack">
+      <h2>עוזר אישי <span class="hl">בוואטסאפ</span></h2>
+      <div class="li">קיבל הוראה של מילה אחת: ״תירשם״</div>
+      <div class="li">בדק לפני שביצע, ומצא שני דברים שלא ידענו</div>
+      <div class="li">תפס טעות של עצמו ותיקן</div>
+      <div class="li">עצר ושאל, במקום להחליט לבד</div>
+      <div class="warn">גישה למייל, ליומן ולכסף היא גם סיכון</div>
+    </div>
+  </div>
+</section>
+
+<!-- agents: long tasks -->
+<section class="slide">
+  <h2>כמה עבודה סוכן <span class="hl">מסיים לבד</span>?</h2>
+  <div class="th th4">
+    <div class="tstep"><i style="height:.5em"></i><span class="yr">2023</span><b>דקות</b><span>&nbsp;</span></div>
+    <div class="tstep"><i style="height:2em"></i><span class="yr">תחילת 2025</span><b>כשעה</b><span>&nbsp;</span></div>
+    <div class="tstep"><i style="height:5.5em"></i><span class="yr">תחילת 2026</span><b>יום עבודה</b><span>&nbsp;</span></div>
+    <div class="tstep hot"><i style="height:11em"></i><span class="yr">סוף 2026</span><b>27 שעות</b><span>כשלושה ימי עבודה של מומחה</span></div>
+  </div>
+  <p class="big2">פי 2 <span class="hl">כל 3.6 חודשים</span></p>
+  <p class="src">מקור: METR, נובמבר 2026. משימות תוכנה שאפשר לבדוק, בהצלחה של 50%.</p>
+</section>
+
+<!-- agents: teams -->
+<section class="slide dark">
+  <h2>מסוכן אחד <span class="hl">לצוות שלם</span></h2>
+  <div class="org">
+    <div class="onode you">אתם</div>
+    <div class="onode lead">סוכן מנהל</div>
+    <div class="obranch"><div class="onode">חוקר</div><div class="onode">בונה</div><div class="onode">בונה</div><div class="onode">בודק</div></div>
+  </div>
+  <div class="grid g3">
+    <div class="card"><b>Subagents</b><span>סוכן שמפעיל סוכנים, במקביל</span></div>
+    <div class="card"><b>AI workforce</b><span>צוות סוכנים עם תפקידים קבועים</span></div>
+    <div class="card"><b>Code factory</b><span>קו ייצור: מדרישה ועד קוד בדוק</span></div>
+  </div>
+</section>
+
+<!-- 20 -->
+<section class="slide dark">
+  <h2>AI מעלה אתכם <span class="hl">בריבוע</span>?</h2>
+  <div class="eqs">
+    <div class="eq"><strong>10² = 100</strong><span>מומחה נהיה חזק בהרבה</span></div>
+    <div class="eq"><strong>1² = 1</strong><span>באמצע, נשארים במקום</span></div>
+    <div class="eq bad"><strong>0.9² = 0.81</strong><span>מתחת לרף, יורדים</span></div>
+  </div>
+</section>
+
+<!-- close the gap, then jump -->
+<section class="slide dark">
+  <h2>קודם משלימים. <span class="hl">אחר כך קופצים.</span></h2>
+  <div class="eqs two">
+    <div class="eq"><strong>0.9 → 1.1</strong><span>שואלים בלי בושה, מבינים, מתרגלים</span></div>
+    <div class="eq bad rv" data-g="j"><strong>1.1² = 1.21</strong><span>עכשיו הריבוע עובד בשבילכם</span></div>
+  </div>
+  <p class="goal rv" data-g="j">זו המטרה של היום.</p>
+</section>
+
+<!-- fears -->
+<section class="slide fears">
+  <h2>ממה <span class="hl">להיזהר</span>?</h2>
+  <div class="grid g5">
+    <div class="card"><b>ממציא בביטחון</b><span>ראינו בחווה</span></div>
+    <div class="card"><b>המידע יוצא החוצה</b><span>מה שהעליתם כבר לא רק שלכם</span></div>
+    <div class="card"><b>זיופים</b><span>תמונה, קול, וידאו</span></div>
+    <div class="card"><b>סוכן עם הרשאות</b><span>פועל בשמכם, וגם טועה בשמכם</span></div>
+    <div class="card"><b>תלות</b><span>מפסיקים לחשוב לבד</span></div>
+  </div>
+</section>
+
+<!-- 21 -->
+<section class="slide rules">
+  <div class="grid g3">
+    <div class="card"><span class="num">01</span><b>נזהרים ממידע רגיש</b><span>שימו לב איזה מידע אתם מעלים ואם צריך אישור</span></div>
+    <div class="card"><span class="num">02</span><b>בודקים כל תוצאה</b><span>מספרים, שמות, מיקומים</span></div>
+    <div class="card"><span class="num">03</span><b>האחריות נשארת אצלכם</b><span>המודל מציע, אתם חותמים</span></div>
+  </div>
+</section>
+
+<!-- 22 -->
+<section class="slide dark">
+  <h1>מאחור או בחזית?</h1>
+  <p class="sub" style="font-size:1.8em">עכשיו יש לכם מפה. <span class="hl">בואו נבנה.</span></p>
+</section>
+
+</main>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var deck=document.getElementById('deck');
+  var slides=[].slice.call(deck.querySelectorAll('.slide'));
+  var cur=0;
+  // group reveals: items sharing data-g on one slide appear together
+  function nextGroup(s){
+    var h=s.querySelector('.rv:not(.on)');
+    if(!h) return null;
+    var g=h.getAttribute('data-g');
+    return g?[].slice.call(s.querySelectorAll('.rv[data-g="'+g+'"]:not(.on)')):[h];
+  }
+  function prevGroup(s){
+    var on=s.querySelectorAll('.rv.on');
+    if(!on.length) return null;
+    var last=on[on.length-1],g=last.getAttribute('data-g');
+    return g?[].slice.call(s.querySelectorAll('.rv.on[data-g="'+g+'"]')):[last];
+  }
+  function go(i){
+    i=Math.max(0,Math.min(slides.length-1,i));
+    var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    slides[i].scrollIntoView({behavior:reduce?'auto':'smooth',inline:'start',block:'nearest'});
+  }
+  function next(){
+    var g=nextGroup(slides[cur]);
+    if(g){g.forEach(function(el){el.classList.add('on');}); if(slides[cur].querySelector('.pic .note.on')) slides[cur].querySelector('.pic.real').classList.add('mark');}
+    else go(cur+1);
+  }
+  function prev(){
+    var g=prevGroup(slides[cur]);
+    if(g){g.forEach(function(el){el.classList.remove('on');}); var r=slides[cur].querySelector('.pic.real'); if(r&&!slides[cur].querySelector('.pic .note.on')) r.classList.remove('mark');}
+    else go(cur-1);
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){cur=slides.indexOf(e.target);e.target.classList.add('active');}
+        else e.target.classList.remove('active');
+      });
+    },{root:deck,threshold:0.6});
+    slides.forEach(function(s){io.observe(s);});
+  } else { slides[0].classList.add('active'); }
+  deck.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('a')) return; if(e.button===0) next(); });
+  deck.addEventListener('contextmenu',function(e){ e.preventDefault(); prev(); });
+  document.addEventListener('keydown',function(e){
+    var k=e.key;
+    if(k==='ArrowLeft'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();next();}
+    else if(k==='ArrowRight'||k==='PageUp'||k==='Backspace'){e.preventDefault();prev();}
+    else if(k==='Home'){e.preventDefault();go(0);}
+    else if(k==='End'){e.preventDefault();go(slides.length-1);}
+    else if(k==='f'||k==='F'){
+      try{ if(document.fullscreenElement) document.exitFullscreen(); else { var p=document.documentElement.requestFullscreen(); if(p&&p.catch) p.catch(function(){}); } }catch(err){}
+    }
+  });
+
+  // "next pixel": the same patch of terrain, from pure noise to a clear picture
+  (function(){
+    var box=document.getElementById('px'); if(!box) return;
+    var cvs=[].slice.call(box.querySelectorAll('canvas')), img=new Image(), seed=7;
+    function rnd(){ seed=(seed*16807)%2147483647; return seed/2147483647; }
+    var levels=[1,.62,.3,0], blocks=[40,16,6,1];
+    img.onload=function(){
+      cvs.forEach(function(c,k){
+        var x=c.getContext('2d'), W=c.width, H=c.height, b=blocks[k];
+        var sw=img.width*.42, sx=img.width-sw, sh=sw*H/W, sy=(img.height-sh)/2;
+        var t=document.createElement('canvas'); t.width=Math.max(1,Math.round(W/b)); t.height=Math.max(1,Math.round(H/b));
+        t.getContext('2d').drawImage(img,sx,sy,sw,sh,0,0,t.width,t.height);
+        x.imageSmoothingEnabled=(b===1); x.drawImage(t,0,0,W,H);
+        var n=levels[k], cell=6;
+        if(n>0) for(var yy=0; yy<H; yy+=cell) for(var xx=0; xx<W; xx+=cell){
+          var g=Math.round(rnd()*255); x.fillStyle='rgba('+g+','+Math.round(g*.9+rnd()*25)+','+Math.round(g*.8+rnd()*50)+','+(n>=1?1:n*(.45+rnd()*.55))+')'; x.fillRect(xx,yy,cell,cell);
+        }
+      });
+    };
+    img.src='img/real.jpg';
+  })();
+  deck.focus();
+})();
+</script>
+</body>
+</html>

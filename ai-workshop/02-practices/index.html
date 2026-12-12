@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>פרקטיקות AI בסיסיות</title>
+<meta name="claude:search" content="עמוד סדנה בעברית על פרקטיקות עבודה בסיסיות עם צ'אט AI: כתיבת פרומפטים, הרגלי עבודה עם הכלי וארגז כלים לתמונה ומודעות, מצגת, תמלול ומחקר. לוחצים על הדגמות צ'אט שמתקדמות הודעה אחרי הודעה, מעתיקים פרומפטים מוכנים ומרכיבים פרומפט לתמונה. עיצוב בגווני נייר וירוק כהה עם כתום, ובסוף דף עזר מרוכז (cheat sheet).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&family=Karantina:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout: one scrolling page in three numbered parts plus a cheat sheet. Dark bands open each part, practices are flat square cards. Paper and deep green; survey orange marks what to click or fill in. */
+  --paper:#eef1ea;--ink:#12302a;--ink2:#1d4038;--muted:#586b65;--line:#c6cfc5;--card:#fbfcf9;--survey:#f2541b;--survey-on-dark:#ff8a57;--mutedd:#b7c6bf;
+  --display:"Karantina","Heebo","Arial Hebrew",Arial,sans-serif;--body:"Heebo","Segoe UI","Arial Hebrew",Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:clamp(15px,.55vw + 11px,21px);scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.5}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:.95;text-wrap:balance}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:.18rem solid var(--survey);outline-offset:.12rem}
+.wrap{max-width:66rem;margin-inline:auto;padding-inline:clamp(16px,4vw,3rem)}
+.mono{font-family:var(--mono);direction:ltr;unicode-bidi:isolate}
+section[id],.pr{scroll-margin-top:3.6rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:sticky;top:0;z-index:20;background:var(--ink);color:var(--paper)}
+.bar .wrap{display:flex;align-items:center;gap:1rem;min-height:3.1rem}
+.bar b{font-family:var(--display);font-size:1.7rem;line-height:1;white-space:nowrap}
+.bar nav{display:flex;margin-inline-start:auto;overflow-x:auto;min-width:0;scrollbar-width:none}
+.bar nav::-webkit-scrollbar{display:none}
+.bar a{color:var(--mutedd);text-decoration:none;padding:.85rem .8rem;white-space:nowrap;font-weight:500;font-size:.95rem}
+.bar a:hover,.bar a.here{color:var(--paper)}
+.bar a.here{box-shadow:inset 0 -.22rem 0 var(--survey)}
+.bar a i{font-style:normal;font-family:var(--mono);color:var(--survey-on-dark);margin-inline-end:.45em;font-size:.85em}
+@media (max-width:640px){.bar b{display:none}.bar .wrap{padding-inline:6px}.bar nav{margin-inline-start:0;flex:1;justify-content:space-between}.bar a{padding:.85rem .45rem;font-size:.9rem}.bar a i{display:none}}
+</style>
+<div class="bar"><div class="wrap">
+  <b>פרקטיקות AI</b>
+  <nav aria-label="ניווט בעמוד">
+    <a href="#prompt"><i>01</i>כותבים פרומפט</a>
+    <a href="#work"><i>02</i>עובדים עם הכלי</a>
+    <a href="#toolbox"><i>03</i>ארגז כלים</a>
+    <a href="#cheatsheet">דף עזר</a>
+  </nav>
+</div></div>
+
+<style>
+.cover{padding-block:clamp(2.2rem,6vw,4.5rem) 1rem;display:grid;gap:1.3rem;justify-items:start}
+.tag{display:inline-flex;align-items:center;gap:.5em;font-size:.85rem;font-weight:700;padding:.3em .9em;border:1px solid currentColor;white-space:nowrap}
+.tag::before{content:"";width:.6em;height:.6em;background:var(--survey);border-radius:50%}
+h1{font-size:clamp(3.8rem,11vw,9rem)}
+.rule{width:6rem;height:.4rem;background:var(--survey)}
+.sub{font-size:1.3rem;line-height:1.5;color:var(--muted);max-width:34em}
+.route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;border-top:.18rem dashed var(--ink);margin-top:1.2rem}
+.route a{display:grid;gap:.3rem;align-content:start;padding:1.4rem 1rem .6rem 0;position:relative;text-decoration:none}
+.route a::before{content:"";position:absolute;top:-.62rem;inset-inline-start:0;width:1.05rem;height:1.05rem;border-radius:50%;background:var(--survey);border:.2rem solid var(--paper)}
+.route .num{font-family:var(--mono);font-size:.82rem;color:var(--muted)}
+.route b{font-family:var(--display);font-size:2.5rem;line-height:1}
+.route a:hover b{color:var(--survey)}
+.route span:last-child{color:var(--muted);font-size:1rem;line-height:1.35}
+.legend{list-style:none;display:flex;flex-wrap:wrap;gap:.6rem 1.8rem;color:var(--muted);font-size:1rem;margin-top:.4rem}
+.key{display:inline-block;border:1px solid var(--ink);color:var(--ink);font-weight:700;font-size:.85rem;padding:.12em .6em;margin-inline-end:.45em}
+.legend .tag{color:var(--ink);margin-inline-end:.45em}
+.key.f{border:0;border-bottom:1px dashed var(--survey);font-weight:500;padding-inline:0}
+@media (max-width:760px){.route{grid-template-columns:1fr;border-top:0;border-inline-start:.18rem dashed var(--ink)}.route a{padding:.2rem 1.2rem 1rem 0}.route a::before{top:.4rem;inset-inline-start:-.62rem}}
+</style>
+<header class="cover wrap">
+  <h1>פרקטיקות AI בסיסיות</h1>
+  <div class="rule"></div>
+  <p class="sub">איך כותבים פרומפט, איך עובדים עם הכלי, ואיזה כלים יש.</p>
+  <nav class="route" aria-label="חלקי הסשן">
+    <a href="#prompt"><span class="num">01</span><b>כותבים פרומפט</b><span>מבנה, שאלות, דוגמאות, שלבים, ביקורת</span></a>
+    <a href="#work"><span class="num">02</span><b>עובדים עם הכלי</b><span>קול, צילומי מסך, חיבורים, בחירת מודל</span></a>
+    <a href="#toolbox"><span class="num">03</span><b>ארגז כלים</b><span>תמונה, מצגת, תמלול, מחקר</span></a>
+    <a href="#cheatsheet"><span class="num">+</span><b>דף עזר</b><span>כל הפרומפטים והלינקים במקום אחד</span></a>
+  </nav>
+</header>
+
+<style>
+.part{background:var(--ink);color:var(--paper);padding-block:2.4rem;margin-block:3rem 1.6rem}
+.part .wrap{display:grid;grid-template-columns:auto 1fr;gap:0 1.6rem;align-items:end}
+.part .n{font-family:var(--display);font-size:clamp(4rem,9vw,8rem);line-height:.78;color:var(--survey-on-dark)}
+.part h2{font-size:clamp(2.8rem,6.5vw,5.4rem)}
+.part p{grid-column:2;color:var(--mutedd);font-size:1.15rem;max-width:38em;margin-top:.7rem}
+@media (max-width:640px){.part .wrap{grid-template-columns:1fr;gap:.4rem}.part p{grid-column:1}}
+.stack{display:grid;gap:1.3rem}
+.pr{background:var(--card);border:1px solid var(--line);padding:clamp(1.1rem,2.6vw,2rem);display:grid;gap:1rem;align-content:start;min-width:0}
+.pr-h{display:flex;gap:.9rem;align-items:baseline;flex-wrap:wrap}
+.pr-h .num{font-family:var(--mono);color:var(--survey);font-weight:500}
+.pr-h h3{font-size:clamp(2.1rem,4vw,3.1rem)}
+.pr-h .tag{align-self:center}
+.lead{font-size:1.15rem;line-height:1.5;max-width:40em}
+.hint{color:var(--muted);font-size:1rem;max-width:44em}
+.pr i{font-style:normal}
+/* prompt to copy */
+.p{background:var(--ink);color:var(--paper);border-inline-start:.35rem solid var(--survey);padding:.85rem 1.1rem;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.3rem .9rem;align-items:start}
+.p .lbl{grid-column:1/-1;font-size:.78rem;font-weight:700;color:var(--survey-on-dark)}
+.p .t{white-space:pre-line;font-weight:500;font-size:1.08rem;line-height:1.55;overflow-wrap:anywhere}
+.p i{color:var(--survey-on-dark)}
+.cp{border:1px solid #47665e;background:transparent;color:var(--paper);font-weight:700;font-size:.85rem;padding:.4rem .85rem;cursor:pointer;white-space:nowrap}
+.cp:hover{border-color:var(--survey-on-dark)}
+.cp.ok{background:var(--survey);border-color:var(--survey);color:var(--ink)}
+/* before / after */
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:1rem;align-items:start}
+.box{border:1px solid var(--line);background:var(--paper);padding:1rem 1.1rem;font-size:1.08rem}
+.box>b{display:block;font-size:.85rem;color:var(--muted);margin-bottom:.5rem}
+.box.good{border:.15rem solid var(--survey);background:var(--card)}
+.box.good>b{color:var(--ink)}
+.box i{border-bottom:1px dashed var(--survey)}
+.parts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.45rem 1rem}
+.parts dt{font-weight:800;display:flex;align-items:baseline;gap:.5em}
+.parts dt::before{content:"";width:.5em;height:.5em;background:var(--survey);flex:none}
+@media (max-width:760px){.cmp{grid-template-columns:1fr}}
+/* chat demo */
+.sim{border:1px solid var(--ink);background:var(--paper)}
+.sim-top{display:flex;justify-content:space-between;gap:1rem;padding:.45rem .9rem;border-bottom:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+.chat{display:flex;flex-direction:column;gap:.9rem;padding:1.1rem clamp(.8rem,2vw,1.4rem)}
+.chat [data-s]{scroll-margin:4rem 0 5.5rem}
+.msg{max-width:min(44rem,94%);font-size:1.08rem;line-height:1.55;padding:.8rem 1.05rem}
+.msg.u{align-self:flex-end;background:var(--ink);color:var(--paper);border-inline-start:.3rem solid var(--survey)}
+.msg.a{align-self:flex-start;background:var(--card);border:1px solid var(--line)}
+.who{display:block;font-size:.75rem;font-weight:700;margin-bottom:.25rem;color:var(--muted)}
+.msg.u .who{color:var(--mutedd)}
+.msg p+p,.msg p+ol,.msg ol+p,.msg p+ul,.msg ul+p,.msg p+.mail,.msg .mail+p{margin-top:.55em}
+.msg ol,.msg ul{padding-inline-start:1.4em}
+.msg li+li{margin-top:.25em}
+.mail{border-inline-start:.2rem solid var(--survey);padding-inline-start:.9rem}
+.mail p+p{margin-top:.5em}
+.div{display:flex;align-items:center;gap:.8rem;font-weight:800;margin-top:.6rem}
+.div::before,.div::after{content:"";flex:1;border-top:.15rem solid var(--survey)}
+.note{color:var(--muted);font-size:1rem;border-inline-start:.2rem solid var(--line);padding-inline-start:.7rem;max-width:40em}
+.draft{background:var(--ink2);padding:.7rem .9rem;margin-top:.6rem;font-size:1rem}
+.sim mark{background:none;color:inherit}
+html:not(.js) .sim mark,.sim.marked mark{background:var(--survey);color:var(--ink);padding:0 .15em}
+html:not(.js) .sim mark::after,.sim.marked mark::after{content:attr(data-n);font:500 .7em var(--mono);vertical-align:super;margin-inline-start:.2em}
+.sim-ctl{position:sticky;bottom:0;z-index:5;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;padding:.65rem .9rem;border-top:1px solid var(--ink);background:var(--card)}
+.next{background:var(--survey);color:var(--ink);font-weight:800;font-size:1.05rem;border:0;padding:.55rem 1.8rem;cursor:pointer}
+.next:disabled{background:var(--line);color:var(--muted);cursor:default}
+.ghost{background:transparent;border:1px solid var(--ink);font-weight:500;font-size:.92rem;padding:.5rem .9rem;cursor:pointer}
+.sim-foot{font-size:.85rem;color:var(--muted);margin-inline-start:auto}
+.typing{align-self:flex-start;display:flex;gap:.3rem;padding:.95rem 1.1rem;border:1px solid var(--line);background:var(--card)}
+.typing i{width:.45rem;height:.45rem;border-radius:50%;background:var(--muted);animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+@keyframes blink{0%,100%{opacity:.25}40%{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(.4rem)}to{opacity:1;transform:none}}
+.js .sim [data-s]:not(.on){display:none}
+.js .sim [data-s].on{animation:rise .3s both}
+.js .sim .msg.a.on>*{animation:rise .4s both;animation-delay:calc(var(--k,0)*.13s)}
+</style>
+
+<section id="prompt">
+<div class="part"><div class="wrap"><span class="n">01</span><h2>כותבים פרומפט</h2></div></div>
+<div class="wrap stack">
+
+<article class="pr">
+  <div class="pr-h"><span class="num">1.1</span><h3>מבנה של פרומפט</h3></div>
+  <p class="lead">חמישה חלקים. לא חייבים את כולם בכל פעם, אבל ככל שנותנים יותר, המודל מנחש פחות.</p>
+  <div class="cmp">
+    <div class="box"><b>בלי מבנה</b><p>תכתוב לי מייל על האיחור במשלוח.</p></div>
+    <div class="box good"><b>עם מבנה</b>
+      <dl class="parts">
+        <dt>תפקיד</dt><dd>אתה נציג שירות ותיק בחנות רהיטים.</dd>
+        <dt>הקשר</dt><dd>לקוחה הזמינה ספה לפני חודש. המשלוח מתעכב בשבועיים בגלל הספק, והיא כבר כתבה לנו פעמיים.</dd>
+        <dt>משימה</dt><dd>כתוב לה מייל שמתנצל, מסביר מה קרה ונותן תאריך אספקה חדש: 24 בחודש.</dd>
+        <dt>פורמט</dt><dd>עד שש שורות, עם שורת נושא, בלי סיסמאות שיווקיות.</dd>
+        <dt>דוגמה</dt><dd>הטון כמו במייל הזה: <i>[מדביקים מייל קודם שכתבתם]</i></dd>
+      </dl>
+    </div>
+  </div>
+  <div class="p"><span class="lbl">שבלונה להעתקה</span><p class="t">תפקיד: אתה <i>[מי המודל צריך להיות]</i>.
+הקשר: <i>[מה המצב, למי זה מיועד, מה כבר קרה]</i>.
+משימה: <i>[מה בדיוק לעשות]</i>.
+פורמט: <i>[אורך, מבנה, טון]</i>.
+דוגמה: <i>[מדביקים דוגמה לתוצאה טובה]</i></p><button class="cp" type="button">העתק</button></div>
+</article>
+
+<article class="pr">
+  <div class="pr-h"><span class="num">1.2</span><h3>תשאל אותי קודם</h3></div>
+  <p class="lead">במקום לנסח פרומפט מושלם, נותנים משימה כללית ומבקשים מהמודל לשאול מה חסר לו.</p>
+  <div class="p"><span class="lbl">מוסיפים בסוף כל בקשה</span><p class="t">לפני שאתה עונה, שאל אותי 3 עד 5 שאלות שיעזרו לך לדייק את התוצאה.</p><button class="cp" type="button">העתק</button></div>
+  <div class="sim">
+    <div class="sim-top"><span>צ'אט</span><span class="count"></span></div>
+    <div class="chat">
+      <div class="msg u on" data-s="1"><span class="who">אתם</span><p>תכתוב לי הזמנה ליום גיבוש של הצוות.</p></div>
+      <div class="msg a" data-s="2"><span class="who">המודל</span>
+        <div class="mail"><p><b>נושא: הזמנה ליום גיבוש</b></p><p>צוות יקר,</p><p>אנו שמחים להזמינכם ליום גיבוש מהנה שיתקיים בתאריך [תאריך] ב[מיקום]. במהלך היום ניהנה מפעילויות מגוונות, מארוחה משותפת ומהזדמנות להכיר זה את זה טוב יותר.</p><p>נא אשרו הגעתכם עד [תאריך].</p><p>בברכה,<br>[שם]</p></div>
+      </div>
+      <div class="div" data-s="3">עם הפרקטיקה</div>
+      <div class="msg u" data-s="3"><span class="who">אתם</span><p>תכתוב לי הזמנה ליום גיבוש של הצוות. לפני שאתה עונה, שאל אותי 3 עד 5 שאלות שיעזרו לך לדייק את התוצאה.</p></div>
+      <div class="msg a" data-s="4"><span class="who">המודל</span>
+        <p>כמה שאלות קצרות לפני שאני כותב:</p>
+        <ol><li>מתי ואיפה זה קורה, ומה התוכנית בגדול?</li><li>מי מקבל את ההזמנה, וכמה אנשים?</li><li>איזה טון מתאים לכם: רשמי, קליל, מצחיק?</li><li>מה צריך לעשות מי שקורא? לאשר הגעה? עד מתי ואיך?</li><li>יש משהו שחשוב לדעת מראש, כמו הסעה, ציוד או אוכל?</li></ol>
+      </div>
+      <div class="msg u" data-s="5"><span class="who">אתם</span><p>יום חמישי 14.1, קיאקים בירדן ואחר כך ארוחת צהריים. 14 אנשים, כולם מהצוות. טון קליל. לאשר לי בוואטסאפ עד יום ראשון. יש הסעה מהמשרד ב-7:30, ולהביא בגדים להחלפה.</p></div>
+      <div class="msg a" data-s="6"><span class="who">המודל</span>
+        <div class="mail"><p><b>נושא: חמישי 14.1, יורדים לירדן</b></p><p>היי כולם,</p><p>ביום חמישי 14.1 סוגרים את המחשבים ויוצאים לקיאקים בירדן. אחרי המים יושבים יחד לארוחת צהריים.</p><ul><li>ההסעה יוצאת מהמשרד ב-7:30</li><li>להביא בגדים להחלפה, כי נרטבים</li></ul><p>תאשרו לי בוואטסאפ עד יום ראשון.</p><p>נתראה על המים.</p></div>
+      </div>
+    </div>
+    <div class="sim-ctl"><button class="next" type="button">הבא</button><button class="ghost" type="button" data-act="all">הצג הכול</button><button class="ghost" type="button" data-act="reset">מהתחלה</button></div>
+  </div>
+</article>
+
+<article class="pr">
+  <div class="pr-h"><span class="num">1.3</span><h3>דוגמאות במקום הסברים</h3></div>
+  <p class="lead">קשה לתאר סגנון במילים כמו "מקצועי, קצר ואדיב". קל יותר להדביק שתי דוגמאות שכתבתם ולתת למודל לחקות אותן.</p>
+  <div class="p"><span class="lbl">להעתקה</span><p class="t">אלה שתי דוגמאות לטקסטים שכתבתי:
+<i>[דוגמה 1]</i>
+<i>[דוגמה 2]</i>
+כתוב את הטקסט הבא באותו סגנון, באותו אורך ובאותו מבנה: <i>[על מה לכתוב]</i></p><button class="cp" type="button">העתק</button></div>
+</article>
+
+<article class="pr">
+  <div class="pr-h"><span class="num">1.4</span><h3>אל תכתוב עדיין</h3></div>
+  <p class="lead">לפני מסמך או מייל ארוך מבקשים שלד. מתקנים אותו בעשר שניות, ורק אז מבקשים לכתוב.</p>
+  <div class="p"><span class="lbl">להעתקה</span><p class="t">אני צריך <i>[מסמך / מייל / מצגת]</i> בנושא <i>[X]</i>. אל תכתוב עדיין. הצע לי קודם ראשי פרקים ונקודות מפתח.</p><button class="cp" type="button">העתק</button></div>
+  <div class="sim">
+    <div class="sim-top"><span>צ'אט</span><span class="count"></span></div>
+    <div class="chat">
+      <div class="msg u on" data-s="1"><span class="who">אתם</span><p>אני צריך מדריך קצר לעובד חדש לשבוע הראשון אצלנו. אל תכתוב עדיין. הצע לי קודם ראשי פרקים ונקודות מפתח.</p></div>
+      <div class="msg a" data-s="2"><span class="who">המודל</span>
+        <p>הצעה לשלד:</p>
+        <ol><li>ברוכים הבאים: מי אנחנו ומה הצוות עושה</li><li>היום הראשון: לאן מגיעים, את מי פוגשים, מה מקבלים</li><li>מערכות וגישות: מה מתקינים ולמי פונים</li><li>היסטוריית החברה והחזון</li><li>אנשי קשר: למי פונים בכל נושא</li><li>מה מצופה ממך בסוף השבוע הראשון</li></ol>
+        <p>רוצה לשנות משהו לפני שאני כותב?</p>
+      </div>
+      <div class="msg u" data-s="3"><span class="who">אתם</span><p>תוריד את 4, אף אחד לא קורא את זה. תוסיף פרק על הפסקות, אוכל וחניה. והכול צריך להיכנס לעמוד אחד.</p></div>
+      <div class="msg a" data-s="4"><span class="who">המודל</span>
+        <p>שלד מעודכן, לעמוד אחד:</p>
+        <ol><li>ברוכים הבאים (שתי שורות)</li><li>היום הראשון: לאן, מתי, את מי פוגשים</li><li>מערכות וגישות</li><li>היומיום: הפסקות, אוכל, חניה</li><li>למי פונים</li><li>מה מצופה בסוף השבוע הראשון</li></ol>
+        <p>להתחיל לכתוב?</p>
+      </div>
+      <div class="msg u" data-s="5"><span class="who">אתם</span><p>כן. תכתוב רק את פרק 2, ואת השאר אחרי שאאשר אותו.</p></div>
+      <div class="msg a" data-s="6"><span class="who">המודל</span>
+        <div class="mail"><p><b>2. היום הראשון</b></p><p>מגיעים ב-[שעה] לקבלה ב[קומה]. [שם] יחכה לך שם וילווה אותך לעמדה.</p><p>עד הצהריים מקבלים מחשב ותג כניסה ועושים סיור קצר במשרד. את ארוחת הצהריים אוכלים עם הצוות.</p><p>אחר הצהריים יש פגישת היכרות של חצי שעה עם [מנהל/ת].</p></div>
+        <p>סימנתי בסוגריים את מה שאני לא יודע. תשלים לי את הפרטים, ואמשיך לפרק 3?</p>
+      </div>
+    </div>
+    <div class="sim-ctl"><button class="next" type="button">הבא</button><button class="ghost" type="button" data-act="all">הצג הכול</button><button class="ghost" type="button" data-act="reset">מהתחלה</button></div>
+  </div>
+</article>
+
+<article class="pr">
+  <div class="pr-h"><span class="num">1.5</span><h3>פינג-פונג</h3></div>
+  <p class="lead">התשובה הראשונה היא טיוטה. מבקשים כמה גרסאות, בוחרים כיוון ומדייקים אותו בהודעות קצרות.</p>
+  <div class="p"><span class="lbl">שלב א: כמה כיוונים</span><p class="t">תן לי 3 ניסוחים שונים: אחד ישיר וקצר, אחד רך ואחד רשמי.</p><button class="cp" type="button">העתק</button></div>
+  <div class="p"><span class="lbl">שלב ב: מדייקים את מה שבחרתם</span><p class="t">קח את גרסה 2, קצר אותה בשליש והורד את המשפט האחרון.</p><button class="cp" type="button">העתק</button></div>
+  <p class="hint">התשובה יצאה רחוקה ממה שרציתם? לא מתווכחים. חוזרים להודעה המקורית, עורכים אותה ושולחים שוב. זה נקי יותר מחמש הודעות תיקון.</p>
+</article>
+
+<article class="pr">
+  <div class="pr-h"><span class="num">1.6</span><h3>פרקליט השטן / איפכא מסתברא</h3></div>
+  <p class="lead">לפני ששולחים משהו חשוב, נותנים למודל לקרוא אותו כמו מי שיקבל אותו.</p>
+  <div class="p"><span class="lbl">להעתקה</span><p class="t">קרא את הטיוטה הזאת כמו <i>[מנהל עסוק / לקוח סקפטי]</i>. מה לא ברור, איפה יש חורים, ומה יעורר התנגדות? אל תתקן עדיין, רק תצביע.
+<i>[מדביקים טיוטה]</i></p><button class="cp" type="button">העתק</button></div>
+  <div class="sim">
+    <div class="sim-top"><span>צ'אט</span><span class="count"></span></div>
+    <div class="chat">
+      <div class="msg u on" data-s="1"><span class="who">אתם</span>
+        <p>קרא את הטיוטה הזאת כמו מנהלת עסוקה. מה לא ברור, איפה יש חורים, ומה יעורר התנגדות? אל תתקן עדיין, רק תצביע.</p>
+        <div class="draft"><p><mark data-n="1">נושא: בקשה</mark></p><p>היי רונית,</p><p>רציתי לשתף שבזמן האחרון הצוות מרגיש שהעבודה על מסך אחד מאוד מגבילה. קראתי ש<mark data-n="2">מסך שני משפר פרודוקטיביות בצורה משמעותית</mark>. חשבתי ש<mark data-n="4">אולי כדאי לשקול</mark> <mark data-n="3">לרכוש מסכים לכל הצוות</mark>. יש כמה דגמים טובים בשוק. אשמח לשמוע מה דעתך כשיהיה לך זמן.</p><p>תודה, עומר</p></div>
+      </div>
+      <div class="msg a" data-s="2" data-flag="marked"><span class="who">המודל</span>
+        <p>קראתי כמו מנהלת עם 80 מיילים בתיבה. ארבעה דברים יעצרו אותה:</p>
+        <ol><li><b>שורת הנושא לא אומרת כלום.</b> בקשה למה? היא לא תפתח את זה היום.</li><li><b>טענה בלי מספר.</b> משפר בכמה, ולפי מי? דוגמה אחת מהצוות שלכם תשכנע יותר.</li><li><b>אין מחיר.</b> כמה מסכים, כמה עולה כל אחד ומה הסכום הכולל? בלי זה אי אפשר לאשר.</li><li><b>הבקשה קבורה בסוף.</b> "אולי כדאי לשקול" לא אומר מה אתה מבקש ממנה ועד מתי.</li></ol>
+        <p>לתקן את הטיוטה לפי ההערות?</p>
+      </div>
+      <div class="msg u" data-s="3"><span class="who">אתם</span><p>כן. 8 מסכים, 650 ש״ח כל אחד. בשבוע שעבר לקח לדנה חצי יום להשוות שני קבצים על מסך אחד. אני צריך תשובה עד סוף החודש.</p></div>
+      <div class="msg a" data-s="4"><span class="who">המודל</span>
+        <div class="mail"><p><b>נושא: לאישורך: 8 מסכים לצוות, 5,200 ש״ח</b></p><p>היי רונית,</p><p>אני מבקש לאשר רכישה של 8 מסכים שניים לצוות. 650 ש״ח למסך, 5,200 ש״ח בסך הכול.</p><p>למה: בשבוע שעבר לקח לדנה חצי יום להשוות שני קבצים על מסך אחד.</p><p>מה אני צריך ממך: אישור עד סוף החודש.</p><p>תודה, עומר</p></div>
+      </div>
+    </div>
+    <div class="sim-ctl"><button class="next" type="button">הבא</button><button class="ghost" type="button" data-act="all">הצג הכול</button><button class="ghost" type="button" data-act="reset">מהתחלה</button></div>
+  </div>
+</article>
+
+<article class="pr">
+  <div class="pr-h"><span class="num">1.7</span><h3>נעילה למקור</h3></div>
+  <p class="lead">כשעובדים מול מסמך, מודל שלא מוצא תשובה עלול להמציא אותה. שורה אחת בסוף הבקשה מונעת את זה.</p>
+  <div class="p"><span class="lbl">כשעובדים מול מסמך</span><p class="t">ענה רק לפי המסמך שצירפתי. אם התשובה לא מופיעה בו, כתוב 'אין מידע במסמך' ואל תשלים לבד. לכל תשובה ציין מאיזה עמוד או סעיף היא.</p><button class="cp" type="button">העתק</button></div>
+  <div class="p"><span class="lbl">בכל תשובה שחשוב שתהיה נכונה</span><p class="t">סמן לי איפה אתה לא בטוח, ומה כדאי שאבדוק בעצמי.</p><button class="cp" type="button">העתק</button></div>
+  <p class="hint">מספרים, תאריכים, שמות וציטוטים בודקים תמיד מול המקור.</p>
+</article>
+
+</div>
+</section>
+
+<style>
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.3rem}
+@media (max-width:860px){.g2{grid-template-columns:1fr}}
+.g2 .pr-h h3{font-size:clamp(2rem,3.2vw,2.6rem)}
+.mini{display:grid;gap:.5rem}
+.mini .p{padding:.6rem .9rem}
+.mini .p .t{font-size:1rem}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+.vs .box{font-size:1rem}
+.vs .box>b{font-size:1.05rem;color:var(--ink)}
+.li{display:flex;gap:.6em;align-items:baseline;line-height:1.4}
+.li+.li{margin-top:.35rem}
+.li::before{content:"";width:.45em;height:.45em;background:var(--survey);flex:none;transform:translateY(-.08em)}
+.li.no::before,.li.yes::before{background:none;width:auto;height:auto;transform:none;font-weight:800}
+.li.no::before{content:"✕";color:var(--survey)}
+.li.yes::before{content:"✓";color:var(--ink)}
+.wide{grid-column:1/-1}
+</style>
+<section id="work">
+<div class="part"><div class="wrap"><span class="n">02</span><h2>עובדים עם הכלי</h2><p>קול, צילומי מסך, חיבורים, מודלים.</p></div></div>
+<div class="wrap g2">
+
+<article class="pr">
+  <div class="pr-h"><span class="num">2.1</span><h3>לדבר במקום להקליד</h3></div>
+  <p class="lead">לוחצים על המיקרופון ומדברים דקה, גם אם יוצא מבולגן. בדיבור מסבירים רקע והתלבטויות שלא היינו טורחים להקליד, והתשובה מדויקת יותר.</p>
+  <div class="p"><span class="lbl">אחרי ההקלטה</span><p class="t">זה תמלול של מחשבות לא מסודרות. עשה בהן סדר: נקודות מרכזיות, החלטות, ומשימות להמשך.</p><button class="cp" type="button">העתק</button></div>
+</article>
+
+<article class="pr">
+  <div class="pr-h"><span class="num">2.2</span><h3>צילום מסך במקום תיאור</h3></div>
+  <p class="lead">לא מתארים במילים מה שאפשר להראות. גוזרים, מדביקים בצ'אט ושואלים.</p>
+  <div class="mini">
+    <div class="p"><span class="lbl">טבלה מבולגנת</span><p class="t">הפוך את זה לטבלה מסודרת שאפשר להדביק באקסל.</p><button class="cp" type="button">העתק</button></div>
+    <div class="p"><span class="lbl">גרף</span><p class="t">מה השורה התחתונה של הגרף הזה, בשתי שורות?</p><button class="cp" type="button">העתק</button></div>
+    <div class="p"><span class="lbl">הודעת שגיאה</span><p class="t">מה ההודעה הזאת אומרת, ומה עושים עכשיו?</p><button class="cp" type="button">העתק</button></div>
+    <div class="p"><span class="lbl">לוח מחיק או דף בכתב יד</span><p class="t">הקלד את מה שכתוב כאן וסדר לפי נושאים.</p><button class="cp" type="button">העתק</button></div>
+  </div>
+  <p class="hint">גזירה ללוח: <span class="mono">Win+Shift+S</span> ב-Windows, <span class="mono">Cmd+Ctrl+Shift+4</span> ב-Mac. אחר כך מדביקים בצ'אט.</p>
+</article>
+
+<article class="pr">
+  <div class="pr-h"><span class="num">2.3</span><h3>חיבורים</h3></div>
+  <p class="lead">אפשר לחבר לצ'אט את המייל, את היומן, את Drive ועוד. אחרי החיבור הוא מחפש וקורא שם בעצמו, ולא צריך להעתיק לו.</p>
+  <div class="mini">
+    <div class="p"><span class="lbl">יומן</span><p class="t">מה יש לי ביומן מחר, ומה כדאי להכין לכל פגישה?</p><button class="cp" type="button">העתק</button></div>
+    <div class="p"><span class="lbl">קבצים</span><p class="t">מצא את המסמך האחרון בנושא <i>[X]</i> וסכם אותו בחמש שורות.</p><button class="cp" type="button">העתק</button></div>
+  </div>
+  <p class="hint">בהגדרות הכלי, תחת Connectors או Apps. בארגון: לבדוק מה כבר אושר.</p>
+</article>
+
+<article class="pr">
+  <div class="pr-h"><span class="num">2.4</span><h3>אפליקציה במקום לשונית</h3></div>
+  <p class="lead">רוב האנשים עובדים עם הצ'אט בלשונית בדפדפן. באפליקציה המותקנת במחשב יש בדרך כלל יותר.</p>
+  <div>
+    <p class="li">קיצור מקלדת שפותח אותה מכל מקום</p>
+    <p class="li">גישה נוחה לקבצים שבמחשב</p>
+    <p class="li">הקלטת קול וצילום מסך מובנים</p>
+  </div>
+</article>
+
+<article class="pr">
+  <div class="pr-h"><span class="num">2.5</span><h3>בוחרים מודל</h3></div>
+  <p class="lead">ברוב הכלים יש מודל מהיר ומודל חזק יותר, או מצב חשיבה. ברירת המחדל היא בדרך כלל המהיר.</p>
+  <div class="vs">
+    <div class="box"><b>מהיר</b><p class="li">ניסוח מייל</p><p class="li">סיכום קצר</p><p class="li">תרגום</p><p class="li">שאלה פשוטה</p></div>
+    <div class="box good"><b>חזק או חשיבה</b><p class="li">מסמך ארוך או כמה קבצים</p><p class="li">נתונים וחישובים</p><p class="li">תכנון בכמה שלבים</p><p class="li">כשהמהיר טעה פעמיים</p></div>
+  </div>
+  <p class="hint">איפה: בתפריט שליד תיבת ההקלדה.</p>
+</article>
+
+<article class="pr">
+  <div class="pr-h"><span class="num">2.6</span><h3>צ'אט חדש לכל משימה</h3></div>
+  <p class="lead">שיחה שנמשכת שבועות נהיית איטית ומבולבלת, כי המודל קורא את כולה בכל פעם. עברתם למשימה אחרת? פותחים צ'אט חדש.</p>
+  <div class="p"><span class="lbl">כדי להמשיך משיחה ארוכה בצ'אט חדש</span><p class="t">סכם את השיחה הזאת כדי שאמשיך ממנה בצ'אט חדש: מה המטרה, מה הוחלט, מה כבר נעשה, מה נשאר פתוח, ואיזה סגנון ביקשתי.</p><button class="cp" type="button">העתק</button></div>
+  <p class="hint">את הסיכום מדביקים כהודעה הראשונה בצ'אט הבא.</p>
+</article>
+
+<article class="pr wide">
+  <div class="pr-h"><span class="num">2.7</span><h3>מה לא מדביקים</h3></div>
+  <div class="vs">
+    <div class="box"><b>לא נכנס לצ'אט</b>
+      <p class="li no">מספרי תעודת זהות, כרטיסי אשראי וסיסמאות</p>
+      <p class="li no">פרטים מזהים של אנשים אחרים: שם מלא יחד עם טלפון, כתובת או מידע רפואי</p>
+      <p class="li no">מסמכים פנימיים שהארגון לא אישר להעלות</p>
+    </div>
+    <div class="box good"><b>מה כן עושים</b>
+      <p class="li yes">מחליפים שמות ב"לקוח א" ומוחקים מספרים מזהים לפני ההדבקה</p>
+      <p class="li yes">בודקים מה הנוהל בארגון</p>
+      <p class="li yes">יודעים מה ההבדל בין החשבון הארגוני לחשבון הפרטי, ומה מותר בכל אחד</p>
+    </div>
+  </div>
+</article>
+
+</div>
+</section>
+
+<style>
+.fx{display:flex;flex-wrap:wrap;gap:.35rem .5rem;align-items:center}
+.fx span{border:1px solid var(--ink);padding:.2rem .7rem;font-weight:500;background:var(--paper)}
+.fx em{font-style:normal;font-weight:800;color:var(--survey)}
+.sec{font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:-.5rem}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(13.5rem,1fr));gap:.6rem}
+.lk{display:grid;gap:.1rem;align-content:start;border:1px solid var(--line);background:var(--paper);padding:.6rem .8rem;text-decoration:none;min-width:0}
+.lk:hover{border-color:var(--ink)}
+.lk b{font-weight:800;font-size:1.08rem}
+.lk span{color:var(--muted);font-size:.92rem;line-height:1.35}
+.lk .mono{font-size:.78rem;color:var(--ink);text-align:end;overflow-wrap:anywhere;margin-top:.2rem}
+.bld{border:1px solid var(--ink);background:var(--paper);padding:1rem;display:grid;gap:.7rem}
+.bld .row{display:grid;grid-template-columns:5.2rem minmax(0,1fr);gap:.6rem;align-items:center}
+.bld label,.bld .rl{font-weight:800}
+.bld input{width:100%;border:1px solid var(--ink);background:var(--card);padding:.45rem .7rem;font-size:1.05rem}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem}
+.chip{border:1px solid var(--ink);background:var(--card);padding:.3rem .8rem;font-weight:500;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.p .chg{color:var(--survey-on-dark);box-shadow:inset 0 -.12em 0 var(--survey)}
+@media (max-width:560px){.bld .row{grid-template-columns:1fr;gap:.25rem}}
+.sub-h{font-family:var(--display);font-weight:700;font-size:2.2rem;line-height:1;border-top:1px solid var(--line);padding-top:1.1rem;margin-top:.6rem}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem}
+.shot{display:grid;gap:.45rem;align-content:start;min-width:0}
+.frame{aspect-ratio:16/9;border:1px solid var(--line);background:repeating-linear-gradient(135deg,var(--paper) 0 .6rem,#e4e9e1 .6rem 1.2rem);overflow:hidden}
+.frame img{display:block;width:100%;height:100%;object-fit:cover}
+.shot.sq .frame{aspect-ratio:1/1}
+.shot.good .frame{border:.15rem solid var(--survey)}
+.shot figcaption{display:grid;gap:.1rem;font-size:.95rem;line-height:1.4}
+.shot figcaption span{color:var(--muted)}
+.cmp .shot.sq{max-width:22rem}
+.cmp.ad{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+@media (max-width:760px){.pair{grid-template-columns:1fr}.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="toolbox">
+<div class="part"><div class="wrap"><span class="n">03</span><h2>ארגז כלים</h2><p>תמונה, מצגת, תמלול ומחקר.</p></div></div>
+<div class="wrap stack">
+
+<article class="pr">
+  <div class="pr-h"><span class="num">3.1</span><h3>תמונה</h3></div>
+  <p class="lead">פרומפט קצר: המודל מחליט בשבילכם על הסגנון, האור והזווית. פרומפט מלא: אתם מחליטים.</p>
+  <div class="pair">
+    <figure class="shot"><div class="frame" id="img-short"><img src="img/short.jpg" alt="מגדלור לבן עם גג אדום על צוק מעל הים בשקיעה"></div><figcaption><b>פרומפט קצר</b><span>מגדלור על צוק</span></figcaption></figure>
+    <figure class="shot good"><div class="frame" id="img-full"><img src="img/full.jpg" alt="מגדלור ישן על צוק בערפל של בוקר, במבט מלמעלה על הגלים"></div><figcaption><b>פרומפט מלא</b><span>צילום ריאליסטי של מגדלור ישן על צוק, גלים נשברים למטה. תאורה: ערפל של בוקר. אווירה מסתורית. מבט מלמעלה. יחס 16:9.</span></figcaption></figure>
+  </div>
+  <h4 class="sub-h">הנוסחה</h4>
+  <div class="fx"><span>נושא ופעולה</span><em>+</em><span>סגנון</span><em>+</em><span>תאורה</span><em>+</em><span>אווירה</span><em>+</em><span>זווית</span><em>+</em><span>יחס</span></div>
+  <p class="lead">משנים רכיב אחד בכל פעם, וכך רואים מה כל רכיב עושה.</p>
+  <div class="bld">
+    <div class="row"><label for="b-subject">נושא</label><input id="b-subject" type="text" value="מגדלור ישן על צוק, גלים נשברים למטה" autocomplete="off"></div>
+    <div class="row"><span class="rl">סגנון</span><div class="chips"><button class="chip" type="button" data-k="style" data-v="צילום ריאליסטי" aria-pressed="true">צילום ריאליסטי</button><button class="chip" type="button" data-k="style" data-v="איור בצבעי מים" aria-pressed="false">צבעי מים</button><button class="chip" type="button" data-k="style" data-v="הדמיית תלת-ממד" aria-pressed="false">תלת-ממד</button><button class="chip" type="button" data-k="style" data-v="רישום בעיפרון" aria-pressed="false">עיפרון</button></div></div>
+    <div class="row"><span class="rl">תאורה</span><div class="chips"><button class="chip" type="button" data-k="light" data-v="שעת זהב, אור חם ונמוך" aria-pressed="false">שעת זהב</button><button class="chip" type="button" data-k="light" data-v="אור יום רך" aria-pressed="false">אור יום רך</button><button class="chip" type="button" data-k="light" data-v="לילה, אור ירח" aria-pressed="false">לילה</button><button class="chip" type="button" data-k="light" data-v="ערפל של בוקר" aria-pressed="true">ערפל</button></div></div>
+    <div class="row"><span class="rl">אווירה</span><div class="chips"><button class="chip" type="button" data-k="mood" data-v="שלווה" aria-pressed="false">שלווה</button><button class="chip" type="button" data-k="mood" data-v="דרמטית" aria-pressed="false">דרמטית</button><button class="chip" type="button" data-k="mood" data-v="עליזה" aria-pressed="false">עליזה</button><button class="chip" type="button" data-k="mood" data-v="מסתורית" aria-pressed="true">מסתורית</button></div></div>
+    <div class="row"><span class="rl">זווית</span><div class="chips"><button class="chip" type="button" data-k="angle" data-v="צילום רחב" aria-pressed="false">רחב</button><button class="chip" type="button" data-k="angle" data-v="תקריב" aria-pressed="false">תקריב</button><button class="chip" type="button" data-k="angle" data-v="מבט מלמעלה" aria-pressed="true">מלמעלה</button><button class="chip" type="button" data-k="angle" data-v="מגובה העיניים" aria-pressed="false">גובה העיניים</button></div></div>
+    <div class="row"><span class="rl">יחס</span><div class="chips"><button class="chip mono" type="button" data-k="ar" data-v="16:9" aria-pressed="true">16:9</button><button class="chip mono" type="button" data-k="ar" data-v="1:1" aria-pressed="false">1:1</button><button class="chip mono" type="button" data-k="ar" data-v="9:16" aria-pressed="false">9:16</button></div></div>
+    <div class="p"><span class="lbl">הפרומפט שלכם</span><p class="t" id="b-out"><span data-k="style">צילום ריאליסטי</span> של <span data-k="subject">מגדלור ישן על צוק, גלים נשברים למטה</span>. תאורה: <span data-k="light">ערפל של בוקר</span>. אווירה <span data-k="mood">מסתורית</span>. <span data-k="angle">מבט מלמעלה</span>. יחס <span data-k="ar">16:9</span>.</p><button class="cp" type="button">העתק</button></div>
+  </div>
+  <h4 class="sub-h">מודעה ופוסטר</h4>
+  <p class="lead">כשיש טקסט בתמונה, כותבים אותו במירכאות, בדיוק כמו שצריך להופיע, ואומרים איפה הוא יושב.</p>
+  <div class="cmp ad">
+    <div class="p"><span class="lbl">שבלונה למודעה</span><p class="t">מודעה לרשתות חברתיות ל<i>[מוצר / אירוע]</i>.
+מה רואים: <i>[תיאור התמונה]</i>.
+כותרת על התמונה, בדיוק כך: "<i>[הטקסט]</i>".
+מיקום הכותרת: <i>[למעלה, על רקע נקי]</i>. שורה קטנה מתחת: "<i>[תאריך / מחיר / קריאה לפעולה]</i>".
+סגנון: <i>[נקי, צבע מוביל אחד]</i>. יחס 1:1.</p><button class="cp" type="button">העתק</button></div>
+    <figure class="shot sq"><div class="frame" id="img-ad"><img src="img/ad.jpg" alt="מודעה מאוירת: פקח קרקעות יושב על טנדר עם מחשב נייד, מעליו הכותרת סדנת AI"></div><figcaption><b>מהשבלונה</b><span>מודעה לפרסום בוואטסאפ לסדנת AI. מה רואים: קריקטורה של פקח קרקעות על טנדר עם מחשב פתוח. כותרת: "סדנת AI". שורה מתחת: "13.12 9:30 מועצה אזורית שומרון". סגנון נקי, צבע מוביל אחד. יחס 1:1.</span></figcaption></figure>
+  </div>
+  <p class="hint">טקסט בעברית בתוך תמונה עדיין יוצא לפעמים עם אותיות שבורות. בודקים כל מילה, או מוסיפים את הטקסט אחר כך ב-Canva.</p>
+
+  <h4 class="sub-h">עריכה של תמונה קיימת</h4>
+  <div class="mini">
+    <div class="p"><span class="lbl">לשנות רק חלק אחד</span><p class="t">שנה רק את <i>[הרקע]</i> ל<i>[חוף ים בשקיעה]</i>. את כל השאר השאר בדיוק כמו שהוא.</p><button class="cp" type="button">העתק</button></div>
+    <div class="p"><span class="lbl">להעתיק סגנון</span><p class="t">צור תמונה של <i>[נושא]</i> בסגנון של התמונה המצורפת: אותם צבעים, אותה תאורה, אותו סוג ציור.</p><button class="cp" type="button">העתק</button></div>
+    <div class="p"><span class="lbl">להמשיך מהתמונה הקודמת</span><p class="t">אותה תמונה, אבל <i>[בלילה / מזווית נמוכה / בלי האנשים ברקע]</i>.</p><button class="cp" type="button">העתק</button></div>
+  </div>
+  <p class="hint">באנגלית התוצאה לפעמים מדויקת יותר. אפשר לבקש מהצ'אט לתרגם את הפרומפט.</p>
+  <p class="sec">להעיף מבט</p>
+  <div class="links">
+    <a class="lk" href="https://deepmind.google/models/nano-banana/prompt-guide/"><b>המדריך של Google לתמונות</b><span>דוגמאות של פרומפט ליד התוצאה</span><span class="mono">deepmind.google</span></a>
+    <a class="lk" href="https://www.midjourney.com/explore"><b>הגלריה של Midjourney</b><span>תמונות של משתמשים, ומה הם ביקשו</span><span class="mono">midjourney.com/explore</span></a>
+  </div>
+</article>
+
+
+<article class="pr">
+  <div class="pr-h"><span class="num">3.2</span><h3>מצגת</h3></div>
+  <div class="fx"><span>קהל ומסר</span><em>←</em><span>שלד</span><em>←</em><span>תוכן</span><em>←</em><span>עיצוב</span></div>
+  <p class="lead">עובדים בשלבים, והעיצוב בא בסוף. את שלב העיצוב עושים בכלי מצגות, או מבקשים מהצ'אט לבנות את המצגת בעצמו, כמו העמוד הזה.</p>
+  <div class="mini">
+    <div class="p"><span class="lbl">1. שלד</span><p class="t">אני מכין מצגת ל<i>[קהל]</i> על <i>[נושא]</i>. המסר שאני רוצה שיזכרו: <i>[משפט אחד]</i>. הצע שלד של <i>[8]</i> שקפים, כותרת ושורה לכל שקף. אל תכתוב תוכן עדיין.</p><button class="cp" type="button">העתק</button></div>
+    <div class="p"><span class="lbl">2. תוכן</span><p class="t">כתוב את התוכן לכל שקף: כותרת שהיא טענה, ועד 3 נקודות קצרות.</p><button class="cp" type="button">העתק</button></div>
+    <div class="p"><span class="lbl">3. עיצוב בתוך הצ'אט</span><p class="t">בנה את המצגת כעמוד HTML אחד: שקף לכל מסך, מעבר בין שקפים בחצים, <i>[צבע מוביל]</i>, הרבה אוויר, מעט טקסט בכל שקף.</p><button class="cp" type="button">העתק</button></div>
+  </div>
+  <p class="sec">כלים</p>
+  <div class="links">
+    <a class="lk" href="https://claude.ai"><b>Claude</b><span>מצגות, עיצובים ועמודי HTML מתוך הצ'אט</span><span class="mono">claude.ai</span></a>
+    <a class="lk" href="https://gamma.app"><b>Gamma</b><span>מטקסט או ממסמך למצגת מעוצבת</span><span class="mono">gamma.app</span></a>
+    <a class="lk" href="https://www.canva.com"><b>Canva</b><span>עיצוב ותבניות</span><span class="mono">canva.com</span></a>
+  </div>
+  <p class="hint">ב-Microsoft 365 וב-Google Workspace: Copilot ב-PowerPoint ו-Gemini ב-Slides.</p>
+</article>
+
+<article class="pr">
+  <div class="pr-h"><span class="num">3.3</span><h3>תמלול וסיכום</h3></div>
+  <div class="fx"><span>הקלטה</span><em>+</em><span>מי הדוברים</span><em>+</em><span>מבנה קבוע</span><em>+</em><span>בדיקה</span></div>
+  <p class="lead">מעלים הקלטה או מדביקים תמלול, ומבקשים תמיד את אותו מבנה. ככה כל הסיכומים נראים אותו דבר.</p>
+  <div class="p"><span class="lbl">להעתקה</span><p class="t">זה תמלול של פגישה בין <i>[שמות ותפקידים]</i>. סכם במבנה הזה:
+1. החלטות שהתקבלו
+2. משימות: מה, מי אחראי, עד מתי
+3. שאלות שנשארו פתוחות
+אל תוסיף דבר שלא נאמר. אם לא ברור מי אחראי, כתוב 'לא נקבע'.</p><button class="cp" type="button">העתק</button></div>
+  <p class="sec">כלים</p>
+  <div class="links">
+    <a class="lk" href="https://app.ivrit.ai/"><b>ivrit.ai</b><span>תמלול שנבנה במיוחד לעברית</span><span class="mono">app.ivrit.ai</span></a>
+    <a class="lk" href="https://turboscribe.ai"><b>TurboScribe</b><span>מעלים קובץ ומקבלים תמלול, גם בעברית. יש מסלול חינמי מוגבל</span><span class="mono">turboscribe.ai</span></a>
+    <a class="lk" href="https://transkriptor.com"><b>Transkriptor</b><span>תמלול וסיכום פגישות, גם בעברית</span><span class="mono">transkriptor.com</span></a>
+    <a class="lk" href="https://notebooklm.google.com"><b>NotebookLM</b><span>מעלים הקלטה ושואלים עליה שאלות</span><span class="mono">notebooklm.google.com</span></a>
+  </div>
+  <p class="hint">ב-Zoom, ב-Teams וב-Meet יש תמלול וסיכום מובנים. בדקו אם הם פעילים אצלכם ואם יש תמיכה בעברית. הקלטה של פגישה היא מידע רגיש: מודיעים למשתתפים, ובודקים מה מותר להעלות.</p>
+</article>
+
+<article class="pr">
+  <div class="pr-h"><span class="num">3.4</span><h3>מחקר</h3></div>
+  <div class="fx"><span>שאלה אחת</span><em>+</em><span>מקורות</span><em>+</em><span>פורמט</span><em>+</em><span>בדיקת לינקים</span></div>
+  <p class="lead">ברוב הכלים יש מצב מחקר (Deep Research): המודל מחפש כמה דקות בעשרות מקורות ומחזיר דוח עם לינקים.</p>
+  <div class="p"><span class="lbl">להעתקה</span><p class="t">חקור את השאלה: <i>[שאלה אחת, מוגדרת]</i>.
+התבסס על <i>[מקורות רשמיים / פרסומים מהשנתיים האחרונות]</i>.
+החזר: תשובה בחמש שורות, טבלת השוואה, ולינק לכל טענה. סמן מה לא הצלחת לאמת.</p><button class="cp" type="button">העתק</button></div>
+  <p class="sec">כלים</p>
+  <div class="links">
+    <a class="lk" href="https://chatgpt.com"><b>ChatGPT</b><span>Deep Research</span><span class="mono">chatgpt.com</span></a>
+    <a class="lk" href="https://gemini.google.com"><b>Gemini</b><span>Deep Research</span><span class="mono">gemini.google.com</span></a>
+    <a class="lk" href="https://claude.ai"><b>Claude</b><span>Research</span><span class="mono">claude.ai</span></a>
+    <a class="lk" href="https://www.perplexity.ai"><b>Perplexity</b><span>חיפוש עם מקורות, ומצב מחקר</span><span class="mono">perplexity.ai</span></a>
+    <a class="lk" href="https://notebooklm.google.com"><b>NotebookLM</b><span>מחקר רק על המסמכים שהעליתם</span><span class="mono">notebooklm.google.com</span></a>
+  </div>
+  <p class="hint">דוח יכול להיראות משכנע ועדיין לטעות. פותחים שניים או שלושה לינקים ובודקים שהמקור באמת אומר את מה שכתוב.</p>
+</article>
+
+</div>
+</section>
+
+<style>
+.cs-head{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.cs-head h3{font-size:2.2rem;margin-inline-end:auto}
+.cp.l{border-color:var(--ink);color:var(--ink)}
+.cp.l.ok{color:var(--ink)}
+.cs-row{display:grid;grid-template-columns:minmax(8rem,13rem) minmax(0,1fr) auto;gap:.3rem 1.1rem;align-items:start;padding:.7rem 0;border-top:1px solid var(--line)}
+.cs-row .w{font-weight:800}
+.cs-row .t{white-space:pre-line}
+.cs-row i{border-bottom:1px dashed var(--survey)}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.3rem}
+.g3 h3{font-size:2.1rem}
+.fl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.4rem .9rem}
+.fl dt{font-weight:800}
+.foot{color:var(--muted);font-size:.9rem;padding-block:2rem 3rem}
+@media (max-width:900px){.g3{grid-template-columns:1fr}}
+@media (max-width:640px){.cs-row{grid-template-columns:minmax(0,1fr) auto}.cs-row .w{grid-column:1/-1}}
+</style>
+<section id="cheatsheet">
+<div class="part"><div class="wrap"><span class="n">+</span><h2>דף עזר</h2><p>כל הפרומפטים במקום אחד.</p></div></div>
+<div class="wrap stack">
+
+<article class="pr">
+  <div class="cs-head"><h3>מה כותבים, ומתי</h3><button class="cp l" type="button" id="copy-all">העתק את כל הפרומפטים</button></div>
+  <div id="cs-rows">
+    <div class="cs-row"><span class="w">כל פרומפט</span><p class="t">תפקיד · הקשר · משימה · פורמט · דוגמה</p><span></span></div>
+    <div class="cs-row"><span class="w">לא יודעים מאיפה להתחיל</span><p class="t">לפני שאתה עונה, שאל אותי 3 עד 5 שאלות שיעזרו לך לדייק את התוצאה.</p><button class="cp l" type="button">העתק</button></div>
+    <div class="cs-row"><span class="w">רוצים סגנון מסוים</span><p class="t">אלה שתי דוגמאות לטקסטים שכתבתי: <i>[דוגמה 1]</i> <i>[דוגמה 2]</i>. כתוב את הטקסט הבא באותו סגנון, באותו אורך ובאותו מבנה: <i>[על מה לכתוב]</i></p><button class="cp l" type="button">העתק</button></div>
+    <div class="cs-row"><span class="w">מסמך או מייל ארוך</span><p class="t">אל תכתוב עדיין. הצע לי קודם ראשי פרקים ונקודות מפתח.</p><button class="cp l" type="button">העתק</button></div>
+    <div class="cs-row"><span class="w">התשובה הראשונה לא מדויקת</span><p class="t">תן לי 3 ניסוחים שונים: אחד ישיר וקצר, אחד רך ואחד רשמי.</p><button class="cp l" type="button">העתק</button></div>
+    <div class="cs-row"><span class="w">לפני ששולחים</span><p class="t">קרא את הטיוטה הזאת כמו <i>[מנהל עסוק / לקוח סקפטי]</i>. מה לא ברור, איפה יש חורים, ומה יעורר התנגדות? אל תתקן עדיין, רק תצביע.</p><button class="cp l" type="button">העתק</button></div>
+    <div class="cs-row"><span class="w">עובדים מול מסמך</span><p class="t">ענה רק לפי המסמך שצירפתי. אם התשובה לא מופיעה בו, כתוב 'אין מידע במסמך' ואל תשלים לבד.</p><button class="cp l" type="button">העתק</button></div>
+    <div class="cs-row"><span class="w">חשוב שזה יהיה נכון</span><p class="t">סמן לי איפה אתה לא בטוח, ומה כדאי שאבדוק בעצמי.</p><button class="cp l" type="button">העתק</button></div>
+    <div class="cs-row"><span class="w">אחרי הקלטה קולית</span><p class="t">זה תמלול של מחשבות לא מסודרות. עשה בהן סדר: נקודות מרכזיות, החלטות, ומשימות להמשך.</p><button class="cp l" type="button">העתק</button></div>
+    <div class="cs-row"><span class="w">סיכום פגישה</span><p class="t">סכם במבנה הזה: החלטות שהתקבלו; משימות (מה, מי אחראי, עד מתי); שאלות שנשארו פתוחות. אל תוסיף דבר שלא נאמר.</p><button class="cp l" type="button">העתק</button></div>
+    <div class="cs-row"><span class="w">סוף שיחה ארוכה</span><p class="t">סכם את השיחה הזאת כדי שאמשיך ממנה בצ'אט חדש: מה המטרה, מה הוחלט, מה כבר נעשה, מה נשאר פתוח, ואיזה סגנון ביקשתי.</p><button class="cp l" type="button">העתק</button></div>
+  </div>
+</article>
+
+<div class="g3">
+  <article class="pr">
+    <h3>שישה הרגלים</h3>
+    <div>
+      <p class="li">מיקרופון במקום מקלדת</p>
+      <p class="li">צילום מסך במקום תיאור</p>
+      <p class="li">צ'אט חדש לכל משימה</p>
+      <p class="li">מודל חזק למשימה כבדה</p>
+      <p class="li">בלי פרטים מזהים בצ'אט</p>
+      <p class="li">מספרים ותאריכים בודקים מול המקור</p>
+    </div>
+  </article>
+  <article class="pr">
+    <h3>נוסחאות לתוצרים</h3>
+    <dl class="fl">
+      <dt>תמונה</dt><dd>נושא ופעולה, סגנון, תאורה, אווירה, זווית, יחס</dd>
+      <dt>מצגת</dt><dd>קהל ומסר, שלד, תוכן, ובסוף עיצוב</dd>
+      <dt>תמלול</dt><dd>מי הדוברים, ואז החלטות, משימות ושאלות פתוחות</dd>
+      <dt>מחקר</dt><dd>שאלה אחת, מקורות, פורמט, ולינק לכל טענה</dd>
+    </dl>
+  </article>
+  <article class="pr">
+    <h3>הצעד הבא: עוזר קבוע</h3>
+    <p>יש משימה שחוזרת כל שבוע, כמו סיכום ישיבה, עדכון שבועי או מענה לפנייה נפוצה? מגדירים לה פעם אחת הוראות ודוגמה טובה. מהפעם הבאה רק מדביקים את החומר הגולמי.</p>
+    <p class="hint">איפה: Project ב-ChatGPT וב-Claude, Gem ב-Gemini, GPT ב-ChatGPT, Agent ב-Copilot.</p>
+  </article>
+</div>
+
+<article class="pr">
+  <h3 style="font-size:2.2rem">להמשיך ללמוד</h3>
+  <div class="links">
+    <a class="lk" href="https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview"><b>המדריך של Anthropic</b><span>כתיבת פרומפטים, מהבסיס ועד מתקדם</span><span class="mono">docs.claude.com</span></a>
+    <a class="lk" href="https://platform.openai.com/docs/guides/prompt-engineering"><b>המדריך של OpenAI</b><span>כתיבת פרומפטים ל-ChatGPT ולמודלים שלה</span><span class="mono">platform.openai.com</span></a>
+    <a class="lk" href="https://www.promptingguide.ai/"><b>Prompting Guide</b><span>מדריך קהילתי פתוח, לפי טכניקות</span><span class="mono">promptingguide.ai</span></a>
+    <a class="lk" href="https://blog.google/products/gemini/image-generation-prompting-tips/"><b>טיפים של Google לתמונות</b><span>יצירה ועריכה של תמונות ב-Gemini</span><span class="mono">blog.google</span></a>
+  </div>
+</article>
+
+</div>
+</section>
+
+<script>
+(function(){
+var d=document;d.documentElement.classList.add('js');
+var calm=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+function each(sel,fn,root){[].forEach.call((root||d).querySelectorAll(sel),fn)}
+
+/* copy buttons */
+function flash(b,msg,ok){
+  if(!b.dataset.o)b.dataset.o=b.textContent;
+  b.textContent=msg;b.classList.toggle('ok',!!ok);clearTimeout(b._t);
+  b._t=setTimeout(function(){b.textContent=b.dataset.o;b.classList.remove('ok')},ok?1400:3500);
+}
+function copyText(text,b,el){
+  function manual(){
+    var done=false;
+    try{var r=d.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);done=d.execCommand('copy');if(done)s.removeAllRanges()}catch(e){}
+    flash(b,done?'הועתק':'הטקסט מסומן. העתיקו עם Ctrl+C',done);
+  }
+  try{navigator.clipboard.writeText(text).then(function(){flash(b,'הועתק',true)},manual)}catch(e){manual()}
+}
+d.addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('.cp'):null;if(!b)return;
+  if(b.id==='copy-all'){
+    var rows=[];
+    each('.cs-row',function(r){rows.push(r.querySelector('.w').textContent.trim()+':\n'+r.querySelector('.t').textContent.trim())});
+    copyText(rows.join('\n\n'),b,d.getElementById('cs-rows'));return;
+  }
+  var el=b.parentNode.querySelector('.t');if(el)copyText(el.textContent.trim(),b,el);
+});
+
+/* chat demos: each click reveals the next step */
+each('.sim',function(sim){
+  var chat=sim.querySelector('.chat'),items=[].slice.call(sim.querySelectorAll('[data-s]')),
+      next=sim.querySelector('.next'),count=sim.querySelector('.count'),
+      last=0,cur=1,pending=null,timer=null,dots=null;
+  items.forEach(function(x){last=Math.max(last,+x.dataset.s)});
+  function group(n){return items.filter(function(x){return +x.dataset.s===n})}
+  function show(n){
+    group(n).forEach(function(x){
+      x.classList.add('on');
+      if(x.classList.contains('a'))[].forEach.call(x.children,function(c,i){c.style.setProperty('--k',i)});
+      if(x.dataset.flag)sim.classList.add(x.dataset.flag);
+    });
+  }
+  function paint(){
+    var end=cur>=last&&!pending;
+    count.textContent=cur+' מתוך '+last;next.disabled=end;next.textContent=end?'סוף ההדגמה':'הבא';
+  }
+  function finish(){
+    clearTimeout(timer);timer=null;
+    if(dots){dots.remove();dots=null}
+    var p=pending;pending=null;if(p)p();
+  }
+  function reveal(n){
+    var g=group(n),ai=g.some(function(x){return x.classList.contains('a')});
+    pending=function(){show(n);paint();g[g.length-1].scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'})};
+    if(ai&&!calm){
+      dots=d.createElement('div');dots.className='typing';dots.setAttribute('data-s',n);dots.classList.add('on');
+      dots.innerHTML='<i></i><i></i><i></i>';
+      chat.insertBefore(dots,g[0]);dots.scrollIntoView({block:'nearest',behavior:'smooth'});
+      timer=setTimeout(finish,800);
+    }else finish();
+  }
+  next.addEventListener('click',function(){
+    if(pending){finish();return}
+    if(cur>=last)return;
+    cur++;reveal(cur);paint();
+  });
+  sim.querySelector('[data-act="all"]').addEventListener('click',function(){
+    pending=null;finish();for(var n=2;n<=last;n++)show(n);cur=last;paint();
+  });
+  sim.querySelector('[data-act="reset"]').addEventListener('click',function(){
+    pending=null;finish();
+    items.forEach(function(x){if(+x.dataset.s>1)x.classList.remove('on')});
+    sim.className='sim';cur=1;paint();
+    sim.scrollIntoView({block:'start',behavior:calm?'auto':'smooth'});
+  });
+  paint();
+});
+
+/* image prompt builder */
+var out=d.getElementById('b-out'),subj=d.getElementById('b-subject');
+function setSeg(k,v){
+  var s=out.querySelector('[data-k="'+k+'"]');if(!s)return;
+  s.textContent=v;each('.chg',function(x){x.classList.remove('chg')},out);s.classList.add('chg');
+}
+each('.chip',function(c){
+  c.addEventListener('click',function(){
+    each('.chip[data-k="'+c.dataset.k+'"]',function(x){x.setAttribute('aria-pressed',x===c?'true':'false')});
+    setSeg(c.dataset.k,c.dataset.v);
+  });
+});
+subj.addEventListener('input',function(){setSeg('subject',subj.value.trim()||'[נושא ופעולה]')});
+
+/* mark the current part in the top bar */
+var links={};
+each('.bar nav a',function(a){links[a.getAttribute('href').slice(1)]=a});
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(en){if(en.isIntersecting)for(var k in links)links[k].classList.toggle('here',k===en.target.id)});
+  },{rootMargin:'-30% 0px -65% 0px'});
+  each('section[id]',function(s){io.observe(s)});
+}
+})();
+</script>
+</body>
+</html>

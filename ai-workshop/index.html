@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>סדנת AI ו-GeoAI</title>
+<meta name="description" content="כל המצגות ודפי המשימה של סדנת AI ו-GeoAI, במפה אחת.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=IBM+Plex+Mono:wght@500&family=Karantina:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Same language as the decks: paper, deep green, survey orange. The day is drawn as a route on a map: one pin per block, in the order of the day. */
+  --paper:#eef1ea; --ink:#12302a; --muted:#586b65; --line:#c6cfc5; --card:#fbfcf9;
+  --survey:#f2541b; --survey-on-dark:#ff8a57; --mutedd:#b7c6bf;
+  --display:"Karantina","Heebo","Arial Hebrew",Arial,sans-serif;
+  --body:"Heebo","Segoe UI","Arial Hebrew",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;
+  /* faint contour lines, so the page reads as a map */
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520' viewBox='0 0 520 520'%3E%3Cg fill='none' stroke='%2312302a' stroke-opacity='.07' stroke-width='1.2'%3E%3Cpath d='M-20 120c80-60 160 40 260-10s160-90 300-20'/%3E%3Cpath d='M-20 160c90-50 170 50 270 0s150-80 290-10'/%3E%3Cpath d='M-20 200c100-40 180 60 280 10s140-70 280 0'/%3E%3Cpath d='M-20 360c70 40 150-50 250 0s170 80 310 10'/%3E%3Cpath d='M-20 400c80 30 160-40 260 10s160 70 300 0'/%3E%3Cpath d='M-20 440c90 20 170-30 270 20s150 60 290-10'/%3E%3Cellipse cx='410' cy='290' rx='46' ry='28'/%3E%3Cellipse cx='410' cy='290' rx='78' ry='50'/%3E%3Cellipse cx='110' cy='290' rx='30' ry='18'/%3E%3C/g%3E%3C/svg%3E");}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--survey);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:44px 22px 70px}
+
+header{display:grid;gap:14px;justify-items:start;margin-bottom:34px}
+header .rule{width:96px;height:6px;background:var(--survey)}
+header h1{font-family:var(--display);font-weight:700;font-size:clamp(64px,11vw,128px);line-height:.85}
+header p{font-size:20px;color:var(--muted);max-width:30em}
+
+.kit{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:var(--ink);color:var(--paper);padding:16px 20px;margin-bottom:54px;text-decoration:none}
+.kit:hover{background:#1b3f37}
+.kit .ico{width:46px;height:46px;border-radius:50%;background:var(--survey);display:grid;place-items:center;flex:none}
+.kit .ico svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.kit b{font-size:19px;display:block}
+.kit span{color:var(--mutedd);font-size:15px}
+.kit .go{margin-inline-start:auto;font-weight:800;color:var(--survey-on-dark);white-space:nowrap}
+
+/* the route: a dashed path down the middle, a pin per block, cards on alternating sides */
+.route{position:relative;list-style:none;display:grid;gap:30px}
+.route::before{content:"";position:absolute;top:10px;bottom:10px;left:50%;border-left:3px dashed var(--ink);opacity:.4;transform:translateX(-50%)}
+.stop{display:grid;grid-template-columns:1fr 64px 1fr;align-items:center}
+.pin{grid-column:2;justify-self:center;width:52px;height:52px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--c);display:grid;place-items:center;box-shadow:0 4px 10px rgba(18,48,42,.25);position:relative;z-index:1}
+.pin i{transform:rotate(45deg);font-style:normal;font-family:var(--display);font-weight:700;font-size:30px;color:#fff;line-height:1}
+.card{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c);padding:20px 22px 22px;box-shadow:6px 6px 0 rgba(18,48,42,.08);display:flex;flex-direction:column;gap:6px;min-width:0}
+.stop:nth-child(odd) .card{grid-column:1;grid-row:1}
+.stop:nth-child(even) .card{grid-column:3;grid-row:1}
+.stop .pin{grid-row:1}
+.card .tag{font-family:var(--mono);font-size:13px;color:var(--c);font-weight:500}
+.card h2{font-family:var(--display);font-weight:700;font-size:48px;line-height:.92}
+.card p{color:var(--muted);font-size:16px}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.links a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:15px;padding:7px 14px;border:2px solid var(--ink);background:var(--paper)}
+.links a.main{background:var(--ink);color:var(--paper)}
+.links a:hover{border-color:var(--c)}
+.links a.main:hover{background:var(--c);border-color:var(--c)}
+.links a::before{content:"";width:9px;height:9px;background:var(--c);flex:none}
+.links a.main::before{background:var(--survey-on-dark)}
+
+.end{display:grid;justify-items:center;gap:6px;margin-top:30px;text-align:center}
+.end .flag{width:20px;height:20px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 6px var(--paper),0 0 0 8px var(--ink)}
+.end b{font-family:var(--display);font-size:46px;line-height:1;margin-top:10px}
+.end span{color:var(--muted)}
+
+@media (max-width:760px){
+  .wrap{padding-top:30px}
+  .route::before{left:auto;right:26px;transform:none}
+  .stop{grid-template-columns:52px 1fr;gap:14px;align-items:start}
+  .stop .pin{grid-column:1!important;width:44px;height:44px;margin-top:14px}
+  .stop .card{grid-column:2!important}
+  .card h2{font-size:42px}
+  .end{justify-items:start;padding-inline-start:16px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="rule"></div>
+  <h1>סדנת AI ו־GeoAI</h1>
+  <p>כל המצגות ודפי המשימה של היום, לפי הסדר. לוחצים על תחנה ופותחים.</p>
+</header>
+
+<a class="kit" href="https://drive.google.com/drive/folders/1YwBIVUZHJkJKPMc7xSJEGGvUnsK4wedE?usp=sharing" target="_blank" rel="noopener">
+  <span class="ico"><svg viewBox="0 0 24 24"><path d="M3 7h6l2 2h10v10H3z"/><path d="M12 12v5M9.5 14.5 12 17l2.5-2.5"/></svg></span>
+  <span><b>קבצי התרגול</b><span>ערכת הנתונים, התבניות והקבצים לכל המשימות, בתיקייה ב-Google Drive</span></span>
+  <span class="go">לתיקייה ←</span>
+</a>
+
+<ol class="route">
+
+  <li class="stop" style="--c:#f2541b">
+    <span class="pin"><i>1</i></span>
+    <div class="card">
+      <span class="tag">פתיחה</span>
+      <h2>AI ו־GeoAI</h2>
+      <p>שפה משותפת: איך המודלים עובדים, מי השחקנים, סוכנים, וממה להיזהר.</p>
+      <div class="links"><a class="main" href="01-opening/">מצגת</a></div>
+    </div>
+  </li>
+
+  <li class="stop" style="--c:#b8860b">
+    <span class="pin"><i>2</i></span>
+    <div class="card">
+      <span class="tag">פרקטיקות</span>
+      <h2>פרקטיקות AI בסיסיות</h2>
+      <p>איך כותבים פרומפט, איך עובדים עם הכלי, וארגז כלים לתמונה, מצגת, תמלול ומחקר. בסוף יש דף עזר.</p>
+      <div class="links"><a class="main" href="02-practices/">עמוד הפרקטיקות</a></div>
+    </div>
+  </li>
+
+  <li class="stop" style="--c:#1d63d8">
+    <span class="pin"><i>3</i></span>
+    <div class="card">
+      <span class="tag">בונים ביחד</span>
+      <h2>לא מפחדים לכתוב קוד</h2>
+      <p>איך תוכנה בנויה, ואז בונים בשיחה עם AI: אפליקציית מיפוי, בוט טלגרם לדיווח מהשטח, וחיבור ביניהם.</p>
+      <div class="links"><a class="main" href="03-build/">מצגת</a><a href="03-build-tasks/">דפי משימה</a></div>
+    </div>
+  </li>
+
+  <li class="stop" style="--c:#7a3fd1">
+    <span class="pin"><i>4</i></span>
+    <div class="card">
+      <span class="tag">דאטה ואוטומציות</span>
+      <h2>שהמחשב יעבוד</h2>
+      <p>סקריפטים וכלים לעבודה שחוזרת על עצמה, עם GIS ובלי. ובתוספות: לשאול את הדאטה, סקרייפינג, ופלטפורמות אוטומציה.</p>
+      <div class="links"><a class="main" href="04-data/">מצגת</a><a href="04-data-tasks/">דפי משימה</a><a href="04-data-addons/">תוספות</a><a href="04-data-addons-tasks/">דפי משימה: תוספות</a></div>
+    </div>
+  </li>
+
+  <li class="stop" style="--c:#1f8a4c">
+    <span class="pin"><i>5</i></span>
+    <div class="card">
+      <span class="tag">GeoAI</span>
+      <h2>רואים מלמעלה</h2>
+      <p>ארבעה מודלים על תצלומי אוויר: לפענח, לזהות, להשוות ולעגן.</p>
+      <div class="links"><a class="main" href="05-geoai/">מצגת</a></div>
+    </div>
+  </li>
+
+</ol>
+
+<div class="end">
+  <span class="flag"></span>
+  <b>המודל מציע. אתם חותמים.</b>
+  <span>במצגות מתקדמים בחצים, ברווח או בלחיצה.</span>
+</div>
+
+</div>
+</body>
+</html>

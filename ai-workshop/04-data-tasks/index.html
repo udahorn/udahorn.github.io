@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>דפי משימה: דאטה ואוטומציות</title>
+<meta name="claude:search" content="דפי משימה בעברית לסשן דאטה ואוטומציות בסדנת AI ו־GIS, חלק א׳. שש משימות תרגול בשני מסלולים, בלי GIS ועם GIS, ובכל משימה שלוש רמות עם פרומפט להעתקה, תוצאה צפויה ובדיקה. בוחרים סביבת עבודה (Windows, Mac, Colab, ArcGIS Pro או QGIS) והפרומפטים מתעדכנים. יש גם לשונית של תבניות ועזרים. נייר בהיר, ירוק כהה וכתום.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&family=Karantina:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Same language as the workshop decks and the build-session task pages: paper, deep green, survey orange. Each track has its own colour.
+     A working page, read on a laptop beside the chat: one task open at a time, three levels stacked under it. */
+  --paper:#eef1ea; --ink:#12302a; --muted:#586b65; --line:#c6cfc5; --card:#fbfcf9; --survey:#f2541b;
+  --t1:#7a3fd1; --t2:#1f8a4c; --t3:#1d63d8;
+  --display:"Karantina","Heebo","Arial Hebrew",Arial,sans-serif;
+  --body:"Heebo","Segoe UI","Arial Hebrew",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:1000px;margin:0 auto;padding:28px 20px 90px}
+header.top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+header.top h1{font-family:var(--display);font-size:64px;line-height:.9;font-weight:700}
+header.top h1 small{display:block;font-family:var(--body);font-size:15px;font-weight:700;color:var(--t1);line-height:1.6}
+header.top p{color:var(--muted);max-width:31em}
+.kit{background:var(--ink);color:var(--paper);padding:12px 16px;font-size:15px;display:flex;gap:6px 22px;flex-wrap:wrap;margin-bottom:22px}
+.kit b{color:#ff8a57}
+bdi.k,code{font-family:var(--mono);font-size:.9em;background:#dfe6dc;padding:1px 5px;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+bdi.k[data-path],bdi.k.w{white-space:normal;overflow-wrap:anywhere}
+.slot{color:var(--survey);font-weight:700}
+button{font:inherit;color:inherit}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--survey);outline-offset:2px}
+
+/* before you start */
+.setup{background:var(--card);border:1px solid var(--line);padding:18px 20px 20px;margin-bottom:26px}
+.setup>h2{font-size:22px;font-weight:800;display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.setup>h2::before{content:"";width:14px;height:14px;background:var(--survey)}
+.s3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.s3>div{min-width:0}
+.s3 .n{font-family:var(--mono);color:var(--survey);font-size:13px;font-weight:500}
+.s3 b.t{display:block;font-size:19px;margin:0 0 4px}
+.s3 p{font-size:15px;color:var(--muted)}
+.pick{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 2px}
+.pick button{font-weight:700;font-size:14px;border:2px solid var(--ink);background:transparent;padding:4px 11px;cursor:pointer}
+.pick button[aria-checked="true"]{background:var(--ink);color:var(--paper)}
+.pick-l{font-size:13px;font-weight:700;margin-top:10px;display:block}
+pre.cmd{font-family:var(--mono);direction:ltr;text-align:left;background:#0b211d;color:#e8efe9;padding:10px 12px;font-size:13.5px;line-height:1.6;overflow-x:auto;margin-top:8px;white-space:pre}
+pre.cmd .m{color:#8fa79f}
+
+/* choosing a task */
+.tracks{display:flex;flex-direction:column;gap:8px;border-bottom:2px solid var(--ink);padding-bottom:12px}
+.track{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap}
+.track>span{font-weight:800;font-size:14px;flex:0 0 7.2em;color:var(--c);display:flex;align-items:center;line-height:1.25}
+.tab{flex:1 1 0;min-width:11em;font-weight:700;font-size:16px;background:var(--card);border:2px solid var(--ink);color:var(--ink);padding:8px 12px;cursor:pointer;text-align:start;display:flex;gap:9px;align-items:baseline;line-height:1.3}
+.tab i{font-style:normal;font-family:var(--display);font-size:30px;line-height:.8;color:var(--c)}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+.tab[aria-selected="true"] i{color:#ff8a57}
+.tab.aid{flex:0 0 auto;min-width:0}
+.panel{display:none;padding-top:26px}
+.panel.on{display:block}
+html:not(.js) .panel{display:block}
+.hero{border-inline-start:8px solid var(--c);padding:6px 18px 8px;margin-bottom:8px}
+.hero .lvl{font-size:14px;font-weight:700;color:var(--c)}
+.hero h2{font-family:var(--display);font-size:56px;line-height:.95;font-weight:700;margin:4px 0 8px;text-wrap:balance}
+.hero p{font-size:19px;max-width:40em}
+.meta{display:flex;gap:6px 18px;flex-wrap:wrap;margin-top:12px;font-size:14.5px;color:var(--muted)}
+.meta b{color:var(--ink)}
+.prep{background:var(--card);border:1px dashed var(--ink);padding:12px 16px;margin-top:18px;font-size:15.5px}
+.prep>b{display:block;margin-bottom:2px}
+.prep ol{padding-inline-start:1.3em}
+
+/* a level */
+.lv{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c);padding:16px 20px 20px;margin-top:22px}
+.lh{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:4px}
+.lh .ln{font-family:var(--mono);font-size:13.5px;font-weight:500;color:var(--c);white-space:nowrap}
+.lh .ln::after{margin-inline-start:.6em;letter-spacing:.15em}
+.l1 .ln::after{content:"●○○"} .l2 .ln::after{content:"●●○"} .l3 .ln::after{content:"●●●"}
+.lh b{font-family:var(--display);font-size:38px;line-height:1;font-weight:700}
+.lh .tm{margin-inline-start:auto;font-size:13.5px;color:var(--muted);white-space:nowrap}
+.goal{font-size:18.5px;margin-bottom:12px;max-width:44em}
+.lv>p.t{font-size:16px;margin:12px 0 6px}
+.lv ol.st{padding-inline-start:1.4em;font-size:16px;margin:10px 0}
+.lv ol.st li{margin:2px 0}
+.pr{background:var(--ink);color:var(--paper);padding:13px 16px 15px;border-inline-start:6px solid var(--c);margin-top:10px}
+.pr .h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.pr .h span{font-weight:700;color:#ff8a57;font-size:14px}
+.pr p{white-space:pre-line;font-size:16px;line-height:1.62}
+.pr bdi.k{background:#0b211d;color:#fff}
+.pr .slot{color:#ff8a57;border-bottom:1px dashed #ff8a57;font-weight:500}
+.pr [data-v],.pr [data-path]{box-shadow:inset 0 -2px 0 rgba(255,138,87,.55)}
+.copy{font-weight:700;font-size:14px;background:transparent;color:var(--paper);border:1px solid var(--paper);padding:3px 12px;cursor:pointer;flex:none}
+.copy.ok{background:var(--survey);border-color:var(--survey)}
+.res{display:grid;grid-template-columns:1.5fr 1fr;gap:10px;margin-top:12px}
+.res>div{padding:11px 14px 12px;min-width:0;font-size:15.5px}
+.res>div>b{display:block;font-size:13px;margin-bottom:3px}
+.exp{background:#e4eae1}
+.exp>b{color:var(--t2)} .exp>b::before{content:"✓ "}
+.chk{border:1px dashed var(--ink)}
+.chk>b{color:var(--survey)}
+.res.one{grid-template-columns:1fr}
+table.mini{border-collapse:collapse;margin-top:6px;font-size:14.5px;background:var(--card)}
+table.mini th,table.mini td{border:1px solid var(--line);padding:3px 10px;text-align:start}
+table.mini th{background:#d6ded3;font-size:13px}
+table.mini td.n,table.mini th.n{text-align:end;font-variant-numeric:tabular-nums;font-family:var(--mono);font-size:13.5px}
+table.mini tr.sum td{font-weight:700}
+
+/* notes, tools, stuck */
+section.blk{margin-top:34px}
+section.blk>h3{font-size:24px;font-weight:800;display:flex;align-items:center;gap:10px;margin-bottom:12px}
+section.blk>h3::before{content:"";width:14px;height:14px;background:var(--survey)}
+section.blk>p.lead{margin:-6px 0 12px;color:var(--muted)}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.note{background:var(--card);border:1px solid var(--line);padding:12px 14px;min-width:0}
+.note b{display:block;margin-bottom:2px}
+.note span{color:var(--muted);font-size:15px}
+.note.warn{border-color:var(--survey)} .note.warn b{color:var(--survey)}
+.stuck{margin-top:14px;background:#fff4ee;border:1px solid var(--survey);padding:12px 16px;font-size:15px}
+.stuck b{color:var(--survey)}
+.tblwrap{overflow-x:auto}
+table.tools{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line)}
+.tools th,.tools td{text-align:start;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+.tools th{background:#e4eae1;font-size:14px}
+.tools td:first-child{font-weight:700;white-space:nowrap}
+.flow5{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}
+.f{background:var(--card);border:1px solid var(--line);padding:10px 12px;min-width:0}
+.f .n{font-family:var(--mono);color:var(--c);font-weight:500;font-size:13px}
+.f b{display:block;font-size:16px}
+.f span{font-size:13px;color:var(--muted)}
+.f.hot{border-color:var(--survey);background:#fff4ee}
+pre.tree{font-family:var(--mono);direction:ltr;text-align:left;background:var(--card);border:1px solid var(--line);padding:12px 14px;font-size:13.5px;line-height:1.6;overflow-x:auto;white-space:pre}
+pre.tree span{font-family:var(--body);color:var(--muted);unicode-bidi:isolate;direction:rtl}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two>*{min-width:0}
+
+@media (max-width:760px){
+  .s3,.notes,.res,.two{grid-template-columns:1fr} .flow5{grid-template-columns:1fr 1fr}
+  header.top h1{font-size:48px} .hero h2{font-size:42px} .lh b{font-size:32px}
+  .track>span{flex-basis:100%} .tab{min-width:100%}
+}
+@media print{.panel{display:block!important;break-before:page}.tracks,.copy,.pick{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><h1><small>דאטה ואוטומציות · חלק א׳</small>דפי משימה</h1>
+<p>שש משימות בשני מסלולים, ושלוש רמות בכל משימה. בוחרים משימה אחת, ומתחילים מרמה 1. מי שסיים עולה רמה, או עובר למשימה אחרת.</p></header>
+<div class="kit"><span><b>ערכת התרגול:</b> workshop.zip, מהמנחה</span><span><b>תאריך הייחוס:</b> 01.12.2026</span><span><b>הנתונים:</b> בדויים, כולם</span><span><b>שני כללים:</b> לא משנים קובצי מקור, וכותבים רק לתיקייה out</span></div>
+<section class="setup"><h2>לפני שמתחילים</h2><div class="s3">
+<div><span class="n">01</span><b class="t">מחלצים את הערכה</b>
+<p>הקובץ <bdi class="k">workshop.zip</bdi> מגיע מהמנחה.</p>
+<p data-show="win">ב-Windows: לחיצה ימנית על הקובץ, Extract All, ובוחרים את <bdi class="k">C:\</bdi>. נוצרת התיקייה <bdi class="k">C:\workshop</bdi>.</p>
+<p data-show="mac">ב-Mac: לחיצה כפולה על הקובץ, ומעבירים את התיקייה workshop לתיקיית הבית.</p>
+<pre class="cmd" data-show="colab">from google.colab import files
+files.upload()        <span class="m"># בוחרים את workshop.zip</span>
+!unzip -q -o workshop.zip -d /content</pre></div>
+<div><span class="n">02</span><b class="t">בודקים שהכול הגיע</b>
+<p data-show="win mac">פותחים טרמינל בתיקייה workshop, ומריצים:</p>
+<pre class="cmd" data-show="win mac">python check_kit.py</pre>
+<pre class="cmd" data-show="colab">!python /content/workshop/check_kit.py</pre>
+<p>השורה האחרונה צריכה להיות <bdi class="k" style="white-space:nowrap">The kit is complete.</bdi></p></div>
+<div><span class="n">03</span><b class="t">בוחרים איפה עובדים</b>
+<p>הפרומפטים בדף מתעדכנים לפי הבחירה. היא נשמרת בדפדפן שלכם.</p>
+<span class="pick-l">Python</span>
+<div class="pick" data-var="py" role="radiogroup" aria-label="איפה מריצים Python"><button type="button" role="radio" data-val="win" aria-checked="true">Windows</button><button type="button" role="radio" data-val="mac" aria-checked="false">Mac</button><button type="button" role="radio" data-val="colab" aria-checked="false">Google Colab</button></div>
+<span class="pick-l">GIS</span>
+<div class="pick" data-var="gis" role="radiogroup" aria-label="תוכנת GIS"><button type="button" role="radio" data-val="pro" aria-checked="true">ArcGIS Pro</button><button type="button" role="radio" data-val="qgis" aria-checked="false">QGIS</button><button type="button" role="radio" data-val="gp" aria-checked="false">בלי תוכנת GIS</button></div></div>
+</div></section>
+<div class="tracks" role="tablist" aria-label="משימות">
+<div class="track" style="--c:var(--t1)"><span>מסלול א׳<br>בלי GIS</span><button class="tab" role="tab" id="tab-task-1" aria-controls="task-1" aria-selected="false" style="--c:var(--t1)"><i>1</i>מה יש לי בתיקיות</button><button class="tab" role="tab" id="tab-task-2" aria-controls="task-2" aria-selected="false" style="--c:var(--t1)"><i>2</i>מאחד־עשר קבצים לטבלה אחת</button><button class="tab" role="tab" id="tab-task-3" aria-controls="task-3" aria-selected="false" style="--c:var(--t1)"><i>3</i>דוח סטטוס בלחיצה</button></div>
+<div class="track" style="--c:var(--t2)"><span>מסלול ב׳<br>עם GIS</span><button class="tab" role="tab" id="tab-task-4" aria-controls="task-4" aria-selected="false" style="--c:var(--t2)"><i>4</i>סינון וייצוא לפי כלל</button><button class="tab" role="tab" id="tab-task-5" aria-controls="task-5" aria-selected="false" style="--c:var(--t2)"><i>5</i>מטקסט חופשי לשכבה</button><button class="tab" role="tab" id="tab-task-6" aria-controls="task-6" aria-selected="false" style="--c:var(--t2)"><i>6</i>התראות לפי פוליגון</button></div>
+<div class="track" style="--c:var(--ink)"><span>לכל המסלולים</span><button class="tab aid" role="tab" id="tab-aids" aria-controls="aids" aria-selected="false" style="--c:var(--ink)">תבניות ועזרים</button></div>
+</div>
+<div class="panel" id="task-1" role="tabpanel" aria-labelledby="tab-task-1" style="--c:var(--t1)">
+<div class="hero"><span class="lvl">מסלול א׳ · בלי GIS · משימה 1</span><h2>מה יש לי בתיקיות</h2><p>בכונן המשותף יש מאות קבצים, ואף אחד לא זוכר מה נמצא איפה. סקריפט אחד עובר על כל התיקיות ומחזיר רשימה מסודרת. הוא רק קורא, ולכן זו משימה ראשונה בטוחה.</p><div class="meta"><span><b>קבצים:</b> התיקייה <bdi class="k">archive</bdi></span><span><b>איפה מריצים:</b> Python במחשב או Google Colab</span><span><b>ספריות:</b> אין צורך עד רמה 3</span></div></div>
+<div class="lv l1"><div class="lh"><span class="ln">רמה 1</span><b>מעתיקים ומריצים</b><span class="tm">כ-5 דקות</span></div>
+<p class="goal">רשימה של כל קובצי ה-GIS בתיקייה, בקובץ שנפתח ב-Excel.</p>
+<div class="pr"><div class="h"><span>רמה 1 · הפרומפט</span><button class="copy" type="button">העתקה</button></div>
+<p><span data-v="pyenv">אני מריץ Python במחשב Windows.</span>
+כתוב סקריפט Python שעובר על התיקייה <bdi class="k" data-path="archive">C:\workshop\archive</bdi> ועל כל תתי־התיקיות שלה, ומוצא את כל קובצי ה-GIS, לפי הסיומות: <bdi class="k">shp</bdi>, <bdi class="k">gpkg</bdi>, <bdi class="k">geojson</bdi>, <bdi class="k">kml</bdi>, <bdi class="k">tif</bdi>, <bdi class="k">ecw</bdi>, <bdi class="k">dwg</bdi>. מצא גם תיקיות שהשם שלהן נגמר ב-<bdi class="k">gdb</bdi>: כל תיקייה כזאת נספרת כפריט אחד, ולא נכנסים לתוכה.
+שמור את הרשימה לקובץ <bdi class="k" data-path="out/inventory.csv">C:\workshop\out\inventory.csv</bdi> שנפתח ב-Excel בעברית, עם העמודות: שם, סוג, תיקייה, גודל ב-KB ותאריך שינוי אחרון.
+הסקריפט רק קורא: הוא לא מוחק, לא מזיז ולא משנה שום קובץ.
+בסוף הדפס כמה פריטים נמצאו מכל סוג, וכמה בסך הכול.</p></div>
+<div class="res"><div class="exp"><b>מה אמור לצאת</b>28 פריטים: <bdi class="k">shp 7</bdi> <bdi class="k">ecw 4</bdi> <bdi class="k">geojson 4</bdi> <bdi class="k">dwg 3</bdi> <bdi class="k">gpkg 3</bdi> <bdi class="k">tif 3</bdi> <bdi class="k">gdb 2</bdi> <bdi class="k">kml 2</bdi></div><div class="chk"><b>בדיקה</b>בוחרים תיקייה אחת, למשל <bdi class="k">archive/2022</bdi>, וסופרים ביד. יצא 5?</div></div>
+</div><div class="lv l2"><div class="lh"><span class="ln">רמה 2</span><b>מתאימים ומרחיבים</b><span class="tm">כ-10 דקות</span></div>
+<p class="goal">שלוש שאלות שרשימה לבדה לא עונה עליהן: מה כפול, מה ישן, ואיפה הכול יושב.</p>
+<div class="pr"><div class="h"><span>רמה 2 · ההרחבה</span><button class="copy" type="button">העתקה</button></div>
+<p>הרחב את הסקריפט, ושמור הכול לקובץ Excel אחד, <bdi class="k" data-path="out/inventory.xlsx">C:\workshop\out\inventory.xlsx</bdi>, עם שני גיליונות:
+1. הרשימה המלאה, עם שתי עמודות חדשות: האם אותו שם קובץ מופיע ביותר מתיקייה אחת, והאם הקובץ לא השתנה מאז 01.01.2024.
+2. סיכום: כמה פריטים וכמה KB יש בכל תיקייה ראשית תחת archive.
+בסוף הדפס אילו שמות מופיעים יותר מפעם אחת, וכמה פריטים לא השתנו מאז 2024.</p></div>
+<div class="res"><div class="exp"><b>מה אמור לצאת</b>שלושה שמות חוזרים: <bdi class="k">parcels.shp</bdi> (3 פעמים), <bdi class="k">zones.gpkg</bdi> (3 פעמים), <bdi class="k">site_plan_A.dwg</bdi> (2 פעמים). 12 פריטים לא השתנו מאז 2024.<table class="mini"><tr><th>תיקייה ראשית</th><th class="n">פריטים</th></tr><tr><td><bdi>פרויקטים</bdi></td><td class="n">13</td></tr><tr><td><bdi>2022</bdi></td><td class="n">5</td></tr><tr><td><bdi>2023</bdi></td><td class="n">4</td></tr><tr><td><bdi>misc</bdi></td><td class="n">4</td></tr><tr><td><bdi>2021_backup</bdi></td><td class="n">2</td></tr></table></div><div class="chk"><b>בדיקה</b>שלושת הקבצים בשם <bdi class="k">parcels.shp</bdi> זהים? מבקשים מהסקריפט להשוות גודל ותאריך. שם זהה לא אומר תוכן זהה.</div></div>
+</div><div class="lv l3"><div class="lh"><span class="ln">רמה 3</span><b>הופכים לכלי</b><span class="tm">20 דקות ומעלה</span></div>
+<p class="goal">מלאי שפותח כל שכבה, משווה לשבוע שעבר, ורץ לבד.</p>
+<div class="pr"><div class="h"><span>רמה 3 · הכלי</span><button class="copy" type="button">העתקה</button></div>
+<p>הרחב את הסקריפט:
+1. לכל שכבה וקטורית (<bdi class="k">shp</bdi>, <bdi class="k">gpkg</bdi>, <bdi class="k">geojson</bdi>, <bdi class="k">kml</bdi>, וגם שכבות בתוך <bdi class="k">gdb</bdi>) הוסף את מערכת הקואורדינטות, סוג הגיאומטריה ומספר הרשומות. סמן שכבות שאין להן מערכת קואורדינטות מוגדרת. קובץ שלא נפתח נרשם עם הערה, והסקריפט ממשיך.
+2. שמור את המלאי בשם שכולל את תאריך הריצה, והשווה אותו למלאי הקודם, אם יש: מה נוסף, מה נעלם ומה השתנה.
+3. הסבר לי צעד אחרי צעד איך מתזמנים אותו לרוץ כל יום ראשון ב-07:00.
+אמור לי אילו ספריות צריך להתקין.</p></div>
+<div class="res"><div class="exp"><b>מה אמור לצאת</b>18 שכבות: 10 ברשת ישראל החדשה (EPSG:2039), 7 ב-WGS84 (EPSG:4326), ואחת בלי מערכת קואורדינטות: <bdi class="k w">2021_backup/parcels.shp</bdi>. חסר לה קובץ prj.</div><div class="chk"><b>בדיקה</b>מעתיקים קובץ אחד לתיקייה אחרת בתוך archive, ומריצים שוב. הסקריפט דיווח על פריט אחד שנוסף?</div></div>
+</div><section class="blk"><h3>שימו לב</h3><div class="notes"><div class="note"><b>shp הוא לא קובץ אחד</b><span>לכל שכבה יש גם dbf, shx ו-prj. סופרים רק את ה-shp.</span></div><div class="note"><b>gdb היא תיקייה</b><span>בפנים יש עשרות קבצים. סופרים אותה פעם אחת, ולא נכנסים.</span></div><div class="note"><b>כל התאריכים של היום?</b><span>ה-zip חולץ בלי לשמר תאריכים. מחלצים שוב בסייר הקבצים, או מדלגים על עמודת ״לא השתנה״.</span></div><div class="note"><b>עברית יוצאת ג׳יבריש ב-Excel?</b><span>מבקשים מה-AI לשמור את ה-CSV בקידוד utf-8-sig.</span></div><div class="note warn"><b>על הכונן האמיתי</b><span>מתחילים מתיקייה קטנה. סריקה של כונן רשת שלם יכולה לקחת שעות.</span></div><div class="note"><b>קבצים ריקים בערכה</b><span>קובצי ecw ו-dwg בתיקייה archive הם שם בלבד, בלי תוכן. אי אפשר לפתוח אותם, וזה בסדר.</span></div></div></section><div class="stuck"><b>נתקעתם?</b> מדביקים את השגיאה בצ׳אט, כמו שהיא. ואם הסקריפט רץ אבל המספר לא יוצא 28, מבקשים שידפיס את רשימת הקבצים שמצא בתיקייה אחת.</div>
+</div>
+<div class="panel" id="task-2" role="tabpanel" aria-labelledby="tab-task-2" style="--c:var(--t1)">
+<div class="hero"><span class="lvl">מסלול א׳ · בלי GIS · משימה 2</span><h2>מאחד־עשר קבצים לטבלה אחת</h2><p>כל חודש מגיע קובץ Excel עם הממצאים של החודש. אחד־עשר קבצים שהוקלדו ביד: שמות רשויות בכמה צורות, תאריכים בשלושה פורמטים, כפילויות ושורות סיכום. בסוף המשימה יש טבלה אחת נקייה.</p><div class="meta"><span><b>קבצים:</b> התיקייה <bdi class="k">reports</bdi>, והקובץ <bdi class="k">data/fields.csv</bdi></span><span><b>איפה מריצים:</b> Python במחשב או Google Colab</span><span><b>ספריות:</b> <bdi class="k w">pip install pandas openpyxl</bdi></span></div></div>
+<div class="lv l1"><div class="lh"><span class="ln">רמה 1</span><b>מעתיקים ומריצים</b><span class="tm">כ-5 דקות</span></div>
+<p class="goal">טבלה אחת מכל הקבצים, בלי לנקות כלום.</p>
+<div class="pr"><div class="h"><span>רמה 1 · הפרומפט</span><button class="copy" type="button">העתקה</button></div>
+<p><span data-v="pyenv">אני מריץ Python במחשב Windows.</span>
+בתיקייה <bdi class="k" data-path="reports">C:\workshop\reports</bdi> יש 11 קובצי Excel, אחד לכל חודש: <bdi class="k">findings_2026-01.xlsx</bdi> עד <bdi class="k">findings_2026-11.xlsx</bdi>. לכולם אותן עמודות, עם כותרות בעברית.
+כתוב סקריפט שקורא את כולם, מאחד אותם לטבלה אחת, ומוסיף עמודה עם שם קובץ המקור של כל שורה.
+שמור את התוצאה לקובץ <bdi class="k" data-path="out/all_findings.xlsx">C:\workshop\out\all_findings.xlsx</bdi>. אל תשנה את קובצי המקור.
+בסוף הדפס כמה שורות נקראו מכל קובץ, וכמה יש בסך הכול.</p></div>
+<div class="res"><div class="exp"><b>מה אמור לצאת</b>331 שורות, או 330 אם הסקריפט דילג לבד על שורה ריקה. זה יותר מ-320 התיקים שיש באמת: בפנים יש כפילויות ושורות ״סה״כ״.</div><div class="chk"><b>בדיקה</b>פותחים את <bdi class="k">findings_2026-06.xlsx</bdi> וסופרים שורות. בהדפסה כתוב 48? מה יש בשתי השורות האחרונות של הקובץ?</div></div>
+</div><div class="lv l2"><div class="lh"><span class="ln">רמה 2</span><b>מתאימים ומרחיבים</b><span class="tm">כ-15 דקות</span></div>
+<p class="goal">אותה טבלה, נקייה: 320 תיקים, ארבע רשויות, שלושה סטטוסים.</p>
+<div class="pr"><div class="h"><span>רמה 2 · הניקוי</span><button class="copy" type="button">העתקה</button></div>
+<p>הטבלה המאוחדת מלוכלכת. הוסף לסקריפט שלב ניקוי, ושמור את התוצאה לקובץ <bdi class="k" data-path="out/findings_clean.csv">C:\workshop\out\findings_clean.csv</bdi> שנפתח ב-Excel בעברית:
+1. הסר שורות ריקות ושורות סיכום (״סה״כ״).
+2. אחד את שמות הרשויות לארבעה שמות בדיוק: נווה תמר, גבעת אלון, מעלה שקד, כפר ערבה.
+3. אחד את הסטטוסים לשלושה: פתוח, בטיפול, נסגר.
+4. הפוך את כל התאריכים לפורמט <bdi class="k">YYYY-MM-DD</bdi>. בקבצים היום תמיד לפני החודש, ויש שלוש צורות כתיבה.
+5. הפוך את השטח למספר, גם כשכתוב ״120 מ״ר״.
+6. הסר כפילויות לפי מספר תיק.
+7. שנה את שמות העמודות לאנגלית לפי הקובץ <bdi class="k" data-path="data/fields.csv">C:\workshop\data\fields.csv</bdi> (העמודות <bdi class="k">hebrew_header</bdi> ו-<bdi class="k">field</bdi>), ושמור מספרים שלמים בלי נקודה עשרונית.
+אל תנחש: שורה עם ערך שלא הצלחת לפענח לא נכנסת לטבלה, אלא לקובץ נפרד בשם <bdi class="k">to_check.csv</bdi>.
+בסוף הדפס כמה שורות היו לפני, כמה אחרי, וכמה תיקונים נעשו מכל סוג.</p></div>
+<div class="res"><div class="exp"><b>מה אמור לצאת</b>320 שורות, ואפס שורות ב-to_check.csv. תיקים פתוחים: נווה תמר 41, גבעת אלון 27, מעלה שקד 19, כפר ערבה 8. בדרך: 7 כפילויות, 4 שורות סיכום או ריקות, 27 שמות רשויות ו-27 סטטוסים שתוקנו.</div><div class="chk"><b>בדיקה</b>התשובה מחכה בערכה. מבקשים מה-AI להשוות:</div></div><div class="pr"><div class="h"><span>רמה 2 · בדיקה מול התשובה</span><button class="copy" type="button">העתקה</button></div>
+<p>השווה את הקובץ <bdi class="k" data-path="out/findings_clean.csv">C:\workshop\out\findings_clean.csv</bdi> לקובץ <bdi class="k" data-path="data/findings.csv">C:\workshop\data\findings.csv</bdi>, שורה מול שורה לפי <bdi class="k">case_id</bdi>, והדפס כל הבדל. אם אין הבדלים, אמור את זה במפורש.</p></div>
+</div><div class="lv l3"><div class="lh"><span class="ln">רמה 3</span><b>הופכים לכלי</b><span class="tm">20 דקות ומעלה</span></div>
+<p class="goal">הקובץ של החודש הבא מגיע, ואיתו קובץ שלא שייך. הסקריפט צריך להתמודד לבד.</p>
+<ol class="st"><li>מעתיקים את התיקייה <bdi class="k">reports</bdi> לתיקייה חדשה בשם <bdi class="k">reports_all</bdi>.</li><li>מוסיפים אליה את שני הקבצים שבתיקייה <bdi class="k">reports_next</bdi>.</li></ol>
+<div class="pr"><div class="h"><span>רמה 3 · הכלי</span><button class="copy" type="button">העתקה</button></div>
+<p>הפוך את הסקריפט לכלי שאפשר להריץ שוב ושוב על התיקייה <bdi class="k" data-path="reports_all">C:\workshop\reports_all</bdi>:
+1. קובץ שאין בו העמודות הצפויות לא נקרא: הסקריפט כותב עליו אזהרה וממשיך.
+2. ערך שלא מופיע ברשימות המותרות שבקובץ <bdi class="k">fields.csv</bdi> (רשות, סטטוס, סוג ממצא) לא מתוקן לבד. השורה עוברת ל-<bdi class="k">to_check.csv</bdi>, עם הסבר.
+3. בדוק שהקואורדינטות נופלות בתחום שכתוב ב-<bdi class="k">fields.csv</bdi>, ושתאריך סגירה לא מוקדם מתאריך פתיחה.
+4. כתוב יומן ריצה (log) עם תאריך ושעה: אילו קבצים נקראו, כמה שורות נכנסו, כמה תוקנו ומה נשלח לבדיקה.
+5. הסבר לי איך מתזמנים אותו לרוץ ב-1 בכל חודש.
+הרצה שנייה על אותם קבצים צריכה לתת בדיוק אותה תוצאה.</p></div>
+<div class="res"><div class="exp"><b>מה אמור לצאת</b>12 קבצים נקראו, וקובץ אחד דולג (סיכום ישיבה). 332 שורות נקיות, ושתי שורות ב-to_check.csv: רשות שלא קיימת (גבעת שחר) וסטטוס שלא קיים (מוקפא).</div><div class="chk"><b>בדיקה</b>מריצים פעמיים. המספרים זהים? ביומן יש שתי רשומות, אחת לכל ריצה?</div></div>
+</div><section class="blk"><h3>שימו לב</h3><div class="notes"><div class="note warn"><b>יום לפני חודש</b><span>03/11/2026 הוא 3 בנובמבר. בלי להגיד את זה, חלק מהתאריכים יתהפכו בשקט.</span></div><div class="note"><b>רווח בסוף שם</b><span>״נווה תמר ״ ו״נווה תמר״ נראים זהים בעין. למחשב אלה שני ערכים שונים.</span></div><div class="note"><b>4302.0 במקום 4302</b><span>שורות הסיכום הופכות עמודות של מספרים שלמים לעשרוניים. מבקשים מספרים שלמים.</span></div><div class="note"><b>לא לנחש</b><span>״גבעת שחר״ היא לא טעות הקלדה של אחת מהארבע. מי שמחליט מה לעשות איתה הוא אדם.</span></div></div></section><div class="stuck"><b>נתקעתם?</b> ברמה 2 נשארו הבדלים מול התשובה? מדביקים את רשימת ההבדלים בצ׳אט ומבקשים תיקון. ברוב המקרים זה תאריך שהתהפך או מספר עם נקודה עשרונית.</div>
+</div>
+<div class="panel" id="task-3" role="tabpanel" aria-labelledby="tab-task-3" style="--c:var(--t1)">
+<div class="hero"><span class="lvl">מסלול א׳ · בלי GIS · משימה 3</span><h2>דוח סטטוס בלחיצה</h2><p>לפני כל ישיבה מכינים את אותו דוח, עם מספרים חדשים. כאן הסקריפט מכין אותו: קודם טבלאות, אחר כך בתבנית האחידה של היחידה, ובסוף מכתב לכל תיק.</p><div class="meta"><span><b>קבצים:</b> <bdi class="k">data/findings.csv</bdi>, <bdi class="k">data/inspectors.csv</bdi>, והתיקייה <bdi class="k">templates</bdi></span><span><b>איפה מריצים:</b> Python במחשב או Google Colab</span><span><b>ספריות:</b> <bdi class="k w">pip install pandas openpyxl python-docx</bdi></span></div></div>
+<div class="lv l1"><div class="lh"><span class="ln">רמה 1</span><b>מעתיקים ומריצים</b><span class="tm">כ-5 דקות</span></div>
+<p class="goal">קובץ Excel עם שלושה גיליונות, מוכן לישיבה.</p>
+<div class="pr"><div class="h"><span>רמה 1 · הפרומפט</span><button class="copy" type="button">העתקה</button></div>
+<p><span data-v="pyenv">אני מריץ Python במחשב Windows.</span>
+בקובץ <bdi class="k" data-path="data/findings.csv">C:\workshop\data\findings.csv</bdi> יש טבלת ממצאי פיקוח, שורה לכל תיק. העמודות: <bdi class="k">case_id</bdi>, <bdi class="k">rashut</bdi> (שם הרשות), <bdi class="k">type</bdi>, <bdi class="k">status</bdi> (פתוח, בטיפול או נסגר), <bdi class="k">open_date</bdi> (בפורמט <bdi class="k">YYYY-MM-DD</bdi>), <bdi class="k">close_date</bdi>, <bdi class="k">inspector</bdi>, <bdi class="k">area_sqm</bdi>.
+כתוב סקריפט שמפיק דוח לקובץ <bdi class="k" data-path="out/status_report.xlsx">C:\workshop\out\status_report.xlsx</bdi>, עם שלושה גיליונות:
+1. מספר התיקים בכל רשות לפי סטטוס, עם שורת סיכום ועמודת סיכום.
+2. עשרת התיקים הפתוחים הוותיקים ביותר, עם מספר הימים שהם פתוחים. חשב ביחס לתאריך 01.12.2026.
+3. כל התיקים שחסר בהם ערך בעמודה <bdi class="k">inspector</bdi> או בעמודה <bdi class="k">area_sqm</bdi>, עם ציון מה חסר.
+אל תשנה את קובץ המקור. בסוף הדפס כמה שורות נקראו.</p></div>
+<div class="res"><div class="exp"><b>מה אמור לצאת</b><table class="mini"><tr><th>רשות</th><th class="n">פתוח</th><th class="n">בטיפול</th><th class="n">נסגר</th><th class="n">סה״כ</th></tr><tr><td>נווה תמר</td><td class="n">41</td><td class="n">30</td><td class="n">53</td><td class="n">124</td></tr><tr><td>גבעת אלון</td><td class="n">27</td><td class="n">22</td><td class="n">39</td><td class="n">88</td></tr><tr><td>מעלה שקד</td><td class="n">19</td><td class="n">16</td><td class="n">33</td><td class="n">68</td></tr><tr><td>כפר ערבה</td><td class="n">8</td><td class="n">10</td><td class="n">22</td><td class="n">40</td></tr><tr class="sum"><td>סה״כ</td><td class="n">95</td><td class="n">78</td><td class="n">147</td><td class="n">320</td></tr></table><p style='margin-top:8px'>התיק הפתוח הוותיק ביותר: 2026-0021, נווה תמר, נפתח ב-03.02.2026, פתוח 301 ימים. 19 תיקים עם ערך חסר: ב-6 חסר פקח, וב-14 חסר שטח.</p></div><div class="chk"><b>בדיקה</b>הפינה של הטבלה היא 320? פותחים את findings.csv ב-Excel, מסננים רשות אחת וסטטוס אחד, וסופרים.</div></div>
+</div><div class="lv l2"><div class="lh"><span class="ln">רמה 2</span><b>מתאימים ומרחיבים</b><span class="tm">כ-15 דקות</span></div>
+<p class="goal">אותו דוח בתבנית האחידה של היחידה, עם גרף וגיליון לכל פקח.</p>
+<div class="pr"><div class="h"><span>רמה 2 · התבנית</span><button class="copy" type="button">העתקה</button></div>
+<p>במקום ליצור קובץ חדש, מלא את התבנית <bdi class="k" data-path="templates/status_report_template.xlsx">C:\workshop\templates\status_report_template.xlsx</bdi>, ושמור את התוצאה בשם <bdi class="k" data-path="out/status_report_2026-12-01.xlsx">C:\workshop\out\status_report_2026-12-01.xlsx</bdi>. אל תשנה את קובץ התבנית ואת העיצוב שלו.
+בתבנית יש סימונים בסוגריים מסולסלים כפולים. סימון של ערך בודד, כמו <bdi class="k">{{total}}</bdi> או <bdi class="k">{{report_date}}</bdi>, מוחלף בערך. סימון שמתחיל ב-<bdi class="k">table_</bdi>, כמו <bdi class="k">{{table_by_rashut}}</bdi>, הוא נקודת ההתחלה של טבלה: כתוב את השורות מהתא הזה והלאה, מתחת לכותרות שכבר קיימות.
+קרא את התבנית, הדפס לי את רשימת הסימונים שמצאת, ומלא את כולם.
+הוסף לגיליון ״לפי רשות״ גרף עמודות של התיקים הפתוחים בכל רשות.
+הוסף גיליון לכל פקח עם התיקים הפתוחים שלו, מהוותיק לחדש. תיקים בלי פקח נכנסים לגיליון בשם ״ללא פקח״.</p></div>
+<div class="res"><div class="exp"><b>מה אמור לצאת</b>9 סימונים בתבנית, ואף אחד מהם לא נשאר בקובץ המוכן. פתוחים מעל 30 יום: 76. שבעה גיליונות של פקחים: נועה 25, יואב 20, דנה 18, עומר 16, מאיה 6, איתי 5, ללא פקח 5.</div><div class="chk"><b>בדיקה</b>מחפשים ב-Excel את הסימן <bdi class="k">{{</bdi>. לא נמצא? כל הסימונים מולאו. סכום הגיליונות של הפקחים הוא 95?</div></div>
+</div><div class="lv l3"><div class="lh"><span class="ln">רמה 3</span><b>הופכים לכלי</b><span class="tm">20 דקות ומעלה</span></div>
+<p class="goal">מכתב התראה לכל תיק שפתוח מעל 30 יום, וטיוטת מייל לכל פקח.</p>
+<div class="pr"><div class="h"><span>רמה 3 · מכתב לכל תיק</span><button class="copy" type="button">העתקה</button></div>
+<p>לכל תיק שהסטטוס שלו פתוח והוא פתוח יותר מ-30 יום (נכון ל-01.12.2026), צור מכתב מתוך התבנית <bdi class="k" data-path="templates/letter_template.docx">C:\workshop\templates\letter_template.docx</bdi>. החלף את הסימונים <bdi class="k">{{letter_date}}</bdi>, <bdi class="k">{{case_id}}</bdi>, <bdi class="k">{{rashut}}</bdi>, <bdi class="k">{{type}}</bdi>, <bdi class="k">{{open_date}}</bdi>, <bdi class="k">{{days_open}}</bdi>, <bdi class="k">{{gush}}</bdi>, <bdi class="k">{{helka}}</bdi> ו-<bdi class="k">{{inspector}}</bdi>. תאריכים בפורמט <bdi class="k">DD.MM.YYYY</bdi>. שמור על העיצוב ועל הכיוון מימין לשמאל.
+שמור כל מכתב בתיקייה <bdi class="k" data-path="out/letters">C:\workshop\out\letters</bdi>, בתת־תיקייה על שם הפקח, ובשם הקובץ מספר התיק. תיק בלי פקח נכנס לתיקייה ״ללא פקח״.
+צור בתיקייה letters קובץ <bdi class="k">index.csv</bdi> עם רשימת כל המכתבים.
+לכל פקח צור קובץ טקסט עם טיוטת מייל: הכתובת מתוך <bdi class="k" data-path="data/inspectors.csv">C:\workshop\data\inspectors.csv</bdi>, מספר התיקים שלו ורשימה שלהם. הסקריפט רק מכין טיוטות. הוא לא שולח שום דבר.
+בסוף הדפס כמה מכתבים נוצרו לכל פקח.</p></div>
+<div class="res"><div class="exp"><b>מה אמור לצאת</b>76 מכתבים: יואב 19, נועה 19, דנה 14, עומר 12, מאיה 6, איתי 3, ללא פקח 3. שש טיוטות מייל.</div><div class="chk"><b>בדיקה</b>פותחים מכתב אחד ב-Word. נשאר בו סימון <bdi class="k">{{</bdi>? הפרטים תואמים לשורה של התיק בטבלה? הטקסט מיושר לימין?</div></div>
+</div><section class="blk"><h3>שימו לב</h3><div class="notes"><div class="note"><b>נכון לאיזה תאריך?</b><span>דוח בלי תאריך ייחוס נותן מספר אחר בכל יום. כאן הכול מחושב ל-01.12.2026.</span></div><div class="note"><b>חסר הוא לא אפס</b><span>תיק בלי שטח הוא לא תיק עם שטח 0. בודקים שהסקריפט לא ממלא אפסים.</span></div><div class="note warn"><b>טיוטה, לא שליחה</b><span>סקריפט שמכין 76 מכתבים הוא בסדר גמור. סקריפט ששולח 76 מיילים צריך אדם שמאשר.</span></div><div class="note"><b>התבנית היא של היחידה</b><span>כשיש תבנית קבועה, כל הדוחות נראים אותו דבר, ואף אחד לא מעצב מחדש כל חודש.</span></div></div></section><div class="stuck"><b>נתקעתם?</b> ברמה 2, אם ה-AI מתעקש ליצור קובץ חדש במקום למלא את התבנית, מזכירים לו: ״פתח את קובץ התבנית עם openpyxl, שנה רק תאים, ושמור בשם אחר״.</div>
+</div>
+<div class="panel" id="task-4" role="tabpanel" aria-labelledby="tab-task-4" style="--c:var(--t2)">
+<div class="hero"><span class="lvl">מסלול ב׳ · עם GIS · משימה 4</span><h2>סינון וייצוא לפי כלל</h2><p>כל חודש אותו סיפור: לבחור את התיקים הפתוחים שמתעכבים, ולשלוח לכל רשות קובץ משלה. בלחיצות זו רבע שעה. בסקריפט, שתי שניות.</p><div class="meta"><span><b>שכבה:</b> findings</span><span><b>איפה מריצים:</b> ArcGIS Pro, QGIS, או Python עם geopandas</span><span><b>כלי מובנה?:</b> Split By Attributes מפצל, אבל לא מסנן לפי ותק ולא מסכם</span></div></div>
+<div class="prep"><b>מכינים את השכבות</b>
+<span data-show="pro">ב-ArcGIS Pro: לוחצים על Add Data, ומתוך <bdi class="k">data/gis/workshop.gdb</bdi> מוסיפים את השכבות <bdi class="k">findings</bdi>, <bdi class="k">rashuyot</bdi> ו-<bdi class="k">zones</bdi>. אם ה-gdb לא נפתח, אותן שכבות נמצאות בתיקייה <bdi class="k">data/gis/shp</bdi>.</span>
+<span data-show="qgis">ב-QGIS: גוררים את <bdi class="k">data/gis/workshop.gpkg</bdi> לחלון, ומוסיפים את השכבות <bdi class="k">findings</bdi>, <bdi class="k">rashuyot</bdi> ו-<bdi class="k">zones</bdi>.</span>
+<span data-show="gp">בלי תוכנת GIS: מתקינים פעם אחת <bdi class="k">pip install geopandas</bdi>. ב-Colab: <bdi class="k">!pip install geopandas</bdi>. השכבות נקראות ישר מהקובץ <bdi class="k">data/gis/workshop.gpkg</bdi>.</span>
+</div><div class="lv l1"><div class="lh"><span class="ln">רמה 1</span><b>מעתיקים ומריצים</b><span class="tm">כ-5 דקות</span></div>
+<p class="goal">קובץ נפרד לכל רשות, עם התיקים הפתוחים מעל 30 יום.</p>
+<div class="pr"><div class="h"><span>רמה 1 · הפרומפט</span><button class="copy" type="button">העתקה</button></div>
+<p><span data-v="gisenv">אני עובד ב-ArcGIS Pro, בחלון Python (arcpy).</span>
+<span data-v="src_f">במפה הפעילה יש שכבת נקודות בשם findings</span>, עם השדות <bdi class="k">rashut</bdi> (שם הרשות), <bdi class="k">status</bdi> (פתוח, בטיפול או נסגר) ו-<bdi class="k">open_date</bdi> (תאריך פתיחה).
+כתוב סקריפט שבוחר את התיקים שהסטטוס שלהם פתוח ונפתחו יותר מ-30 יום לפני 01.12.2026, ושומר <span data-v="outfmt">קובץ Shapefile</span> נפרד לכל רשות בתיקייה <bdi class="k" data-path="out/export">C:\workshop\out\export</bdi>. שם כל קובץ כולל את שם הרשות ואת התאריך <bdi class="k">2026-12-01</bdi>.
+אל תשנה את שכבת המקור, ואל תשאיר עליה בחירה פעילה.
+בסוף הדפס כמה רשומות נשמרו בכל קובץ.</p></div>
+<div class="res"><div class="exp"><b>מה אמור לצאת</b>ארבעה קבצים, 76 רשומות: נווה תמר 33, גבעת אלון 22, מעלה שקד 15, כפר ערבה 6.</div><div class="chk"><b>בדיקה</b>הסכום הוא 76? מוסיפים קובץ אחד למפה. כל הנקודות נופלות בתוך הרשות שלו?</div></div>
+</div><div class="lv l2"><div class="lh"><span class="ln">רמה 2</span><b>מתאימים ומרחיבים</b><span class="tm">כ-15 דקות</span></div>
+<p class="goal">הכלל הופך למשתנים, ולכל הרצה מצטרף סיכום. ואז מריצים על שכבה שלכם.</p>
+<div class="pr"><div class="h"><span>רמה 2 · ההרחבה</span><button class="copy" type="button">העתקה</button></div>
+<p>שנה את הסקריפט:
+1. בראש הסקריפט יהיו ארבעה משתנים שקל לשנות: שם השכבה, שם השדה שלפיו מפצלים, מספר הימים ותאריך הייחוס.
+2. הוסף לכל קובץ שדה <bdi class="k">days_open</bdi>, ומיין מהתיק הוותיק לחדש.
+3. צור קובץ <bdi class="k">summary.csv</bdi>: שורה לכל ערך בשדה הפיצול, עם מספר התיקים, מספר התיק הוותיק ביותר וכמה ימים הוא פתוח.
+4. רשומות שהשדה שלפיו מפצלים ריק אצלן לא נעלמות: הן נשמרות לקובץ בשם ״ללא ערך״.
+הרץ פעם אחת לפי <bdi class="k">rashut</bdi>, ופעם אחת לפי <bdi class="k">inspector</bdi>.</p></div>
+<div class="res"><div class="exp"><b>מה אמור לצאת</b><table class="mini"><tr><th>רשות</th><th class="n">תיקים</th><th class="n">הוותיק ביותר</th><th class="n">ימים</th></tr><tr><td>נווה תמר</td><td class="n">33</td><td class="n">2026-0021</td><td class="n">301</td></tr><tr><td>גבעת אלון</td><td class="n">22</td><td class="n">2026-0062</td><td class="n">258</td></tr><tr><td>מעלה שקד</td><td class="n">15</td><td class="n">2026-0089</td><td class="n">233</td></tr><tr><td>כפר ערבה</td><td class="n">6</td><td class="n">2026-0032</td><td class="n">281</td></tr></table><p style='margin-top:8px'>לפי inspector: שבעה קבצים. יואב 19, נועה 19, דנה 14, עומר 12, מאיה 6, איתי 3, ללא ערך 3.</p></div><div class="chk"><b>בדיקה</b>בפיצול לפי inspector הסכום עדיין 76? אם יצא 73, התיקים בלי פקח נפלו בדרך.</div></div>
+</div><div class="lv l3"><div class="lh"><span class="ln">רמה 3</span><b>הופכים לכלי</b><span class="tm">20 דקות ומעלה</span></div>
+<p class="goal">כלי עם טופס, שגם מי שלא נוגע בקוד יכול להריץ.</p>
+<div class="pr"><div class="h"><span>רמה 3 · כלי עם כפתור</span><button class="copy" type="button">העתקה</button></div>
+<p>הפוך את הסקריפט <span data-v="tool">לכלי Script Tool בארגז כלים של ArcGIS Pro</span>, עם חמישה פרמטרים: שכבת קלט, שדה פיצול (נבחר מתוך שדות השכבה), מספר ימים (ברירת מחדל 30), תאריך ייחוס (ברירת מחדל היום) ותיקיית פלט.
+הכלי כותב הודעות התקדמות, ובסוף מציג את טבלת הסיכום.
+הסבר לי צעד אחרי צעד איך מוסיפים אותו לתוכנה, ואיך מגדירים כל פרמטר.
+ואז הסבר איך מתזמנים אותו לרוץ לבד: <span data-v="sched">ב-ArcGIS Pro, בתפריט שליד כפתור Run בוחרים Schedule</span>.</p></div>
+<div class="pr"><div class="h"><span>רמה 3 · הרחבה: עזר אחיד לכל רשות</span><button class="copy" type="button">העתקה</button></div>
+<p>הוסף לכלי אפשרות להפיק מפת PDF לכל רשות, מתוך תבנית Layout אחת שכבר קיימת בפרויקט: המפה מתמקדת בגבול הרשות ומציגה את התיקים שנבחרו, והכותרת והתאריך מתעדכנים. כל המפות יוצאות באותו עיצוב.</p></div>
+<div class="res"><div class="exp"><b>מה אמור לצאת</b>פותחים את הכלי מארגז הכלים, משנים את מספר הימים ל-60 ומריצים. נשארו 62 רשומות.</div><div class="chk"><b>בדיקה</b>נותנים לשכן להריץ את הכלי, בלי להסביר לו כלום. הוא הצליח?</div></div>
+</div><section class="blk"><h3>שימו לב</h3><div class="notes"><div class="note warn"><b>יותר מ-30, או 30 ומעלה?</b><span>כלל צריך להיות חד. כאן: יותר מ-30 יום, כלומר נפתחו לפני 01.11.2026.</span></div><div class="note"><b>שדה תאריך</b><span>ב-gdb וב-gpkg השדה open_date הוא תאריך עם שעה. ב-shp הוא תאריך בלבד. אם ההשוואה נכשלת, מדביקים את השגיאה.</span></div><div class="note"><b>בחירה פעילה</b><span>סקריפט שמשאיר בחירה על השכבה משפיע על הכלי הבא שתריצו. מנקים בסוף.</span></div><div class="note"><b>עברית בשמות קבצים</b><span>אם שמות קבצים בעברית עושים בעיות, מבקשים שמות באנגלית לפי טבלת המרה קטנה.</span></div></div></section><div class="stuck"><b>נתקעתם?</b> ב-ArcGIS Pro, אם הסקריפט לא מוצא את השכבה, בודקים שהשם שלה בחלונית Contents הוא בדיוק findings, ושהמפה פתוחה ופעילה.</div>
+</div>
+<div class="panel" id="task-5" role="tabpanel" aria-labelledby="tab-task-5" style="--c:var(--t2)">
+<div class="hero"><span class="lvl">מסלול ב׳ · עם GIS · משימה 5</span><h2>מטקסט חופשי לשכבה</h2><p>פקחים שולחים דיווחים לקבוצת הוואטסאפ, כל אחד בסגנון שלו. המודל הופך את הטקסט לטבלה, והסקריפט הופך את הטבלה לנקודות. יש כאן מלכודות, בכוונה.</p><div class="meta"><span><b>קבצים:</b> <bdi class="k w">field_reports/field_reports.txt</bdi>, ושכבת rashuyot</span><span><b>איפה מריצים:</b> קודם בצ׳אט, ואז ב-ArcGIS Pro, ב-QGIS או ב-geopandas</span><span><b>בלי GIS?:</b> החצי הראשון של רמה 1 מתאים לכולם</span></div></div>
+<div class="prep"><b>מכינים את השכבות</b>
+<span data-show="pro">ב-ArcGIS Pro: לוחצים על Add Data, ומתוך <bdi class="k">data/gis/workshop.gdb</bdi> מוסיפים את השכבות <bdi class="k">findings</bdi>, <bdi class="k">rashuyot</bdi> ו-<bdi class="k">zones</bdi>. אם ה-gdb לא נפתח, אותן שכבות נמצאות בתיקייה <bdi class="k">data/gis/shp</bdi>.</span>
+<span data-show="qgis">ב-QGIS: גוררים את <bdi class="k">data/gis/workshop.gpkg</bdi> לחלון, ומוסיפים את השכבות <bdi class="k">findings</bdi>, <bdi class="k">rashuyot</bdi> ו-<bdi class="k">zones</bdi>.</span>
+<span data-show="gp">בלי תוכנת GIS: מתקינים פעם אחת <bdi class="k">pip install geopandas</bdi>. ב-Colab: <bdi class="k">!pip install geopandas</bdi>. השכבות נקראות ישר מהקובץ <bdi class="k">data/gis/workshop.gpkg</bdi>.</span>
+</div><div class="lv l1"><div class="lh"><span class="ln">רמה 1</span><b>מעתיקים ומריצים</b><span class="tm">כ-10 דקות</span></div>
+<p class="goal">שני צעדים: המודל הופך טקסט לטבלה, והסקריפט הופך טבלה לשכבה.</p>
+<p class="t">צעד 1. מצרפים לצ׳אט את הקובץ <bdi class="k">field_reports.txt</bdi>, ושולחים:</p>
+<div class="pr"><div class="h"><span>רמה 1 · מטקסט לטבלה (בצ׳אט)</span><button class="copy" type="button">העתקה</button></div>
+<p>מצורף קובץ עם הודעות מקבוצת וואטסאפ של פקחים. הפוך אותן לטבלת CSV, שורה לכל ממצא, עם העמודות: <bdi class="k">date</bdi> (בפורמט <bdi class="k">YYYY-MM-DD</bdi>), <bdi class="k">time</bdi>, <bdi class="k">inspector</bdi>, <bdi class="k">rashut</bdi>, <bdi class="k">type</bdi>, <bdi class="k">description</bdi>, <bdi class="k">x</bdi>, <bdi class="k">y</bdi>, <bdi class="k">area_sqm</bdi>, <bdi class="k">check</bdi>.
+כללים:
+- סוג הממצא הוא אחד מאלה בלבד: בנייה ללא היתר, פלישה לקרקע, שפיכת פסולת, גידור ללא היתר, עיבוד חקלאי ללא הרשאה, מבנה יביל.
+- הרשות היא אחת מאלה: נווה תמר, גבעת אלון, מעלה שקד, כפר ערבה.
+- הקואורדינטות ברשת ישראל החדשה: <bdi class="k">x</bdi> הוא מזרח (בין 168000 ל-192000), ו-<bdi class="k">y</bdi> הוא צפון (בין 506000 ל-526000).
+- אם פרט לא כתוב בהודעה, השאר את התא ריק. אל תנחש ואל תשלים.
+- הודעה שאינה דיווח על ממצא לא נכנסת לטבלה. הודעה עם שני ממצאים הופכת לשתי שורות.
+- בעמודה <bdi class="k">check</bdi> כתוב כל דבר שלא היה חד־משמעי בשורה. שורה ברורה נשארת עם <bdi class="k">check</bdi> ריק.
+בסוף אמור לי כמה הודעות היו, כמה שורות יצאו, ועל אילו הודעות דילגת.</p></div>
+<div class="res"><div class="exp"><b>מה אמור לצאת</b>25 הודעות, 25 שורות: הודעה אחת אינה דיווח, ובהודעה אחת יש שני ממצאים. ב-2 שורות אין קואורדינטות. בעמודה check אמורות להופיע לפחות ארבע הערות: קואורדינטות בסדר הפוך (29/11, 13:02), קואורדינטות גאוגרפיות (30/11, 09:48), סוג ממצא שלא ברשימה (30/11, 15:10) ורשות שלא נכתבה (30/11, 08:33).</div><div class="chk"><b>בדיקה</b>המודל מילא רשות או סוג ממצא שלא כתובים בהודעה? זה ניחוש. מזכירים לו את הכלל.</div></div>
+<p class="t">צעד 2. שומרים את הטבלה לקובץ <bdi class="k">out/field_reports.csv</bdi>, ומבקשים סקריפט:</p>
+<div class="pr"><div class="h"><span>רמה 1 · מטבלה לשכבה</span><button class="copy" type="button">העתקה</button></div>
+<p><span data-v="gisenv">אני עובד ב-ArcGIS Pro, בחלון Python (arcpy).</span>
+כתוב סקריפט שקורא את הקובץ <bdi class="k" data-path="out/field_reports.csv">C:\workshop\out\field_reports.csv</bdi> והופך אותו לשכבת נקודות ברשת ישראל החדשה (<bdi class="k">EPSG:2039</bdi>), לפי העמודות <bdi class="k">x</bdi> ו-<bdi class="k">y</bdi>. שמור את השכבה בשם <bdi class="k">field_reports</bdi>, כ<span data-v="outfmt">קובץ Shapefile</span>, בתיקייה <bdi class="k" data-path="out">C:\workshop\out</bdi>.
+שורות בלי קואורדינטות לא נכנסות לשכבה. הן נשמרות לקובץ <bdi class="k">no_location.csv</bdi>.
+בסוף הדפס כמה נקודות נוצרו, כמה שורות נשארו בחוץ, וכמה נקודות נופלות מחוץ לתחום: <bdi class="k">x</bdi> בין 168000 ל-192000, <bdi class="k">y</bdi> בין 506000 ל-526000.</p></div>
+<div class="res"><div class="exp"><b>מה אמור לצאת</b>23 נקודות, ו-2 שורות בחוץ. אם המודל העתיק את הקואורדינטות כמו שנכתבו, 2 נקודות נופלות מחוץ לתחום.</div><div class="chk"><b>בדיקה</b>מוסיפים את השכבה למפה, מעל rashuyot. איפה נחתו שתי הנקודות הסוררות?</div></div>
+</div><div class="lv l2"><div class="lh"><span class="ln">רמה 2</span><b>מתאימים ומרחיבים</b><span class="tm">כ-15 דקות</span></div>
+<p class="goal">מוצאים למה שתי נקודות ברחו, ומוסיפים בדיקה מרחבית.</p>
+<div class="pr"><div class="h"><span>רמה 2 · שלושה כללים</span><button class="copy" type="button">העתקה</button></div>
+<p>שתי נקודות נפלו מחוץ לאזור. הוסף לסקריפט שלושה כללים, לפני יצירת השכבה:
+1. אם <bdi class="k">x</bdi> נמצא בטווח של <bdi class="k">y</bdi>, ו-<bdi class="k">y</bdi> בטווח של <bdi class="k">x</bdi>, הם נכתבו בסדר הפוך: החלף ביניהם, וכתוב את זה בעמודה <bdi class="k">check</bdi>.
+2. אם שני המספרים נראים כמו קו רוחב וקו אורך (בסביבות 30 ו-34), אלה קואורדינטות גאוגרפיות (WGS84, <bdi class="k">EPSG:4326</bdi>): המר אותן לרשת ישראל החדשה, וכתוב את זה ב-<bdi class="k">check</bdi>.
+3. בדיקה מרחבית מול <span data-v="src_r">שכבת הפוליגונים rashuyot שפתוחה במפה (שדה rashut)</span>: לכל נקודה מצא באיזו רשות היא נופלת. אם הרשות שבטקסט שונה, כתוב את זה ב-<bdi class="k">check</bdi> ואל תתקן. אם הרשות שבטקסט ריקה, מלא אותה לפי המיקום, וכתוב ב-<bdi class="k">check</bdi> שהיא הושלמה מהמפה.
+בסוף הדפס כמה שורות תוקנו בכל כלל, וכמה אי־התאמות נמצאו.</p></div>
+<div class="res"><div class="exp"><b>מה אמור לצאת</b>אחרי התיקון כל 23 הנקודות בתוך האזור: תיקון אחד של סדר הפוך, והמרה אחת מ-WGS84. אי־התאמה אחת: הדיווח של דנה מ-30/11 בשעה 13:45 אומר גבעת אלון, והנקודה נופלת בנווה תמר. רשות אחת הושלמה מהמפה: גבעת אלון (30/11, 08:33).</div><div class="chk"><b>בדיקה</b>למה לא לתקן את אי־ההתאמה לבד? כי אי אפשר לדעת מה נכון, הטקסט או הנקודה. את זה שואלים את הפקחית.</div></div>
+</div><div class="lv l3"><div class="lh"><span class="ln">רמה 3</span><b>הופכים לכלי</b><span class="tm">30 דקות ומעלה</span></div>
+<p class="goal">אותו תהליך בלי העתק והדבק: סקריפט שקורא למודל בעצמו.</p>
+<div class="pr"><div class="h"><span>רמה 3 · הסקריפט קורא למודל</span><button class="copy" type="button">העתקה</button></div>
+<p>כתוב סקריפט Python שעושה את כל התהליך לבד:
+1. קורא כל קובץ טקסט בתיקייה <bdi class="k" data-path="field_reports">C:\workshop\field_reports</bdi>.
+2. שולח את התוכן למודל של OpenAI דרך ה-API, עם ההוראות מרמה 1, ומבקש פלט מובנה: JSON לפי סכמה קבועה, עם אותן עמודות. המפתח ושם המודל נקראים מקובץ <bdi class="k">.env</bdi>, ולא נכתבים בקוד.
+3. מריץ את שלושת הכללים מרמה 2.
+4. מוסיף לשכבה <bdi class="k">field_reports</bdi> רק שורות שהעמודה <bdi class="k">check</bdi> ריקה אצלן. השאר נשמרות לקובץ <bdi class="k">review.csv</bdi>, לבדיקה של אדם.
+5. מעתיק את קובץ הטקסט לתיקייה <bdi class="k" data-path="out/done">C:\workshop\out\done</bdi> ורושם אותו ביומן, כדי שלא ייקרא פעמיים.
+בסוף הדפס כמה נקודות נוספו, כמה שורות מחכות לבדיקה, וכמה טוקנים נצרכו.</p></div>
+<div class="res"><div class="exp"><b>מה אמור לצאת</b>מריצים פעמיים. בפעם השנייה: אפס קבצים חדשים, אפס נקודות. בקובץ review.csv מחכות השורות עם ההערות, כולל אי־ההתאמה מרמה 2.</div><div class="chk"><b>בדיקה</b>המפתח הוא זה שקיבלתם בבלוק הבנייה. בודקים שהוא לא מופיע בקוד, ולא נשלח לאף אחד.</div></div>
+</div><section class="blk"><h3>שימו לב</h3><div class="notes"><div class="note warn"><b>מה מעלים לצ׳אט</b><span>הקובץ כאן בדוי. דיווחים אמיתיים מעלים רק אם מותר, ובלי שמות, טלפונים ולוחיות רישוי.</span></div><div class="note"><b>״אתמול״</b><span>בהודעה מ-1/12 כתוב ״אתמול אחר הצהריים״. מה התאריך של הממצא? מחליטים על כלל, ואומרים אותו למודל.</span></div><div class="note"><b>150 מטר הם לא 150 מ״ר</b><span>בודקים מה המודל כתב בשטח של הגדר. ומה הוא עשה עם ״3 דונם״ ועם ״2.5 על 6״?</span></div><div class="note"><b>אותה שאלה, תשובה קצת אחרת</b><span>המודל לא עונה אותו דבר בכל פעם. לכן יש עמודת check, ולכן סופרים שורות.</span></div></div></section><div class="stuck"><b>נתקעתם?</b> אין לכם תוכנת GIS פתוחה? בוחרים למעלה ״בלי תוכנת GIS״, והסקריפט ייכתב ב-geopandas.</div>
+</div>
+<div class="panel" id="task-6" role="tabpanel" aria-labelledby="tab-task-6" style="--c:var(--t2)">
+<div class="hero"><span class="lvl">מסלול ב׳ · עם GIS · משימה 6</span><h2>התראות לפי פוליגון</h2><p>יש אזורים שבהם ממצא חדש דורש תגובה מהירה: שמורה, רצועת נחל, קרקע חקלאית מוגנת. הסקריפט בודק מה נפל בתוכם, ומכין רשימת התראות.</p><div class="meta"><span><b>שכבות:</b> findings ו-zones</span><span><b>איפה מריצים:</b> ArcGIS Pro, QGIS, או Python עם geopandas</span><span><b>כלי מובנה?:</b> Spatial Join עושה את רמה 1. כל השאר תפור לכם</span></div></div>
+<div class="prep"><b>מכינים את השכבות</b>
+<span data-show="pro">ב-ArcGIS Pro: לוחצים על Add Data, ומתוך <bdi class="k">data/gis/workshop.gdb</bdi> מוסיפים את השכבות <bdi class="k">findings</bdi>, <bdi class="k">rashuyot</bdi> ו-<bdi class="k">zones</bdi>. אם ה-gdb לא נפתח, אותן שכבות נמצאות בתיקייה <bdi class="k">data/gis/shp</bdi>.</span>
+<span data-show="qgis">ב-QGIS: גוררים את <bdi class="k">data/gis/workshop.gpkg</bdi> לחלון, ומוסיפים את השכבות <bdi class="k">findings</bdi>, <bdi class="k">rashuyot</bdi> ו-<bdi class="k">zones</bdi>.</span>
+<span data-show="gp">בלי תוכנת GIS: מתקינים פעם אחת <bdi class="k">pip install geopandas</bdi>. ב-Colab: <bdi class="k">!pip install geopandas</bdi>. השכבות נקראות ישר מהקובץ <bdi class="k">data/gis/workshop.gpkg</bdi>.</span>
+</div><div class="lv l1"><div class="lh"><span class="ln">רמה 1</span><b>מעתיקים ומריצים</b><span class="tm">כ-5 דקות</span></div>
+<p class="goal">טבלה של כל הממצאים שנופלים בתוך אזורי העדיפות.</p>
+<div class="pr"><div class="h"><span>רמה 1 · הפרומפט</span><button class="copy" type="button">העתקה</button></div>
+<p><span data-v="gisenv">אני עובד ב-ArcGIS Pro, בחלון Python (arcpy).</span>
+<span data-v="src_fz">במפה הפעילה יש שתי שכבות: findings (נקודות) ו-zones (פוליגונים)</span>. בשכבה zones יש 5 פוליגונים של אזורי עדיפות, עם השדות <bdi class="k">zone_id</bdi>, <bdi class="k">zone_name</bdi> ו-<bdi class="k">zone_type</bdi>.
+כתוב סקריפט שמוצא אילו ממצאים נופלים בתוך אזורי העדיפות, ושומר טבלה לקובץ <bdi class="k" data-path="out/zone_findings.csv">C:\workshop\out\zone_findings.csv</bdi> שנפתח ב-Excel בעברית, עם העמודות: <bdi class="k">case_id</bdi>, <bdi class="k">rashut</bdi>, <bdi class="k">status</bdi>, <bdi class="k">open_date</bdi>, <bdi class="k">zone_name</bdi>. מיין לפי אזור ותאריך.
+אל תשנה את שכבות המקור.
+בסוף הדפס כמה ממצאים יש בכל אזור, וכמה בסך הכול.</p></div>
+<div class="res"><div class="exp"><b>מה אמור לצאת</b>75 ממצאים בתוך האזורים: שמורת הרכס 26, שטח חקלאי מוגן 15, רצועת הנחל 12, שמורת הבקעה 12, מרחב המאגר 10.</div><div class="chk"><b>בדיקה</b>בוחרים אזור אחד במפה, מריצים Select By Location, וסופרים. אותו מספר?</div></div>
+</div><div class="lv l2"><div class="lh"><span class="ln">רמה 2</span><b>מתאימים ומרחיבים</b><span class="tm">כ-15 דקות</span></div>
+<p class="goal">רק מה שדורש תשומת לב עכשיו, ועוד מה שכמעט בפנים.</p>
+<div class="pr"><div class="h"><span>רמה 2 · התראות</span><button class="copy" type="button">העתקה</button></div>
+<p>צמצם את הרשימה להתראות:
+1. רק תיקים בסטטוס פתוח או בטיפול, שנפתחו ב-30 הימים שלפני 01.12.2026 (מ-01.11.2026, כולל).
+2. שמור קובץ Excel, <bdi class="k" data-path="out/zone_alerts.xlsx">C:\workshop\out\zone_alerts.xlsx</bdi>, עם גיליון לכל אזור שיש בו התראות. בכל שורה: מספר תיק, רשות, סוג, סטטוס, תאריך פתיחה ופקח.
+3. הוסף גיליון ״כמעט בפנים״: תיקים שעומדים באותו כלל ונמצאים עד 250 מטר מחוץ לאזור, עם שם האזור הקרוב והמרחק במטרים.
+4. שמור גם שכבת נקודות בשם <bdi class="k">alerts</bdi>, להצגה במפה.
+בסוף הדפס כמה התראות יש בכל אזור. אזור בלי התראות מודפס עם 0.</p></div>
+<div class="res"><div class="exp"><b>מה אמור לצאת</b>8 התראות: רצועת הנחל 3, שמורת הרכס 2, שטח חקלאי מוגן 2, שמורת הבקעה 1, מרחב המאגר 0. 3 תיקים ״כמעט בפנים״: 2026-0449 (48 מ׳ מרצועת הנחל), 2026-0423 (54 מ׳ משמורת הרכס), 2026-0433 (205 מ׳ משמורת הרכס).</div><div class="chk"><b>בדיקה</b>מרחב המאגר מופיע בהדפסה עם 0? ״אין חדש״ היא גם תשובה, וצריך לראות אותה.</div></div>
+</div><div class="lv l3"><div class="lh"><span class="ln">רמה 3</span><b>הופכים לכלי</b><span class="tm">20 דקות ומעלה</span></div>
+<p class="goal">כלי שרץ כל בוקר, ומדווח רק על מה שחדש.</p>
+<div class="pr"><div class="h"><span>רמה 3 · כלי יומי</span><button class="copy" type="button">העתקה</button></div>
+<p>הפוך את הסקריפט <span data-v="tool">לכלי Script Tool בארגז כלים של ArcGIS Pro</span>, שמתאים לריצה יומית:
+1. פרמטרים: שכבת ממצאים, שכבת אזורים, מספר ימים, מרחק ״כמעט בפנים״ ותיקיית פלט.
+2. הכלי שומר קובץ <bdi class="k">seen.csv</bdi> עם מספרי התיקים שכבר דווחו. בכל ריצה הוא מדווח רק על תיקים שלא מופיעים שם, ואז מוסיף אותם.
+3. את ההתראות החדשות הוא כותב לקובץ טקסט, מחולק לפי פקח, בנוסח שאפשר להדביק במייל. כשאין חדש, בקובץ כתוב ״אין התראות חדשות״.
+4. הכלי לא שולח שום דבר בעצמו.
+הסבר איך מוסיפים אותו לתוכנה, ואיך מתזמנים אותו: <span data-v="sched">ב-ArcGIS Pro, בתפריט שליד כפתור Run בוחרים Schedule</span>.</p></div>
+<div class="res"><div class="exp"><b>מה אמור לצאת</b>ריצה ראשונה: 8 התראות. לפי פקח: נועה 2, יואב 2, דנה 2, ללא פקח 1, עומר 1. ריצה שנייה, בלי לשנות כלום: אין התראות חדשות.</div><div class="chk"><b>בדיקה</b>מוחקים שורה אחת מ-seen.csv ומריצים שוב. חזרה התראה אחת בדיוק?</div></div>
+</div><section class="blk"><h3>שימו לב</h3><div class="notes"><div class="note warn"><b>אותה מערכת קואורדינטות</b><span>שתי השכבות כאן ברשת ישראל החדשה. כשאחת מהן ב-WGS84, מרחק ״במטרים״ יוצא שטויות.</span></div><div class="note"><b>בתוך, או נוגע?</b><span>נקודה שיושבת בדיוק על הגבול נחשבת בפנים? מחליטים, ואומרים ל-AI.</span></div><div class="note"><b>אפס הוא תשובה</b><span>דוח שמדלג על אזור בלי התראות נראה כמו דוח ששכח אותו.</span></div><div class="note"><b>ההתראה לא נשלחת לבד</b><span>הכלי מכין את הנוסח. מי ששולח הוא אדם.</span></div></div></section><div class="stuck"><b>נתקעתם?</b> מרחקים יוצאים קטנים מאוד, כמו 0.002? אחת השכבות במעלות. מבקשים מה-AI להמיר את שתיהן ל-EPSG:2039 לפני החישוב.</div>
+</div>
+<div class="panel" id="aids" role="tabpanel" aria-labelledby="tab-aids" style="--c:var(--ink)">
+<div class="hero"><span class="lvl">לכל המסלולים</span><h2>תבניות ועזרים</h2><p>שלד לפרומפט, ארבע בקשות לרגע שנתקעים, איפה מריצים, ומה יש בערכה. אותם קבצים מחכים גם בתיקייה templates.</p><div class="meta"><span><b>קבצים:</b> התיקייה <bdi class="k">templates</bdi></span></div></div>
+<section class="blk"><h3>שלד פרומפט לסקריפט</h3><p class="lead">זה השלד מהשקף ״ה-AI כותב. אתם מתארים״. מי שבונה משימה משלו מתחיל מכאן.</p><div class="pr"><div class="h"><span>חמישה חלקים · ממלאים את הסוגריים</span><button class="copy" type="button">העתקה</button></div>
+<p>1. איפה זה רץ
+אני עובד ב-<span class="slot">[Python במחשב Windows / Google Colab / ArcGIS Pro, חלון Python / QGIS, Python Console]</span>.
+
+2. מה יש בנתונים
+יש לי <span class="slot">[קובץ / תיקייה / שכבה]</span> בשם <span class="slot">[...]</span>, במיקום <span class="slot">[...]</span>.
+העמודות או השדות החשובים: <span class="slot">[שם]</span> (<span class="slot">[מה יש בו, ובאיזה פורמט]</span>), <span class="slot">[שם]</span> (<span class="slot">[...]</span>).
+
+3. מה הכלל
+כתוב סקריפט ש<span class="slot">[בוחר / מאחד / מחשב / מפצל]</span> לפי הכלל הזה: <span class="slot">[...]</span>.
+מקרי קצה: <span class="slot">[מה עושים כשערך חסר, כשיש כפילות, כשתאריך לא ברור]</span>.
+
+4. מה יוצא, ולאן
+שמור את התוצאה כ<span class="slot">[CSV שנפתח ב-Excel בעברית / קובץ Excel / שכבה]</span> בתיקייה <span class="slot">[...]</span>, בשם <span class="slot">[...]</span>.
+אל תשנה את קובצי המקור.
+
+5. איך בודקים
+בסוף הדפס: <span class="slot">[כמה שורות נקראו, כמה נשמרו, כמה נשארו בחוץ ולמה]</span>.</p></div></section><section class="blk"><h3>ארבע בקשות לרגע שנתקעים</h3><div class="two"><div class="pr"><div class="h"><span>שגיאה</span><button class="copy" type="button">העתקה</button></div>
+<p>הרצתי את הקוד ב-<span class="slot">[איפה]</span>, וקיבלתי את השגיאה הזאת:
+<span class="slot">[מדביקים את השגיאה כמו שהיא, עד השורה האחרונה]</span>
+הסבר במשפט אחד מה הבעיה, והחזר את הסקריפט המלא אחרי התיקון.</p></div><div class="pr"><div class="h"><span>רץ, אבל התוצאה לא נכונה</span><button class="copy" type="button">העתקה</button></div>
+<p>הסקריפט רץ בלי שגיאה, אבל קיבלתי <span class="slot">[מה קיבלתי]</span> במקום <span class="slot">[מה ציפיתי]</span>.
+למשל: <span class="slot">[שורה אחת שיצאה לא נכון]</span>.
+מה יכול לגרום לזה? הוסף הדפסות ביניים, כדי שנמצא איפה זה משתבש.</p></div><div class="pr"><div class="h"><span>לא ברור לי מה הקוד עושה</span><button class="copy" type="button">העתקה</button></div>
+<p>הסבר לי מה הקוד עושה, שורה אחרי שורה, בשפה פשוטה.
+אמור במפורש: אילו קבצים הוא קורא, אילו קבצים הוא יוצר או משנה, והאם הוא מוחק משהו.</p></div><div class="pr"><div class="h"><span>לפני שמריצים על קבצים אמיתיים</span><button class="copy" type="button">העתקה</button></div>
+<p>הוסף לסקריפט מצב ניסיון (dry run): הוא רק מדפיס מה היה עושה, בלי לכתוב ובלי לשנות שום קובץ.</p></div></div></section><section class="blk"><h3>לפני שמריצים קוד שלא כתבתם</h3><div class="notes" style="grid-template-columns:repeat(3,1fr)"><div class="note"><b>עובדים על עותק</b><span>אף פעם לא על המקור. הסקריפט כותב רק לתיקייה out.</span></div><div class="note"><b>סופרים</b><span>כמה נכנס וכמה יצא. מבקשים שידפיס את זה בסוף.</span></div><div class="note"><b>פותחים קובץ אחד</b><span>ובודקים בעיניים שלוש שורות שאתם מכירים.</span></div></div></section><section class="blk"><h3>איפה מריצים</h3><div class="tblwrap"><table class="tools"><tr><th>סביבה</th><th>איך פותחים</th><th>איך מריצים</th><th>טוב בשביל</th></tr><tr><td>Google Colab</td><td><bdi class="k">colab.research.google.com</bdi>, ואז New notebook</td><td>מדביקים את הקוד בתא, ולוחצים על ▶</td><td>לנסות בלי להתקין כלום</td></tr><tr><td>Python במחשב</td><td>שומרים את הקוד בקובץ, למשל <bdi class="k">inventory.py</bdi>, בתיקייה workshop</td><td>בטרמינל, מתוך התיקייה: <bdi class="k">python inventory.py</bdi></td><td>לחזור על זה, ולתזמן</td></tr><tr><td>ArcGIS Pro</td><td><bdi class="k">Analysis &gt; Python &gt; Python window</bdi></td><td>מדביקים, ולוחצים Enter</td><td>סקריפט על שכבות שפתוחות במפה</td></tr><tr><td>QGIS</td><td><bdi class="k">Plugins &gt; Python Console</bdi>, ואז Show Editor</td><td>מדביקים בעורך, ולוחצים על ▶</td><td>סקריפט על שכבות שפתוחות בפרויקט</td></tr></table></div></section><section class="blk"><h3>מילון השדות של טבלת הממצאים</h3><p class="lead">אותה טבלה נמצאת בערכה, בקובץ <bdi class="k">data/fields.csv</bdi>.</p><div class="tblwrap"><table class="tools"><tr><th>שדה</th><th>בקובצי המקור</th><th>סוג</th><th>חובה</th><th>ערכים מותרים</th><th>הערות</th></tr><tr><td><bdi class="k">case_id</bdi></td><td>מספר תיק</td><td>טקסט</td><td>כן</td><td>תבנית 2026-NNNN, ללא כפילויות</td><td></td></tr><tr><td><bdi class="k">rashut</bdi></td><td>רשות</td><td>טקסט</td><td>כן</td><td>נווה תמר | גבעת אלון | מעלה שקד | כפר ערבה</td><td>ארבעה שמות בדיוק</td></tr><tr><td><bdi class="k">type</bdi></td><td>סוג ממצא</td><td>טקסט</td><td>כן</td><td>בנייה ללא היתר | פלישה לקרקע | שפיכת פסולת | גידור ללא היתר | עיבוד חקלאי ללא הרשאה | מבנה יביל</td><td></td></tr><tr><td><bdi class="k">status</bdi></td><td>סטטוס</td><td>טקסט</td><td>כן</td><td>פתוח | בטיפול | נסגר</td><td></td></tr><tr><td><bdi class="k">open_date</bdi></td><td>תאריך פתיחה</td><td>תאריך</td><td>כן</td><td>YYYY-MM-DD</td><td>בקובצי המקור: יום/חודש/שנה</td></tr><tr><td><bdi class="k">close_date</bdi></td><td>תאריך סגירה</td><td>תאריך</td><td>לא</td><td>YYYY-MM-DD</td><td>מלא רק כשהסטטוס נסגר</td></tr><tr><td><bdi class="k">inspector</bdi></td><td>פקח</td><td>טקסט</td><td>לא</td><td>נועה | יואב | דנה | עומר | מאיה | איתי</td><td>ריק: עוד לא שויך</td></tr><tr><td><bdi class="k">area_sqm</bdi></td><td>שטח במ״ר</td><td>מספר</td><td>לא</td><td>גדול מ-0</td><td>ריק: לא נמדד</td></tr><tr><td><bdi class="k">gush</bdi></td><td>גוש</td><td>מספר שלם</td><td>כן</td><td></td><td></td></tr><tr><td><bdi class="k">helka</bdi></td><td>חלקה</td><td>מספר שלם</td><td>כן</td><td></td><td></td></tr><tr><td><bdi class="k">x</bdi></td><td>X</td><td>מספר שלם</td><td>כן</td><td>168000 עד 192000</td><td>רשת ישראל החדשה, EPSG:2039, מזרח</td></tr><tr><td><bdi class="k">y</bdi></td><td>Y</td><td>מספר שלם</td><td>כן</td><td>506000 עד 526000</td><td>רשת ישראל החדשה, EPSG:2039, צפון</td></tr><tr><td><bdi class="k">descr</bdi></td><td>תיאור</td><td>טקסט</td><td>לא</td><td></td><td></td></tr></table></div></section><section class="blk"><h3>מה יש בערכה</h3><pre class="tree">workshop/
+├─ data/            <span>הטבלה הנקייה: findings.csv, findings.xlsx · inspectors.csv · fields.csv · שכבות GeoJSON</span>
+│  └─ gis/          <span>workshop.gdb ל-ArcGIS Pro · workshop.gpkg ל-QGIS · תיקיית shp · שכבות: findings, rashuyot, zones</span>
+├─ reports/         <span>11 קובצי Excel חודשיים, מלוכלכים בכוונה (משימה 2)</span>
+├─ reports_next/    <span>הקובץ של החודש הבא, וקובץ שלא שייך (משימה 2, רמה 3)</span>
+├─ field_reports/   <span>דיווחי שטח בטקסט חופשי (משימה 5)</span>
+├─ archive/         <span>עץ תיקיות מבולגן של כונן משותף (משימה 1)</span>
+├─ templates/       <span>שלד פרומפט · תבנית דוח · תבנית מכתב · דף תכנון אוטומציה</span>
+├─ documents/  inbox/  site/   <span>לחלק ב׳</span>
+├─ out/             <span>לכאן הסקריפטים שלכם כותבים</span>
+└─ check_kit.py     <span>בודק שהערכה חולצה במלואה</span></pre></section><section class="blk"><h3>התבניות שבתיקייה templates</h3><div class="tblwrap"><table class="tools"><tr><th>קובץ</th><th>מה זה</th><th>איפה משתמשים</th></tr><tr><td><bdi class="k">prompt_template.txt</bdi></td><td>שלד הפרומפט, חמישה חלקים</td><td>בכל משימה משלכם</td></tr><tr><td><bdi class="k">stuck_template.txt</bdi></td><td>ארבע הבקשות לרגע שנתקעים</td><td>בכל פעם שמשהו לא עובד</td></tr><tr><td><bdi class="k">status_report_template.xlsx</bdi></td><td>תבנית דוח סטטוס, עם סימונים למילוי</td><td>משימה 3, רמה 2</td></tr><tr><td><bdi class="k">letter_template.docx</bdi></td><td>מכתב התראה, עם סימונים למילוי</td><td>משימה 3, רמה 3</td></tr><tr><td><bdi class="k">automation_canvas.docx</bdi></td><td>דף תכנון אוטומציה</td><td>חלק ב׳, משימה 4</td></tr><tr><td><bdi class="k">extraction_schema.json</bdi></td><td>סכמה לחילוץ שדות ממסמך</td><td>חלק ב׳, משימה 3</td></tr></table></div></section>
+</div>
+</div>
+<script>
+(function(){
+  'use strict';
+  var doc=document; doc.documentElement.classList.add('js');
+  function $$(s,r){return [].slice.call((r||doc).querySelectorAll(s));}
+
+  /* ---------- one task open at a time; the hash names it, so a link can point at a task ---------- */
+  var tabs=$$('[role="tab"]'), panels=$$('.panel');
+  function show(id,push){
+    var t=doc.getElementById('tab-'+id); if(!t){ t=tabs[0]; id=t.getAttribute('aria-controls'); }
+    tabs.forEach(function(x){ x.setAttribute('aria-selected', x===t?'true':'false'); });
+    panels.forEach(function(p){ p.classList.toggle('on', p.id===id); });
+    if(push){ try{ history.replaceState(null,'','#'+id); }catch(e){ } }
+  }
+  tabs.forEach(function(t){ t.addEventListener('click',function(){ show(t.getAttribute('aria-controls'),true); }); });
+  function fromHash(){ show((location.hash||'').replace('#','')||tabs[0].getAttribute('aria-controls'),false); }
+  window.addEventListener('hashchange',fromHash); fromHash();
+
+  /* ---------- where do you work: the prompts on the page follow the choice ---------- */
+  var PY={
+    win:{pyenv:'אני מריץ Python במחשב Windows.', root:'C:\\workshop', sep:'\\'},
+    mac:{pyenv:'אני מריץ Python במחשב Mac. התיקייה workshop נמצאת בתיקיית הבית שלי.', root:'~/workshop', sep:'/'},
+    colab:{pyenv:'אני עובד ב-Google Colab.', root:'/content/workshop', sep:'/'}
+  };
+  var GIS={
+    pro:{gisenv:'אני עובד ב-ArcGIS Pro, בחלון Python (arcpy).', src_f:'במפה הפעילה יש שכבת נקודות בשם findings', src_fz:'במפה הפעילה יש שתי שכבות: findings (נקודות) ו-zones (פוליגונים)',
+         src_r:'שכבת הפוליגונים rashuyot שפתוחה במפה (שדה rashut)', outfmt:'קובץ Shapefile', tool:'לכלי Script Tool בארגז כלים של ArcGIS Pro',
+         sched:'ב-ArcGIS Pro, בתפריט שליד כפתור Run בוחרים Schedule', sel:'ל-Select By Attributes ב-ArcGIS Pro'},
+    qgis:{gisenv:'אני עובד ב-QGIS, ב-Python Console (PyQGIS).', src_f:'בפרויקט פתוחה שכבת נקודות בשם findings', src_fz:'בפרויקט פתוחות שתי שכבות: findings (נקודות) ו-zones (פוליגונים)',
+         src_r:'שכבת הפוליגונים rashuyot שפתוחה בפרויקט (שדה rashut)', outfmt:'קובץ GeoPackage', tool:'לסקריפט Processing שמופיע בארגז הכלים של QGIS',
+         sched:'עם הפקודה qgis_process ומתזמן המשימות של Windows', sel:'ל-Select by Expression ב-QGIS'},
+    gp:{gisenv:'אני עובד ב-Python עם הספרייה geopandas, בלי תוכנת GIS.', src_f:'בקובץ {gpkg} יש שכבת נקודות בשם findings', src_fz:'בקובץ {gpkg} יש שתי שכבות: findings (נקודות) ו-zones (פוליגונים)',
+         src_r:'השכבה rashuyot שבקובץ {gpkg} (שדה rashut)', outfmt:'קובץ GeoPackage', tool:'לסקריפט שמקבל פרמטרים משורת הפקודה (argparse)',
+         sched:'עם מתזמן המשימות של Windows (Task Scheduler)', sel:'לשורת query ב-pandas'}
+  };
+  var state={py:'win',gis:'pro'};
+  try{ var saved=JSON.parse(localStorage.getItem('workshop-env')||'null'); if(saved&&PY[saved.py]&&GIS[saved.gis]) state=saved; }catch(e){ }
+  function path(rel){ var p=PY[state.py]; return rel? p.root+p.sep+rel.split('/').join(p.sep) : p.root; }
+  function apply(){
+    var p=PY[state.py], g=GIS[state.gis];
+    $$('[data-path]').forEach(function(e){ e.textContent=path(e.getAttribute('data-path')); });
+    $$('[data-v]').forEach(function(e){ var k=e.getAttribute('data-v'), t=(p[k]!==undefined)?p[k]:g[k]; if(t!==undefined) e.textContent=t.replace('{gpkg}',path('data/gis/workshop.gpkg')); });
+    $$('[data-show]').forEach(function(e){ var w=e.getAttribute('data-show').split(' '); e.hidden=!(w.indexOf(state.py)>=0||w.indexOf(state.gis)>=0); });
+    $$('.pick').forEach(function(box){ var v=box.getAttribute('data-var'); $$('button',box).forEach(function(b){ b.setAttribute('aria-checked', b.getAttribute('data-val')===state[v]?'true':'false'); }); });
+  }
+  $$('.pick button').forEach(function(b){
+    b.addEventListener('click',function(){ state[b.parentNode.getAttribute('data-var')]=b.getAttribute('data-val'); try{ localStorage.setItem('workshop-env',JSON.stringify(state)); }catch(e){ } apply(); });
+  });
+  apply();
+
+  /* ---------- copy a prompt or a command ---------- */
+  $$('.copy').forEach(function(b){
+    var label=b.textContent;
+    b.addEventListener('click',function(){
+      var src=b.closest('.pr')?b.closest('.pr').querySelector('p'):doc.getElementById(b.getAttribute('data-for'));
+      var text=src.textContent.replace(/\u00a0/g,' ').replace(/[ \t]+\n/g,'\n').trim();
+      function done(){ b.classList.add('ok'); b.textContent='הועתק'; setTimeout(function(){ b.classList.remove('ok'); b.textContent=label; },1500); }
+      function manual(){ try{ var r=doc.createRange(); r.selectNodeContents(src); var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }catch(e){ } b.textContent='סומן. Ctrl+C'; setTimeout(function(){ b.textContent=label; },2500); }
+      try{ navigator.clipboard.writeText(text).then(done,manual); }catch(err){ manual(); }
+    });
+  });
+})();
+</script>
+</body>
+</html>

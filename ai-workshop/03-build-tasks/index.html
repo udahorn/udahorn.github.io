@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>דפי משימה: בונים ביחד</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&family=Karantina:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Same language as the workshop decks: paper, deep green, survey orange. Each track has its own colour on its tab. A working page, read on a laptop beside the chat. */
+  --paper:#eef1ea;
+  --ink:#12302a;
+  --muted:#586b65;
+  --line:#c6cfc5;
+  --card:#fbfcf9;
+  --survey:#f2541b;
+  --t1:#1d63d8; --t2:#7a3fd1; --t3:#1f8a4c;
+  --display:"Karantina","Heebo","Arial Hebrew",Arial,sans-serif;
+  --body:"Heebo","Segoe UI","Arial Hebrew",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+.wrap{max-width:980px;margin:0 auto;padding:28px 20px 80px}
+header.top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+header.top h1{font-family:var(--display);font-size:64px;line-height:.9;font-weight:700}
+header.top p{color:var(--muted);max-width:30em}
+.kit{background:var(--ink);color:var(--paper);padding:12px 16px;font-size:15px;display:flex;gap:18px;flex-wrap:wrap;margin-bottom:22px}
+.kit b{color:#ff8a57}
+
+/* tabs */
+.tabs{display:flex;gap:6px;border-bottom:2px solid var(--ink);flex-wrap:wrap}
+.tab{font:700 17px var(--body);background:transparent;border:2px solid var(--ink);border-bottom:0;color:var(--ink);padding:10px 18px 8px;cursor:pointer;display:flex;align-items:center;gap:10px;margin-bottom:-2px}
+.tab i{width:12px;height:12px;border-radius:50%;display:block}
+.tab small{font-weight:500;color:var(--muted);font-size:13px}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+.tab[aria-selected="true"] small{color:#b7c6bf}
+.tab:focus-visible,.copy:focus-visible{outline:3px solid var(--survey);outline-offset:2px}
+
+.panel{display:none;padding-top:26px}
+.panel.on{display:block}
+.hero{border-inline-start:8px solid var(--c);padding:6px 18px 8px;margin-bottom:26px}
+.hero .lvl{font-size:14px;font-weight:700;color:var(--c)}
+.hero h2{font-family:var(--display);font-size:56px;line-height:.95;font-weight:700;margin:4px 0 8px}
+.hero p{font-size:19px;max-width:38em}
+
+section.blk{margin-top:34px}
+section.blk>h3{font-size:24px;font-weight:800;display:flex;align-items:center;gap:10px;margin-bottom:12px}
+section.blk>h3::before{content:"";width:14px;height:14px;background:var(--survey)}
+
+/* milestones */
+.ms{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.m{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);padding:14px 16px;min-width:0}
+.m .n{font-family:var(--mono);color:var(--c);font-size:13px;font-weight:500}
+.m b{display:block;font-size:19px;margin:2px 0 6px}
+.m p{color:var(--muted);font-size:15px}
+.m .done{margin-top:10px;font-size:14px;font-weight:700;color:var(--ink)}
+.m .done::before{content:"✓ ";color:var(--t3)}
+
+/* notes */
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.note{background:var(--card);border:1px solid var(--line);padding:12px 14px;min-width:0}
+.note b{display:block;margin-bottom:2px}
+.note span{color:var(--muted);font-size:15px}
+.note.warn{border-color:var(--survey)}
+.note.warn b{color:var(--survey)}
+
+/* prompts */
+.prompts{display:flex;flex-direction:column;gap:12px}
+.pr{background:var(--ink);color:var(--paper);padding:14px 16px;border-inline-start:6px solid var(--c)}
+.pr .h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.pr .h span{font-weight:700;color:#ff8a57;font-size:14px}
+.pr p{white-space:pre-line;font-size:16px;line-height:1.6}
+.copy{font:700 14px var(--body);background:transparent;color:var(--paper);border:1px solid var(--paper);padding:4px 12px;cursor:pointer;flex:none}
+.copy.ok{background:var(--survey);border-color:var(--survey)}
+code,.c{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;font-size:.92em;background:#dfe6dc;padding:1px 5px}
+.pr code{background:#0b211d;color:#fff}
+pre.cmd{font-family:var(--mono);direction:ltr;text-align:left;background:#0b211d;color:#e8efe9;padding:12px 14px;font-size:14px;overflow-x:auto;margin-top:8px}
+
+/* tools */
+.tools{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line)}
+.tools th,.tools td{text-align:start;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+.tools th{background:#e4eae1;font-size:14px}
+.tools td:first-child{font-weight:700;white-space:nowrap}
+.tools .def{font-size:12px;font-weight:700;color:var(--paper);background:var(--c);padding:1px 7px;margin-inline-start:6px}
+.tblwrap{overflow-x:auto}
+
+/* extensions */
+.ext{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.e{border:1px dashed var(--ink);padding:12px 14px;min-width:0}
+.e b{display:block}
+.e span{color:var(--muted);font-size:15px}
+
+.adv{background:var(--card);border:1px solid var(--line);border-inline-start:6px solid var(--survey);padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.adv>p{font-size:16px}
+.tpls{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tpl{border:1px solid var(--line);padding:10px 12px;display:flex;flex-direction:column;gap:2px;background:#fff}
+.tpl i{display:block;height:58px;margin-bottom:6px;border:1px solid var(--ink);position:relative;background:#e4eae1}
+.tpl i::before,.tpl i::after{content:"";position:absolute;background:var(--ink)}
+.t-a::before{inset:6px 30% 6px 6px;background:#9fb6ad!important}.t-a::after{right:6px;top:8px;width:22%;height:5px}
+.t-b{width:44px;margin-inline:auto}.t-b::before{inset:6px 6px 45% 6px;background:#9fb6ad!important}.t-b::after{left:6px;right:6px;bottom:8px;height:5px}
+.t-c::before{inset:6px auto 6px 6px;width:40%;background:#9fb6ad!important}.t-c::after{right:6px;top:10px;width:40%;height:5px}
+.tpl b{font-size:15px}.tpl span{font-size:13px;color:var(--muted)}
+.flow5{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.f{background:var(--card);border:1px solid var(--line);padding:10px 12px;position:relative;min-width:0}
+.f .n{font-family:var(--mono);color:var(--c);font-weight:500;font-size:13px}
+.f b{display:block;font-size:16px}
+.f span{font-size:13px;color:var(--muted)}
+.f.hot{border-color:var(--c);background:#f3eefc}
+.tools td{font-family:inherit}
+.tools td:nth-child(2){font-weight:700;color:var(--c)}
+.stuck{margin-top:14px;background:#fff4ee;border:1px solid var(--survey);padding:12px 16px;font-size:15px}
+.stuck b{color:var(--survey)}
+
+@media (max-width:760px){
+  .ms,.notes,.ext,.tpls{grid-template-columns:1fr} .flow5{grid-template-columns:1fr 1fr}
+  header.top h1{font-size:48px}
+  .hero h2{font-size:42px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <h1>דפי משימה</h1>
+  <p>מתחילים בדף 1. מי שסיים ממשיך לדף 2 או ישר לדף 3. בכל דף: המשימה, מה לשים לב, פרומפטים מוכנים, כלים והרחבות.</p>
+</header>
+
+<div class="kit">
+  <span><b>ספק AI:</b> OpenAI</span>
+  <span><b>מפתח API ושם מודל:</b> יחולקו ביום הסדנה, מוגבלים לסדנה בלבד</span>
+  <span><b>הרצה:</b> Python מקומי. אין Python? Google Colab</span>
+</div>
+
+<div class="tabs" role="tablist" aria-label="דפי משימה">
+  <button class="tab" role="tab" id="tab-map" aria-controls="map" style="--c:var(--t1)"><i style="background:var(--t1)"></i>1. אפליקציית מיפוי <small>בסיס</small></button>
+  <button class="tab" role="tab" id="tab-bot" aria-controls="bot"><i style="background:var(--t2)"></i>2. בוט טלגרם <small>מתקדם</small></button>
+  <button class="tab" role="tab" id="tab-connect" aria-controls="connect"><i style="background:var(--t3)"></i>3. מחברים <small>אתגר</small></button>
+</div>
+
+<!-- ================= 1 MAP ================= -->
+<div class="panel" id="map" role="tabpanel" aria-labelledby="tab-map" style="--c:var(--t1)">
+  <div class="hero">
+    <span class="lvl">דף 1 · לכולם</span>
+    <h2>אפליקציית מיפוי משלכם</h2>
+    <p>בונים בשיחה עם AI עמוד אחד שמציג מפה, טוען קובץ נקודות מהמחשב, ומאפשר לסנן ולחקור אותן. בלי שרת ובלי התקנות.</p>
+  </div>
+
+  <section class="blk"><h3>המשימה</h3>
+    <div class="ms">
+      <div class="m"><span class="n">01</span><b>מפה שעובדת</b><p>עמוד HTML עם מפת רקע וכפתור לבחירת קובץ GeoJSON.</p><div class="done">רואים מפה ונקודות מקובץ הדוגמה</div></div>
+      <div class="m"><span class="n">02</span><b>הנתונים מדברים</b><p>צבע לפי סטטוס, מקרא, וחלונית מידע בלחיצה על נקודה.</p><div class="done">לחיצה על נקודה מציגה את הפרטים שלה</div></div>
+      <div class="m"><span class="n">03</span><b>פיצ׳ר אחד משלכם</b><p>פילטר, מפת רקע, פוליגון או ייצוא. בוחרים אחד.</p><div class="done">הפיצ׳ר עובד, ואפשר להראות אותו לשכן</div></div>
+    </div>
+  </section>
+
+  <section class="blk"><h3>שימו לב</h3>
+    <div class="notes">
+      <div class="note warn"><b>בגיאוג׳ייסון, קודם lon ואז lat</b><span>הפוך ממה שרגילים. נקודה שנחתה בים או באפריקה? כנראה שהסדר התהפך.</span></div>
+      <div class="note"><b>WGS84 או רשת ישראל החדשה?</b><span>אם הקואורדינטות נראות כמו <span class="c">180000, 650000</span>, זה ITM. תגידו את זה ל-AI ותבקשו המרה.</span></div>
+      <div class="note"><b>שלב אחד בכל פעם</b><span>מבקשים, מריצים, בודקים. רק אחר כך מבקשים את הדבר הבא.</span></div>
+      <div class="note"><b>שומרים גרסאות</b><span><span class="c">map_v1.html</span>, <span class="c">map_v2.html</span>. כשמשהו נשבר, יש לאן לחזור.</span></div>
+      <div class="note"><b>שגיאה? F12</b><span>פותחים את הקונסול, מעתיקים את השגיאה האדומה כמו שהיא, ומדביקים בצ׳אט.</span></div>
+      <div class="note"><b>דף שנפתח מקובץ חסום</b><span>הוא לא יכול לקרוא קבצים אחרים לבד. לכן בוחרים קובץ בכפתור, או מריצים שרת מקומי.</span></div>
+    </div>
+  </section>
+
+  <section class="blk"><h3>פרומפטים לדוגמה</h3>
+    <div class="prompts">
+      <div class="pr"><div class="h"><span>01 · פתיחה</span><button class="copy" type="button">העתקה</button></div>
+<p>בנה לי עמוד HTML אחד, בקובץ אחד, בעברית ומימין לשמאל.
+העמוד מציג מפה של ישראל עם Leaflet ומפת רקע של OpenStreetMap.
+מעל המפה יש כפתור לבחירת קובץ GeoJSON מהמחשב, והנקודות שבו מוצגות על המפה והמפה מתמקדת בהן.
+בלי שרת ובלי התקנות. תן לי את הקוד המלא.</p></div>
+      <div class="pr"><div class="h"><span>02 · צבע וחלונית</span><button class="copy" type="button">העתקה</button></div>
+<p>לכל נקודה יש שדה status. צבע כל נקודה לפי הסטטוס שלה, והוסף מקרא בפינה.
+כשלוחצים על נקודה, הצג חלונית בעברית עם כל השדות שלה בצורה מסודרת.
+תחזיר את הקובץ המלא אחרי השינוי.</p></div>
+      <div class="pr"><div class="h"><span>03 · כשמשהו לא עובד</span><button class="copy" type="button">העתקה</button></div>
+<p>פתחתי את העמוד ו[תארו מה ראיתם, למשל: המפה ריקה].
+זו השגיאה מהקונסול: [הדביקו כאן]
+תסביר במשפט מה הבעיה ותחזיר קובץ מתוקן.</p></div>
+      <div class="pr"><div class="h"><span>03 · פיצ׳ר: פילטר</span><button class="copy" type="button">העתקה</button></div>
+<p>הוסף מעל המפה תפריט שמסנן את הנקודות לפי status, ומונה שמראה כמה נקודות מוצגות עכשיו.</p></div>
+    </div>
+  </section>
+
+  <section class="blk"><h3>כלי מתקדם: עזר מוכן להדפסה</h3>
+    <div class="adv">
+      <p>כפתור ״הפק עזר״ שהופך את מה שרואים על המפה לתמונת PNG מסודרת: כותרת, מפה, מקרא, חץ צפון, קנה מידה, תאריך ושם מכין. בוחרים תבנית אחת מכמה פשוטות, וכל העזרים יוצאים אחידים.</p>
+      <div class="tpls">
+        <div class="tpl"><i class="t-a"></i><b>לרוחב</b><span>מפה גדולה, מקרא בצד</span></div>
+        <div class="tpl"><i class="t-b"></i><b>לאורך</b><span>מפה למעלה, פרטים למטה</span></div>
+        <div class="tpl"><i class="t-c"></i><b>כרטיס נקודה</b><span>נקודה אחת עם התמונה והפרטים שלה</span></div>
+      </div>
+      <div class="pr"><div class="h"><span>פרומפט · הפקת עזר</span><button class="copy" type="button">העתקה</button></div>
+<p>הוסף לעמוד כפתור ״הפק עזר״.
+הכפתור פותח חלון קטן שבו בוחרים תבנית (לרוחב, לאורך) וכותבים כותרת ושם מכין.
+אחרי האישור נוצרת תמונת PNG בתבנית שנבחרה, עם המפה כפי שהיא מוצגת עכשיו, מקרא לפי הסטטוס, חץ צפון, קנה מידה ותאריך, ואז היא יורדת למחשב.
+כל העזרים צריכים לצאת באותו עיצוב: אותם גופנים, צבעים ומיקומים.</p></div>
+      <div class="note warn" style="margin-top:10px"><b>שימו לב</b><span>כדי שמפת הרקע תופיע בתמונה, השכבה צריכה לאפשר העתקה (CORS). אם יוצא ריבוע ריק במקום המפה, הדביקו את השגיאה מהקונסול וה-AI יציע פתרון.</span></div>
+    </div>
+  </section>
+
+  <section class="blk"><h3>כלי מתקדם: גרפים ליד המפה</h3>
+    <div class="adv">
+      <p>כפתור ״גרפים״ שפותח פאנל בצד המפה: מונים בסיסיים, גרף עמודות לפי תאריך וגרף עוגה לפי קטגוריה. הגרפים מתעדכנים עם הסינון, ואפשר להוריד אותם כתמונה אחת.</p>
+      <div class="pr"><div class="h"><span>פרומפט · גרפים</span><button class="copy" type="button">העתקה</button></div>
+<p>הוסף לעמוד כפתור ״גרפים״ שפותח פאנל בצד המפה.
+בפאנל: שלושה מונים (מספר נקודות, מספר קטגוריות, תאריך אחרון), גרף עמודות של מספר הנקודות לפי חודש מתוך שדה date, וגרף עוגה לפי השדה שלפיו צובעים את המפה, באותם צבעים.
+הגרפים מציגים רק את הנקודות שעברו את הסינון, ומתעדכנים כשהסינון משתנה.
+הוסף כפתור שמוריד את שני הגרפים כתמונת PNG אחת עם כותרת ותאריך.</p></div>
+      <div class="note warn" style="margin-top:4px"><b>שימו לב</b><span>תאריכים מגיעים בהרבה פורמטים. תגידו ל-AI איך התאריך כתוב אצלכם, למשל <span class="c">2026-11-30</span> או <span class="c">30/11/2026</span>, אחרת הגרף יצא ריק.</span></div>
+    </div>
+  </section>
+
+  <section class="blk"><h3>כלים</h3>
+    <div class="tblwrap"><table class="tools">
+      <tr><th>מה</th><th>ברירת מחדל</th><th>אפשרויות נוספות</th></tr>
+      <tr><td>ספריית מפות</td><td>Leaflet</td><td>MapLibre GL · OpenLayers</td></tr>
+      <tr><td>מפת רקע</td><td>OpenStreetMap</td><td>תצלום אוויר (Esri World Imagery)</td></tr>
+      <tr><td>קואורדינטות ב-ITM</td><td>proj4js</td><td>להמיר מראש ב-GIS</td></tr>
+      <tr><td>הפקת עזר ל-PNG</td><td>html2canvas</td><td>leaflet-image · dom-to-image</td></tr>
+      <tr><td>גרפים</td><td>Chart.js</td><td>ציור ישיר על canvas · ECharts</td></tr>
+    </table></div>
+  </section>
+
+  <section class="blk"><h3>הרחבות</h3>
+    <div class="ext">
+      <div class="e"><b>מפת רקע מתחלפת</b><span>כפתור בין מפה לתצלום אוויר</span></div>
+      <div class="e"><b>ציור פוליגון</b><span>ומונה כמה נקודות נמצאות בתוכו</span></div>
+      <div class="e"><b>ייצוא</b><span>הורדת הנקודות המסוננות כ-CSV</span></div>
+      <div class="e"><b>מפת חום</b><span>איפה הנקודות הכי צפופות</span></div>
+      <div class="e"><b>מדידת מרחק</b><span>בין שתי נקודות על המפה</span></div>
+      <div class="e"><b>חיפוש</b><span>תיבה שמחפשת נקודה לפי שם או מספר</span></div>
+    </div>
+    <div class="stuck"><b>נתקעתם?</b> לכל אבן דרך יש גרסה מוכנה אצל המדריך. לוקחים אותה וממשיכים משם, בלי בושה.</div>
+  </section>
+</div>
+
+<!-- ================= 2 BOT ================= -->
+<div class="panel" id="bot" role="tabpanel" aria-labelledby="tab-bot" style="--c:var(--t2)">
+  <div class="hero">
+    <span class="lvl">דף 2 · למי שסיים את דף 1</span>
+    <h2>בוט טלגרם לדיווח מהשטח</h2>
+    <p>בונים בוט אמיתי: לוחצים ״התחל דיווח״, שולחים מיקום, מצרפים תמונה או מדלגים, ומקליטים תיאור. מודל של OpenAI מתמלל, מסווג ומסכם, והדיווח נשמר. טלגרם הוא החזית, הסקריפט שלכם הוא המטבח, והמודל יושב בתוכו.</p>
+  </div>
+
+  <section class="blk"><h3>איך הדיווח נראה</h3>
+    <div class="flow5">
+      <div class="f"><span class="n">1</span><b>התחל דיווח</b><span>כפתור במסך הבוט</span></div>
+      <div class="f"><span class="n">2</span><b>מיקום</b><span>כפתור ״שלח מיקום״</span></div>
+      <div class="f"><span class="n">3</span><b>תמונה</b><span>או כפתור ״דלג״</span></div>
+      <div class="f"><span class="n">4</span><b>תיאור בהקלטה</b><span>הודעה קולית</span></div>
+      <div class="f hot"><span class="n">5</span><b>סיכום ואישור</b><span>תמלול, קטגוריה, מספר דיווח</span></div>
+    </div>
+  </section>
+
+  <section class="blk"><h3>המשימה</h3>
+    <div class="ms">
+      <div class="m"><span class="n">01</span><b>בוט עם כפתור</b><p>יוצרים בוט ב-BotFather. בפקודה <bdi>/start</bdi> מופיע כפתור ״התחל דיווח״.</p><div class="done">לחצתם על הכפתור והבוט ענה</div></div>
+      <div class="m"><span class="n">02</span><b>שיחת דיווח</b><p>מיקום, אחריו תמונה או דילוג, ואחריו הקלטה. הבוט מוביל צעד אחרי צעד.</p><div class="done">עברתם את כל השלבים מהטלפון</div></div>
+      <div class="m"><span class="n">03</span><b>המודל עובד</b><p>ההקלטה מתומללת, המודל מסווג ומסכם, והדיווח נשמר לקובץ.</p><div class="done">קיבלתם סיכום, ויש שורה חדשה בקובץ</div></div>
+    </div>
+  </section>
+
+  <section class="blk"><h3>שימו לב</h3>
+    <div class="notes">
+      <div class="note warn"><b>טוקן ומפתח לא נכנסים לקוד</b><span>שומרים אותם בקובץ <span class="c">.env</span> נפרד, ולא שולחים אותו לאף אחד. מי שיש לו את הטוקן שולט בבוט.</span></div>
+      <div class="note warn"><b>טוקן אחד, ריצה אחת</b><span>אם הבוט רץ בשני מחשבים במקביל, טלגרם יחזיר שגיאת Conflict. כל אחד יוצר בוט משלו.</span></div>
+      <div class="note"><b>כפתור המיקום עובד רק בטלפון</b><span>בודקים את הבוט מטלגרם בנייד, לא מהמחשב.</span></div>
+      <div class="note"><b>הקלטה מגיעה כקובץ קול</b><span>הבוט צריך להוריד אותה ולשלוח לתמלול. כדאי לבדוק איך התמלול מתמודד עם עברית ועם רעשי שטח.</span></div>
+      <div class="note"><b>״דלג״ הוא גם תשובה</b><span>הבוט צריך לדעת להמשיך בלי תמונה, ולשמור דיווח גם בלעדיה.</span></div>
+      <div class="note"><b>כל הודעה עולה כסף</b><span>תמלול וסיווג הם שתי קריאות למודל. ומצלמים רק את החדר, לא תיקים אמיתיים.</span></div>
+    </div>
+    <pre class="cmd"># Python מקומי: פעם אחת בתיקיית הפרויקט
+pip install python-telegram-bot openai python-dotenv
+
+# קובץ .env באותה תיקייה
+TELEGRAM_TOKEN=...
+OPENAI_API_KEY=...
+OPENAI_MODEL=...</pre>
+  </section>
+
+  <section class="blk"><h3>פרומפטים לדוגמה</h3>
+    <div class="prompts">
+      <div class="pr"><div class="h"><span>01 · בוט עם כפתור</span><button class="copy" type="button">העתקה</button></div>
+<p>כתוב לי בוט טלגרם ב-Python עם הספרייה python-telegram-bot, במצב polling. הטוקן נקרא מקובץ .env.
+בפקודה <bdi>/start</bdi> הבוט מברך בעברית ומציג כפתור מקלדת ״התחל דיווח״.
+כשלוחצים על הכפתור, הבוט עונה ״מתחילים דיווח חדש״.
+תסביר לי בשלושה צעדים איך להריץ אותו אצלי במחשב.</p></div>
+      <div class="pr"><div class="h"><span>02 · שיחת דיווח</span><button class="copy" type="button">העתקה</button></div>
+<p>הפוך את ״התחל דיווח״ לשיחה מודרכת (ConversationHandler) בשלושה שלבים:
+1. בקשת מיקום, עם כפתור ״שלח מיקום״.
+2. בקשת תמונה, עם כפתור ״דלג״.
+3. בקשת תיאור בהודעה קולית.
+בכל שלב, אם המשתמש שלח משהו אחר, הבוט מסביר בעדינות מה הוא מחכה לו. הוסף גם <bdi>/cancel</bdi> שמבטל את הדיווח.</p></div>
+      <div class="pr"><div class="h"><span>03 · המודל עובד</span><button class="copy" type="button">העתקה</button></div>
+<p>אחרי ההקלטה: הורד את קובץ הקול ושלח אותו לתמלול ב-OpenAI.
+את התמלול שלח למודל (שמו נקרא מ-.env) ובקש קטגוריה אחת מתוך: בנייה, פסולת, עבודות עפר, גידור, אחר, וסיכום של משפט אחד.
+שמור את התמונה (אם יש) בתיקייה photos, והוסף שורה לקובץ reports.csv: תאריך, lat, lon, קטגוריה, סיכום, תמלול, שם קובץ התמונה.
+בסוף שלח למשתמש אישור עם מספר הדיווח, הקטגוריה והסיכום.</p></div>
+      <div class="pr"><div class="h"><span>אין Python? Colab</span><button class="copy" type="button">העתקה</button></div>
+<p>אני עובד ב-Google Colab. תתאים את הבוט כך שירוץ בתוך מחברת Colab, ייקח את הטוקן, המפתח ושם המודל מ-Colab Secrets (userdata) ולא מקובץ .env, ויריץ polling בתא אחד.</p></div>
+    </div>
+  </section>
+
+  <section class="blk"><h3>כלי מתקדם: עזר מהבוט</h3>
+    <div class="adv">
+      <p>פקודה <span class="c">/aid</span> שמחזירה בצ׳אט תמונת PNG מסודרת: כרטיס של הדיווח האחרון, או סיכום של כל דיווחי היום על מפה קטנה. תבנית אחת קבועה, כדי שכל העזרים ייראו אותו דבר.</p>
+      <div class="pr"><div class="h"><span>פרומפט · עזר מהבוט</span><button class="copy" type="button">העתקה</button></div>
+<p>הוסף לבוט פקודה <bdi>/aid</bdi>.
+הבוט יוצר תמונת PNG בגודל קבוע, בתבנית אחידה: כותרת ״דיווח שטח״, מפה קטנה עם הנקודה, התמונה מהדיווח אם יש, קטגוריה, סיכום ותאריך.
+בנה את התבנית כפונקציה אחת, כדי שאפשר יהיה לשנות צבעים ולוגו במקום אחד.
+הבוט שולח את התמונה חזרה בצ׳אט.</p></div>
+    </div>
+  </section>
+
+  <section class="blk"><h3>כלים</h3>
+    <div class="tblwrap"><table class="tools">
+      <tr><th>מה</th><th>ברירת מחדל</th><th>אפשרויות נוספות</th></tr>
+      <tr><td>איפה רץ</td><td>Python מקומי</td><td>Google Colab</td></tr>
+      <tr><td>ספריית טלגרם</td><td>python-telegram-bot</td><td>aiogram · pyTelegramBotAPI</td></tr>
+      <tr><td>תמלול, סיווג וסיכום</td><td>OpenAI, המודל שקיבלתם</td><td>Whisper מקומי (לתמלול בלבד)</td></tr>
+      <tr><td>עזר ל-PNG</td><td>Pillow + staticmap</td><td>matplotlib · תבנית HTML שמצולמת</td></tr>
+      <tr><td>יצירת הבוט</td><td>@BotFather בטלגרם</td><td></td></tr>
+    </table></div>
+  </section>
+
+  <section class="blk"><h3>הרחבות</h3>
+    <div class="ext">
+      <div class="e"><b>שאלת הבהרה</b><span>התיאור לא ברור? הבוט שואל שאלה אחת לפני שהוא שומר</span></div>
+      <div class="e"><b>תמונה למודל</b><span>המודל מתאר מה רואים בתמונה ומשלב בסיווג</span></div>
+      <div class="e"><b>אישור לפני שמירה</b><span>כפתורים ״שמור״ ו״תקן״ אחרי הסיכום</span></div>
+      <div class="e"><b>סיכום יומי</b><span>פקודה <bdi>/summary</bdi>: כמה דיווחים היו היום ומאיזה סוג</span></div>
+      <div class="e"><b>הרשאות</b><span>רק משתמשים מרשימה מאושרת יכולים לדווח</span></div>
+      <div class="e"><b>דיווח המשך</b><span>מוסיפים תמונה לדיווח קיים לפי המספר שלו</span></div>
+    </div>
+    <div class="stuck"><b>נתקעתם בהתקנה?</b> לא מבזבזים על זה יותר מ-10 דקות. עוברים ל-Colab וממשיכים משם.</div>
+  </section>
+</div>
+
+<!-- ================= 3 CONNECT ================= -->
+<div class="panel" id="connect" role="tabpanel" aria-labelledby="tab-connect" style="--c:var(--t3)">
+  <div class="hero">
+    <span class="lvl">דף 3 · אתגר, מומלץ בזוגות</span>
+    <h2>מהשטח למפה</h2>
+    <p>הבוט כותב, המפה קוראת. שולחים דיווח מהטלפון ורואים אותו מופיע על המפה, צבוע לפי הסיווג של המודל. אחד בזוג אחראי על הבוט ואחד על המפה.</p>
+  </div>
+
+  <section class="blk"><h3>המשימה</h3>
+    <div class="ms">
+      <div class="m"><span class="n">01</span><b>מסכמים חוזה</b><p>לפני שכותבים קוד, מחליטים ביחד: שם הקובץ, השדות ושמותיהם, והקטגוריות.</p><div class="done">יש רשימת שדות כתובה ששניכם מסכימים עליה</div></div>
+      <div class="m"><span class="n">02</span><b>הבוט כותב GeoJSON</b><p>במקום CSV, הבוט מוסיף כל דיווח כנקודה לקובץ <span class="c">reports.geojson</span>, כולל תמלול וקטגוריה.</p><div class="done">הקובץ נפתח בדף 1 ומציג את הדיווחים</div></div>
+      <div class="m"><span class="n">03</span><b>המפה מתעדכנת לבד</b><p>שרת מקומי, והמפה טוענת את הקובץ מחדש כל כמה שניות.</p><div class="done">שולחים מהטלפון ורואים על המסך תוך דקה</div></div>
+    </div>
+  </section>
+
+  <section class="blk"><h3>שימו לב</h3>
+    <div class="notes">
+      <div class="note warn"><b>החוזה הוא הכול</b><span>אם הבוט כותב <span class="c">type</span> והמפה מחפשת <span class="c">category</span>, שום דבר לא יופיע. מסכמים שמות שדות לפני שמתחילים.</span></div>
+      <div class="note warn"><b>שוב: lon ואז lat</b><span>טלגרם נותן latitude ו-longitude. ב-GeoJSON הסדר הפוך.</span></div>
+      <div class="note"><b>אותה תיקייה</b><span>הבוט, המפה והקובץ יושבים באותה תיקייה במחשב. זה החיבור כולו.</span></div>
+      <div class="note"><b>שרת מקומי</b><span>כדי שהמפה תקרא את הקובץ לבד: <span class="c">python -m http.server 8000</span> ואז <span class="c">localhost:8000</span>.</span></div>
+      <div class="note"><b>קובץ לא תקין</b><span>אם הבוט כותב חצי קובץ בזמן שהמפה קוראת, המפה תיכשל. מבקשים מה-AI לכתוב לקובץ זמני ואז להחליף.</span></div>
+      <div class="note"><b>תמונות במפה</b><span>שומרים בקובץ רק את הנתיב לתמונה, והחלונית במפה מציגה אותה.</span></div>
+    </div>
+  </section>
+
+  <section class="blk"><h3>פרומפטים לדוגמה</h3>
+    <div class="prompts">
+      <div class="pr"><div class="h"><span>01 · חוזה (לשניכם, באותה שיחה)</span><button class="copy" type="button">העתקה</button></div>
+<p>אנחנו בונים בוט טלגרם שאוסף דיווחי שטח, ואפליקציית מפה שמציגה אותם.
+הצע מבנה GeoJSON לדיווח אחד: אילו שדות, איך הם נקראים, ומה הקטגוריות האפשריות.
+תן דוגמה של קובץ עם שלושה דיווחים, כדי שנוכל לבדוק את המפה עוד לפני שהבוט מוכן.</p></div>
+      <div class="pr"><div class="h"><span>02 · צד הבוט</span><button class="copy" type="button">העתקה</button></div>
+<p>שנה את הבוט כך שכל דיווח יתווסף כ-Feature לקובץ reports.geojson לפי המבנה המצורף.
+הקואורדינטות בסדר [lon, lat]. הכתיבה בטוחה: קודם לקובץ זמני ואז החלפה.
+[הדביקו כאן את מבנה החוזה]</p></div>
+      <div class="pr"><div class="h"><span>03 · צד המפה</span><button class="copy" type="button">העתקה</button></div>
+<p>שנה את העמוד כך שבמקום בחירת קובץ, הוא יטען את reports.geojson מאותה תיקייה ויטען אותו מחדש כל 10 שניות.
+צבע לפי שדה הקטגוריה. בחלונית הצג את הסיכום, את התמלול ואת התמונה אם יש.
+אני מריץ את העמוד דרך python -m http.server.</p></div>
+    </div>
+  </section>
+
+  <section class="blk"><h3>כלים</h3>
+    <div class="tblwrap"><table class="tools">
+      <tr><th>מה</th><th>ברירת מחדל</th><th>אפשרויות נוספות</th></tr>
+      <tr><td>המחסן המשותף</td><td>קובץ reports.geojson</td><td>SQLite · Google Sheets</td></tr>
+      <tr><td>הגשה למפה</td><td>python -m http.server</td><td>Live Server ב-VS Code</td></tr>
+      <tr><td>עדכון המפה</td><td>טעינה מחדש כל 10 שניות</td><td>כפתור ״רענן״</td></tr>
+    </table></div>
+  </section>
+
+  <section class="blk"><h3>הרחבות</h3>
+    <div class="ext">
+      <div class="e"><b>התראה לפי אזור</b><span>דיווח שנופל בתוך פוליגון מוגדר שולח הודעה לקבוצת טלגרם</span></div>
+      <div class="e"><b>סטטוס מהמפה</b><span>לחיצה על נקודה במפה מסמנת אותה כ״טופל״</span></div>
+      <div class="e"><b>דוח שבועי</b><span>המודל מסכם את כל הדיווחים לפסקה אחת למנהל</span></div>
+    </div>
+    <div class="stuck"><b>אין זמן לחיבור מלא?</b> גם צעד 02 לבד הוא הישג: קובץ מהבוט שנפתח במפה של דף 1.</div>
+  </section>
+</div>
+
+</div>
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  var ids=['map','bot','connect'];
+  function show(id,push){
+    if(ids.indexOf(id)<0) id='map';
+    tabs.forEach(function(t){var on=t.getAttribute('aria-controls')===id;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;});
+    ids.forEach(function(p){document.getElementById(p).classList.toggle('on',p===id);});
+    if(push){try{history.replaceState(null,'','#'+id);}catch(e){location.hash=id;}}
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){show(t.getAttribute('aria-controls'),true);});
+    t.addEventListener('keydown',function(e){
+      var k=e.key,j=null;
+      if(k==='ArrowLeft')j=(i+1)%tabs.length; else if(k==='ArrowRight')j=(i-1+tabs.length)%tabs.length;
+      if(j!==null){e.preventDefault();tabs[j].focus();show(tabs[j].getAttribute('aria-controls'),true);}
+    });
+  });
+  window.addEventListener('hashchange',function(){show(location.hash.slice(1),false);});
+  show(location.hash.slice(1),false);
+
+  [].forEach.call(document.querySelectorAll('.copy'),function(b){
+    b.addEventListener('click',function(){
+      var p=b.closest('.pr').querySelector('p').innerText.trim();
+      var done=function(ok){b.textContent=ok?'הועתק':'סמנו והעתיקו';b.classList.toggle('ok',ok);setTimeout(function(){b.textContent='העתקה';b.classList.remove('ok');},1600);};
+      try{navigator.clipboard.writeText(p).then(function(){done(true);},function(){done(false);});}catch(e){done(false);}
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GEO AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&family=Karantina:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Same visual language as the day's decks. This block's colour is the route's green; survey orange still marks the one thing to look at.
+     Layout: one idea per slide. Four verbs run through the whole deck as a strip at the top of every chapter slide. */
+  --paper:#eef1ea; --ink:#12302a; --muted:#586b65; --line:#c6cfc5; --card:#fbfcf9;
+  --survey:#f2541b; --survey-on-dark:#ff8a57; --mutedd:#b7c6bf; --block:#1f8a4c; --block-on-dark:#63cf8d;
+  --display:"Karantina","Heebo","Arial Hebrew",Arial,sans-serif;
+  --body:"Heebo","Segoe UI","Arial Hebrew",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);overflow:hidden;cursor:default}
+button,input{font:inherit;color:inherit}
+.deck{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;outline:none}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;overflow:hidden;
+  font-size:max(9px,min(1.42vw,2.5vh));padding:3.2em 4.6em;display:flex;flex-direction:column;justify-content:center;gap:1.4em}
+.slide.tight{padding:3em 3.6em 1.9em;gap:1em}
+.slide.dark{background:var(--ink);color:var(--paper)}
+h1,h2{font-family:var(--display);font-weight:700;line-height:.95;text-wrap:balance}
+h1{font-size:8em} h2{font-size:4.6em}
+.tight h2{font-size:3.7em}
+.sub{font-size:1.45em;color:var(--muted);max-width:36em;line-height:1.45}
+.dark .sub{color:var(--mutedd)}
+.hl{color:var(--survey)} .dark .hl{color:var(--survey-on-dark)}
+.grid{display:grid;gap:1em}
+.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border:1px solid var(--line);padding:1.2em 1.3em;min-width:0}
+.card b{display:block;font-size:1.4em;font-weight:700;margin-bottom:.25em;line-height:1.2}
+.card span{color:var(--muted);font-size:1.12em;line-height:1.4;display:block}
+.card b .en{display:inline;font-size:.82em;color:inherit}
+.dark .card{background:transparent;border-color:#3d5a53}
+.dark .card span{color:var(--mutedd)}
+.num{font-family:var(--mono);color:var(--survey)!important;font-size:.9em!important;margin-bottom:.6em;display:block}
+.dark .num{color:var(--survey-on-dark)!important}
+.en{font-family:var(--mono);font-weight:500;direction:ltr;unicode-bidi:isolate;display:inline-block;font-size:.88em}
+.lbl{font-size:.9em;font-weight:700;color:var(--muted);display:block}
+.dark .lbl{color:var(--survey-on-dark)}
+.row{display:flex;gap:2em;align-items:center}
+.side{flex:1;min-width:0;display:flex;flex-direction:column;gap:.9em}
+.side p{font-size:1.32em;line-height:1.4}
+.note{font-size:.95em!important;color:var(--muted)}
+.tag{display:inline-flex;align-items:center;gap:.45em;font-size:.84em;font-weight:700;padding:.2em .7em;border:1px solid currentColor;align-self:flex-start;line-height:1.5}
+.tag::before{content:"";width:.55em;height:.55em;border-radius:50%;background:currentColor;flex:none}
+.tag.real{color:var(--block)} .tag.sim{color:var(--muted)}
+.btn{font-weight:700;padding:.35em 1em;border:.12em solid var(--ink);background:var(--card);cursor:pointer;align-self:flex-start}
+.seg{display:inline-flex;border:.12em solid var(--ink);align-self:flex-start;flex-wrap:wrap}
+.seg button{font-weight:700;font-size:1.05em;padding:.4em .9em;background:var(--card);border:0;border-inline-start:.12em solid var(--ink);cursor:pointer;line-height:1.3}
+.seg button:first-child{border-inline-start:0}
+.seg button.on{background:var(--ink);color:var(--paper)}
+.seg.w3{display:inline-grid;grid-template-columns:repeat(3,auto)}
+.seg.w3 button:nth-child(4){grid-column:1/-1;border-inline-start:0;border-top:.12em solid var(--ink)}
+button:focus-visible,input:focus-visible{outline:.2em solid var(--survey);outline-offset:.15em}
+.rng{display:grid;grid-template-columns:auto 1fr auto;gap:.8em;align-items:center;font-weight:700;font-size:1.02em;direction:ltr}
+.rng span{direction:rtl}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:.45em;background:var(--line);cursor:pointer;direction:ltr}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:1.7em;height:1.7em;background:var(--survey);border:.22em solid var(--card);border-radius:50%;box-shadow:0 0 0 1px var(--ink)}
+input[type=range]::-moz-range-thumb{width:1.3em;height:1.3em;background:var(--survey);border:.22em solid var(--card);border-radius:50%;box-shadow:0 0 0 1px var(--ink)}
+.stat b{font-family:var(--display);font-size:4.6em;line-height:.85;display:block}
+.stat span{font-size:1.1em;color:var(--muted);font-weight:500}
+.cap{font-size:1.5em;font-weight:700;line-height:1.3;min-height:1.4em}
+.cap::before{content:"";display:inline-block;width:.5em;height:.5em;background:var(--survey);margin-inline-end:.6em;transform:translateY(-.1em)}
+
+/* reveal: click, space or left arrow shows the next .rv before moving on */
+.js .rv{opacity:0;transform:translateY(.4em);transition:opacity .35s,transform .35s}
+.js .rv.on{opacity:1;transform:none}
+i.st{display:none}
+
+/* the four verbs, always in the same order */
+.strip{position:absolute;top:1.25em;inset-inline-start:3.6em;display:flex;gap:1.5em;font-size:.95em;font-weight:500;color:var(--muted)}
+.strip b{font-weight:500;opacity:.6;display:flex;gap:.4em;align-items:baseline}
+.strip b i{font-style:normal;font-family:var(--mono);font-size:.85em}
+.strip b.on{opacity:1;font-weight:800;color:var(--survey)}
+.dark .strip{color:var(--mutedd)} .dark .strip b.on{color:var(--survey-on-dark)}
+#ctr{position:fixed;bottom:.7em;left:1em;font:500 12px var(--mono);color:var(--muted);opacity:.55;direction:ltr;pointer-events:none;z-index:5}
+
+/* picture with a drawing layer on top; every overlay is in the picture's own pixels (1024 x 649) */
+.fig{position:relative;flex:none;height:24em;aspect-ratio:1024/649;background:#2b2a25;outline:.15em solid var(--ink);overflow:hidden;margin:0}
+.fig>img,.fig>svg,.fig>canvas,.fig>.lay{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fig[data-int]{cursor:crosshair}
+
+/* cover */
+.cover h1{font-size:10em}
+.cover .rule{width:6em;height:.35em;background:var(--block)}
+.cover .sub{font-size:2em;color:var(--ink);max-width:24em}
+.verbs{display:flex;gap:1.1em;font-family:var(--display);font-size:3.4em;line-height:1;color:var(--block)}
+.verbs span+span::before{content:"·";margin-inline-end:.32em;color:var(--line)}
+
+/* four jobs, four models */
+.job{display:flex;flex-direction:column;gap:.5em;padding:1.4em}
+.ico{width:4em;height:4em;border-radius:50%;background:var(--ink);display:grid;place-items:center;flex:none}
+.ico svg{width:58%;height:58%;fill:none;stroke:var(--paper);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.job span{font-size:1.3em;color:var(--ink);font-weight:500;min-height:2.8em}
+.job b{font-family:var(--display);font-size:4em;line-height:.9;color:var(--survey);margin:0}
+.mrow{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2em}
+.mpart{display:flex;flex-direction:column;gap:.55em;min-width:0}
+.mpart .box{background:var(--ink);color:var(--paper);padding:.9em 1em .8em;display:flex;flex-direction:column;gap:.15em}
+.mpart .box b{font-family:var(--display);font-size:3.4em;line-height:.9}
+.mpart .box span{font-size:1.08em;color:var(--mutedd)}
+.mpart .box .en{color:var(--survey-on-dark);font-size:.95em}
+.io{font-size:1.18em;line-height:1.35;display:flex;gap:.55em;align-items:baseline}
+.io i{font-style:normal;font-size:.72em;font-weight:700;background:var(--block);color:#fff;padding:.12em .55em;flex:none}
+.io i.out{background:var(--survey)}
+
+/* chapter opener and live-demo cue */
+.opener{flex-direction:row;align-items:center;justify-content:flex-start;gap:3em}
+.opener .n{font-family:var(--display);font-size:26em;line-height:.72;color:var(--survey-on-dark);flex:none}
+.opener h1{font-size:11em}
+.opener .sub{font-size:1.9em;color:var(--paper);margin-top:.5em}
+.cue .where{align-self:flex-start;font-weight:700;font-size:1.15em;background:var(--block);color:#fff;padding:.3em 1em}
+.cue .card b{font-size:1.5em;margin:0}
+
+/* 1. reading a picture */
+.reads{display:flex;gap:2.6em;align-items:center}
+.patches{direction:ltr;flex:none;width:33em;aspect-ratio:1024/649;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(5,1fr);gap:0;transition:gap .6s}
+.patches i,.qrow i{background:url(img/real.jpg) 0 0/800% 500% no-repeat}
+.s1 .patches{gap:.32em}
+.queue{flex:1;min-width:0;display:flex;flex-direction:column;gap:1.3em}
+.qline{display:grid;grid-template-columns:5em 1fr;gap:1em;align-items:center;opacity:0;transition:opacity .5s}
+.qline>span{font-weight:700;color:var(--muted);font-size:1.05em}
+.s2 .qline{opacity:1}
+.qline.ans{opacity:0}.s3 .qline.ans{opacity:1}
+.qrow{display:flex;flex-wrap:wrap;gap:.4em;align-items:center}
+.qrow i{width:2.75em;height:1.74em;flex:none}
+.qrow em{font-style:normal;font-family:var(--mono);color:var(--muted);padding:0 .3em;direction:ltr}
+.qrow b{background:var(--ink);color:var(--paper);padding:.16em .6em;font-size:1.7em;font-weight:500}
+.qrow b.a{background:var(--survey);opacity:0;transform:translateY(.3em);transition:opacity .3s,transform .3s}
+.s3 .qrow b.a{opacity:1;transform:none;transition-delay:.3s}
+.s3 .qrow b.a:nth-of-type(2){transition-delay:.9s}.s3 .qrow b.a:nth-of-type(3){transition-delay:1.5s}
+
+/* what the model answered */
+.bubble{background:var(--ink);color:var(--paper);padding:.8em 1.1em;border-inline-start:.35em solid var(--survey)}
+.bubble p{font-size:1.85em!important;font-weight:700;line-height:1.15!important}
+.bubble .lbl{color:var(--survey-on-dark)}
+.cnt{display:flex;gap:.9em;align-items:center}
+.cnt b{font-family:var(--display);font-size:4em;line-height:.8;min-width:1em}
+.cnt span{flex:1;font-size:1.08em;color:var(--muted);line-height:1.3}
+.cnt .btn{align-self:center}
+.mk circle{fill:var(--survey);stroke:#fff;stroke-width:2}
+.mk text{font:700 13px var(--mono);fill:#fff;text-anchor:middle;dominant-baseline:central}
+.claim{display:flex;gap:.7em;align-items:baseline;font-size:1.14em;line-height:1.3;padding:.3em 0;border-bottom:1px solid var(--line)}
+.claim i{font-style:normal;font-family:var(--mono);color:var(--survey);flex:none;font-size:.85em}
+.claim.cur{font-weight:700}
+.hl-r{fill:none;stroke:#fff;stroke-width:2.5;opacity:0;transition:opacity .3s}
+.hl-r.on{opacity:.75}
+.hl-r.cur{opacity:1;stroke:var(--survey);stroke-width:4.5}
+
+/* resolution */
+.pair{display:flex;gap:1.4em;align-items:flex-start}
+.pair figure{margin:0;display:flex;flex-direction:column;gap:.35em}
+.pair figcaption{font-size:.92em;font-weight:700;color:var(--muted)}
+.fig.sm{height:15.2em}
+.statcol{display:flex;flex-direction:column;gap:1.1em;flex:1;min-width:0}
+.statcol .stat b{font-size:4em}
+canvas.px{image-rendering:pixelated}
+
+/* tiles */
+.seam{stroke:#fff;stroke-width:2.5;vector-effect:non-scaling-stroke}
+.cut{fill:rgba(242,84,27,.6);stroke:var(--survey);stroke-width:2;vector-effect:non-scaling-stroke}
+.cell{fill:transparent;cursor:pointer}
+.veil{fill:rgba(18,48,42,.82);fill-rule:evenodd;pointer-events:none}
+
+/* triage */
+.tri{display:grid;grid-template-columns:repeat(26,1fr);gap:.2em;width:100%}
+.tri i{aspect-ratio:1.58;background:#cdd5cb;transition:background .3s}
+.tri.scan i{background:#8fa39a;transition-delay:calc(var(--c)*45ms)}
+.tri.done i{background:#dde3da;transition-delay:0s}
+.tri.done i.f{background:var(--survey)}
+.price{display:flex;flex-direction:column;gap:.5em;padding:1.4em}
+.price b{font-family:var(--display);font-size:2.6em;line-height:.95;margin:0 0 .2em;min-height:1.9em}
+.price span{color:var(--ink);font-size:1.2em;font-weight:500;display:flex;gap:.5em;align-items:baseline}
+.price .p::before{content:"+";color:var(--block);font-weight:800;flex:none}
+.price .c::before{content:"−";color:var(--survey);font-weight:800;flex:none}
+.chips{display:flex;gap:.7em;flex-wrap:wrap}
+#sWhy .chips.rv.on{transition-delay:1.9s}
+.chips span{border:.12em solid var(--ink);padding:.3em .9em;font-size:1.25em;font-weight:500;background:var(--card)}
+
+/* segmentation */
+.m{fill:transparent;pointer-events:all}
+.m:hover{stroke:rgba(255,255,255,.85);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.m.sel{fill:rgba(242,84,27,.42);stroke:#fff;stroke-width:1.8;vector-effect:non-scaling-stroke}
+.ma{fill-opacity:.5;stroke:#fff;stroke-width:1;vector-effect:non-scaling-stroke}
+.ping{fill:none;stroke:#fff;stroke-width:2;vector-effect:non-scaling-stroke;animation:ping .7s ease-out forwards}
+@keyframes ping{from{r:3;opacity:1}to{r:26;opacity:0}}
+
+/* before / after */
+.fig .after{clip-path:inset(0 0 0 var(--v,50%))}
+.divider{position:absolute;top:0;bottom:0;left:var(--v,50%);width:.22em;margin-left:-.11em;background:#fff;box-shadow:0 0 0 1px var(--ink);pointer-events:none}
+.divider::after{content:"";position:absolute;top:50%;left:50%;width:2.2em;height:2.2em;margin:-1.1em;border-radius:50%;background:var(--survey);border:.22em solid #fff;box-shadow:0 0 0 1px var(--ink)}
+.corner{position:absolute;bottom:.6em;background:var(--ink);color:var(--paper);padding:.1em .7em;font-weight:700;font-size:1.05em;pointer-events:none}
+.corner.l{left:.6em}.corner.r{right:.6em}
+.fig.swipe{cursor:ew-resize}
+
+/* pixel difference: one grey picture of "how different", thresholded live by the browser */
+.fig.diff>img.base{filter:brightness(.45) saturate(.55)}
+.heat{isolation:isolate;mix-blend-mode:screen}
+.heat img{position:absolute;inset:0;width:100%;height:100%;filter:brightness(var(--k,2)) contrast(80)}
+.heat i{position:absolute;inset:0;background:#ff6a2b;mix-blend-mode:multiply}
+.cand{fill:rgba(242,84,27,.3);stroke:var(--survey);stroke-width:3;vector-effect:non-scaling-stroke}
+.cand.weak{fill:rgba(255,255,255,.12);stroke:#fff;stroke-width:1.6}
+.rank{font:700 17px var(--mono);fill:#fff;paint-order:stroke;stroke:var(--ink);stroke-width:4}
+
+/* matching */
+.stage{width:100%;max-height:26.5em;display:block;direction:ltr}
+.stage text{font-family:var(--body);font-weight:700;font-size:25px;fill:var(--muted)}
+#ph{transition:transform 1.6s cubic-bezier(.3,.6,.2,1),opacity .3s}
+.kp{fill:var(--survey);opacity:0;transition:opacity .4s}
+.k1 .kp{opacity:.9}
+.ln{stroke:var(--block-on-dark);stroke-width:1.3;opacity:0;transition:opacity .5s}
+.k2 .ln{opacity:.75}
+.ln.bad{stroke:var(--survey);stroke-width:2.2}
+.k3 .ln.bad{opacity:0}
+.k4 .ln,.k4 .kp{opacity:0}
+.k4.blink #ph{opacity:0}
+.frame{fill:none;stroke:#fff;stroke-width:3}
+
+/* control panel */
+.chat{background:var(--card);border:1px solid var(--line);padding:1.3em;display:flex;flex-direction:column;gap:.9em}
+.chat .q{align-self:flex-start;background:#dfe6dc;padding:.5em .9em;font-size:1.2em}
+.chat .box{border:.12em solid var(--ink);padding:.7em 1em;font-size:1.2em;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+.chat .box b{background:var(--ink);color:var(--paper);padding:.1em .7em;font-weight:700}
+.panel{background:var(--ink);color:var(--paper);padding:1.2em 1.4em;display:flex;flex-direction:column;gap:.75em}
+.knob{display:grid;grid-template-columns:5.2em 1fr 9em;gap:1em;align-items:center}
+.knob b{font-family:var(--display);font-size:2.1em;line-height:1}
+.knob .trk{height:.4em;background:#3d5a53;position:relative}
+.knob .trk i{position:absolute;top:50%;left:var(--p,50%);width:1.3em;height:1.3em;margin:-.65em;border-radius:50%;background:var(--survey-on-dark);border:.18em solid var(--ink);transition:left .6s}
+.knob span{font-size:1em;color:var(--mutedd);line-height:1.3}
+.knob em{font-style:normal;display:block;color:var(--paper);font-weight:700;font-size:1.05em}
+
+/* pipeline */
+.pipe{display:grid;grid-template-columns:repeat(5,1fr);gap:.8em;align-items:stretch}
+.pstep{background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+.pstep .th{aspect-ratio:1.45;background:#2b2a25 center/cover no-repeat;position:relative;overflow:hidden}
+.pstep .th svg{position:absolute;inset:0;width:100%;height:100%}
+.pstep b{font-family:var(--display);font-size:2.3em;line-height:1;padding:.35em .45em 0;color:var(--survey)}
+.pstep span{padding:.2em .9em .8em;font-size:1.08em;line-height:1.35}
+.alert{display:flex;gap:1.2em;align-items:center;background:var(--ink);color:var(--paper);padding:.8em 1.2em;font-size:1.3em}
+.alert b{color:var(--survey-on-dark);flex:none}
+.alert span{flex:1}
+.alert em{font-style:normal;border:1px solid var(--survey-on-dark);color:var(--survey-on-dark);padding:.1em .7em;font-weight:700;flex:none}
+
+/* exercises */
+.ex{display:grid;grid-template-columns:1fr 15em;gap:2.4em;align-items:center}
+.steps{display:flex;flex-direction:column;gap:.7em}
+.stp{display:flex;gap:1em;align-items:baseline;font-size:1.45em;line-height:1.35}
+.stp>i{font-style:normal;font-family:var(--mono);color:var(--survey-on-dark);font-size:.75em;flex:none}
+.stp .p{background:#0b211d;border-inline-start:.3em solid var(--survey);padding:.45em .8em;font-weight:500;display:block}
+.timer{border:1px solid #3d5a53;padding:1.2em;display:flex;flex-direction:column;gap:.8em;align-items:center}
+.timer b{font-family:var(--display);font-size:7em;line-height:.9;direction:ltr;font-variant-numeric:tabular-nums}
+.timer.end b{color:var(--survey-on-dark)}
+.timer .btns{display:flex;gap:.5em}
+.timer .btn{background:transparent;border-color:var(--paper);color:var(--paper)}
+
+/* where to run */
+.mx{display:grid;grid-template-columns:7em repeat(3,1fr);border-top:.15em solid var(--ink)}
+.mx>div{padding:.6em .8em;border-bottom:1px solid var(--line);min-width:0;font-size:1.12em;line-height:1.35;transition:background .2s,opacity .2s}
+.mx>.h{font-weight:700;font-size:1em;color:var(--muted);cursor:pointer;display:flex;flex-direction:column}
+.mx>.h small{font-weight:400;font-size:.9em}
+.mx>.v{font-family:var(--display);font-size:2.3em;line-height:1;font-weight:700;padding-top:.3em}
+.mx .en{color:var(--block);display:block;font-size:.84em;text-align:right}
+.mx small{color:var(--muted);display:block;font-size:.85em}
+.mx .no{color:var(--muted)}
+.mx.c1 [data-c]:not([data-c="1"]),.mx.c2 [data-c]:not([data-c="2"]),.mx.c3 [data-c]:not([data-c="3"]){opacity:.28}
+.mx.c1 [data-c="1"],.mx.c2 [data-c="2"],.mx.c3 [data-c="3"]{background:var(--card)}
+
+/* show of hands */
+.votes{display:flex;flex-direction:column;gap:.7em}
+.start .card{display:flex;flex-direction:column;gap:.5em;padding:1.4em}
+.start .card b{font-family:var(--display);font-size:3.4em;line-height:.9;font-weight:700;margin:0}
+.start .card span{font-size:1.2em;color:var(--paper);font-weight:500}
+.start .card small{font-size:1em;color:var(--mutedd);line-height:1.35}
+.vote{display:grid;grid-template-columns:7em 1fr 3em 2.4em;gap:1em;align-items:center}
+.vote>b{font-family:var(--display);font-size:3.2em;line-height:1}
+.vote .bar{height:2.6em;background:#24443d;cursor:pointer;position:relative}
+.vote .bar i{position:absolute;inset-block:0;inset-inline-start:0;width:var(--w,0%);background:var(--survey-on-dark);transition:width .25s}
+.vote em{font-style:normal;font-family:var(--display);font-size:3.2em;line-height:1;text-align:center}
+.vote .btn{background:transparent;border-color:#3d5a53;color:var(--mutedd);padding:.1em 0;width:2.2em;text-align:center}
+
+@media (max-width:760px){
+  .slide,.slide.tight{padding:3.4em 1.6em 2em;font-size:max(9px,min(3vw,2.3vh))}
+  .g4,.mrow{grid-template-columns:repeat(2,1fr)} .g3,.g2,.ex,.pipe{grid-template-columns:1fr}
+  .row,.reads,.pair,.opener{flex-direction:column;align-items:stretch}
+  .fig,.fig.sm,.patches{height:auto;width:100%}
+  .opener .n{font-size:12em}.opener h1{font-size:7em}
+  .strip{inset-inline-start:1.6em;gap:.9em}
+  .verbs{flex-wrap:wrap;font-size:2.6em;gap:.6em}
+  .pair{flex-direction:row;flex-wrap:wrap} .pair figure{flex:1 1 40%} .statcol{flex-direction:row;flex-basis:100%}
+  .pipe{grid-template-columns:repeat(3,1fr);gap:.4em} .pstep .th{aspect-ratio:2} .pstep span{font-size:.95em;padding:.1em .6em .5em}
+  .stat b{font-size:3.2em}
+  .mx{grid-template-columns:5em repeat(3,1fr)} .mx>div{font-size:.95em;padding:.4em}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="deck" id="deck" tabindex="0" aria-label="מצגת. לחיצה, רווח או חץ שמאלה מתקדמים. חץ ימינה חוזר.">
+
+<!-- 1 -->
+<section class="slide cover">
+  <div class="rule"></div>
+  <h1><bdi dir="ltr">GEO AI</bdi></h1>
+  <p class="sub">תצלומי אוויר: פענוח, זיהוי, השוואה ועיגון</p>
+</section>
+
+<!-- 2 the morning's tile -->
+<section class="slide tight">
+  <div class="row">
+    <div class="side">
+      <h2 style="font-size:6em">זוכרים <span class="hl">אותה</span>?</h2>
+      <p class="sub" style="font-size:1.6em">בבוקר ניחשנו איזו מהארבע אמיתית. בשעה הקרובה נעבוד עליה.</p>
+    </div>
+    <figure class="fig" style="height:27em"><img src="img/real.jpg" alt="תצלום אוויר של חווה קטנה על גבעה: דרך עפר, מבנה ארוך עם גג לבן וכמה מבנים קטנים סביבו"></figure>
+  </div>
+</section>
+
+<!-- 3 four jobs -->
+<section class="slide">
+  <div class="grid g4">
+    <div class="card job"><div class="ico"><svg viewBox="0 0 48 48"><path d="M4 24s8-12 20-12 20 12 20 12-8 12-20 12S4 24 4 24z"/><circle cx="24" cy="24" r="5.5"/></svg></div><span>מסתכלים, וכותבים מה רואים</span><b>לפענח</b></div>
+    <div class="card job"><div class="ico"><svg viewBox="0 0 48 48"><path d="M10 33 16 12l20-3 4 21-16 9z"/><path d="M8 31h4v4H8zM14 10h4v4h-4zM34 7h4v4h-4zM38 28h4v4h-4zM22 37h4v4h-4z" fill="#eef1ea" stroke="none"/></svg></div><span>מקיפים כל מבנה בעכבר</span><b>לזהות</b></div>
+    <div class="card job"><div class="ico"><svg viewBox="0 0 48 48"><rect x="6" y="6" width="26" height="26" rx="2"/><rect x="16" y="16" width="26" height="26" rx="2"/></svg></div><span>מדליקים ומכבים את השנה שעברה</span><b>להשוות</b></div>
+    <div class="card job"><div class="ico"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="9"/><path d="M24 4v11M24 33v11M4 24h11M33 24h11"/></svg></div><span>מחפשים נקודות בקרה לתמונה מהשטח</span><b>לעגן</b></div>
+  </div>
+</section>
+
+<!-- 4 four models -->
+<section class="slide">
+  <h2>לכל עבודה יש היום <span class="hl">מודל אחר</span></h2>
+  <div class="mrow">
+    <div class="mpart"><div class="box"><b>לפענח</b><span>מודל שפה שרואה</span><span class="en">Qwen</span></div><div class="io"><i>נכנס</i>תמונה ושאלה</div><div class="io"><i class="out">יוצא</i>תשובה במילים</div></div>
+    <div class="mpart"><div class="box"><b>לזהות</b><span>מודל סגמנטציה</span><span class="en">SAM</span></div><div class="io"><i>נכנס</i>תמונה, ונקודה או מילה</div><div class="io"><i class="out">יוצא</i>גבול מדויק</div></div>
+    <div class="mpart"><div class="box"><b>להשוות</b><span>מודל שינויים</span><span class="en">AnyChange</span></div><div class="io"><i>נכנס</i>אותו מקום, שתי שנים</div><div class="io"><i class="out">יוצא</i>איפה משהו השתנה</div></div>
+    <div class="mpart"><div class="box"><b>לעגן</b><span>מודל התאמה</span><span class="en">LightGlue</span></div><div class="io"><i>נכנס</i>תמונה בלי מיקום, ותצ״א</div><div class="io"><i class="out">יוצא</i>נקודות משותפות</div></div>
+  </div>
+</section>
+
+<!-- ============ 1 · לפענח ============ -->
+<section class="slide dark opener" data-ch="1">
+  <div class="n">1</div>
+  <div><h1>לפענח</h1><p class="sub">נותנים למודל שפה תמונה, ושואלים אותו מה הוא רואה.</p></div>
+</section>
+
+<section class="slide tight" data-ch="1" id="sReads">
+  <h2>הוא לא רואה תמונה. <span class="hl">הוא קורא אותה.</span></h2>
+  <div class="reads" id="reads">
+    <div class="patches" role="img" aria-label="התצ״א מהבוקר, נחתך לארבעים ריבועים"></div>
+    <div class="queue">
+      <div class="qline"><span>התמונה</span><div class="qrow" id="qImg"></div></div>
+      <div class="qline"><span>השאלה</span><div class="qrow"><b>כמה</b><b>מבנים</b><b>יש</b><b>כאן?</b></div></div>
+      <div class="qline ans"><span>התשובה</span><div class="qrow"><b class="a">בערך</b><b class="a">שישה</b><b class="a">מבנים</b></div></div>
+    </div>
+  </div>
+  <p class="cap" id="readsCap"></p>
+  <span class="tag sim">המחשה. מודל אמיתי חותך לריבועים קטנים בהרבה</span>
+  <i class="rv st"></i><i class="rv st"></i><i class="rv st"></i>
+</section>
+
+<section class="slide tight" data-ch="1" id="sQwen">
+  <h2>כמה מבנים <span class="hl">אתם</span> סופרים?</h2>
+  <div class="row">
+    <figure class="fig" data-int id="cntFig"><img src="img/real.jpg" alt="התצ״א מהבוקר. כל לחיצה מסמנת מבנה וסופרת אותו"><svg viewBox="0 0 1024 649" preserveAspectRatio="none">
+      <ellipse class="hl-r" cx="243" cy="150" rx="58" ry="40"/>
+      <ellipse class="hl-r" cx="318" cy="252" rx="38" ry="36"/>
+      <ellipse class="hl-r" cx="357" cy="329" rx="27" ry="36"/>
+      <path class="hl-r" d="M368 366a18 15 0 1 0 36 0a18 15 0 1 0-36 0M410 453a18 22 0 1 0 36 0a18 22 0 1 0-36 0"/>
+    </svg></figure>
+    <div class="side">
+      <div class="cnt"><b id="cntN">0</b><span>ספרתם. כל לחיצה על התמונה סופרת מבנה.</span><button class="btn" id="cntClr">נקה</button></div>
+      <div class="bubble rv st"><span class="lbl">Qwen4</span><p>״בערך 6 מבנים. בין 5 ל־7.״</p></div>
+      <div>
+        <div class="claim rv st"><i>01</i><span>גג כחול ליד חצר עפר, ורכב חונה לידו</span></div>
+        <div class="claim rv st"><i>02</i><span>כמה מבנים לבנים קטנים ליד העיקול בדרך. אולי מחסנים, אולי חממות</span></div>
+        <div class="claim rv st"><i>03</i><span>מבנה ארוך עם גג לבן. אולי מחסן, אולי בית ספר</span></div>
+        <div class="claim rv st"><i>04</i><span>אחד או שניים עם גג כהה, במורד</span></div>
+      </div>
+      <p class="rv"><b>על כל שורה שואלים: רואים את זה בתמונה?</b></p>
+    </div>
+  </div>
+</section>
+
+<section class="slide tight" data-ch="1" id="sRes">
+  <h2>למה זה לוקח <span class="hl">הרבה זמן</span>?</h2>
+  <div class="pair">
+    <figure><div class="fig sm"><canvas class="px" id="resAll" width="1024" height="649"></canvas><svg viewBox="0 0 1024 649" preserveAspectRatio="none" aria-hidden="true"><rect x="230" y="224" width="240" height="152" fill="none" stroke="#fff" stroke-width="3"/></svg></div><figcaption>כל האריח</figcaption></figure>
+    <figure><div class="fig sm"><canvas class="px" id="resZoom" width="960" height="608"></canvas></div><figcaption>המסגרת הלבנה, מקרוב</figcaption></figure>
+    <div class="statcol">
+      <div class="stat"><b id="resTok">770</b><span>ריבועים לקרוא</span></div>
+      <div class="stat"><b id="resPx">18</b><span>פיקסלים לרוחב המבנה הלבן הקטן</span></div>
+    </div>
+  </div>
+  <div class="row" style="gap:1.6em">
+    <div class="seg" id="resSeg" role="group" aria-label="רזולוציה"><button class="on" data-f="1">מלאה</button><button data-f=".5">חצי</button><button data-f=".25">רבע</button><button data-f=".125">שמינית</button></div>
+    <p style="font-size:1.3em;line-height:1.35;flex:1">כל ריבוע הוא עוד ״מילה״ לקרוא. רוצים תשובה מהר? מקטינים את התמונה.</p>
+  </div>
+  <p class="cap rv">ותצ״א שלם, 20,000 על 20,000 פיקסלים? כמעט חצי מיליון ריבועים.</p>
+  <p class="note" style="font-size:.85em!important">הספירה לפי ריבוע של כ־30 פיקסלים. זה משתנה בין מודלים.</p>
+</section>
+
+<section class="slide tight" data-ch="1" id="sTiles">
+  <h2>אז חותכים <span class="hl">לאריחים</span></h2>
+  <div class="row">
+    <figure class="fig" data-int id="tilesFig"><img src="img/real.jpg" alt="התצ״א מהבוקר, עם קווי חיתוך"><svg viewBox="0 0 1024 649" preserveAspectRatio="none"></svg></figure>
+    <div class="side">
+      <div class="seg" id="tilesSeg" role="group" aria-label="מספר אריחים"><button class="on" data-n="1">1</button><button data-n="2">4</button><button data-n="4">16</button><button data-n="8">64</button></div>
+      <div class="row" style="gap:1.6em;align-items:flex-start">
+        <div class="stat"><b id="tilesN">1</b><span>קריאות למודל</span></div>
+        <div class="stat"><b id="tilesCut" class="hl">0</b><span>מבנים על קו חיתוך</span></div>
+      </div>
+      <p>כל אריח נשלח לבד, ברזולוציה מלאה. המודל לא יודע מה יש באריח השכן.</p>
+      <p class="note">לחצו על אריח כדי לראות מה המודל מקבל.</p>
+      <p class="rv"><b>מבנה שיושב על הקו נספר פעמיים, או בכלל לא.</b></p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-ch="1" id="sFast">
+  <h2>ארבע דרכים לקצר. <span class="hl">מה המחיר?</span></h2>
+  <div class="grid g4">
+    <div class="card price"><b>מקטינים את התמונה</b><span class="p">הרבה פחות ריבועים לקרוא</span><span class="c rv">עצמים קטנים נעלמים</span></div>
+    <div class="card price"><b>חותכים לאריחים</b><span class="p">כל הפרטים נשארים</span><span class="c rv">יותר קריאות למודל, ומה שיושב על הקו</span></div>
+    <div class="card price"><b>מודל קטן, בלי ״חשיבה״</b><span class="p">תשובה בשניות</span><span class="c rv">יותר טעויות</span></div>
+    <div class="card price"><b>מסננים קודם</b><span class="p">המודל היקר רואה רק מקומות חשודים</span><span class="c rv">מה שהסינון פספס, אף אחד לא יבדוק</span></div>
+  </div>
+</section>
+
+<section class="slide tight" data-ch="1" id="sWhy">
+  <h2>למה לשאול תצ״א, אם אפשר <span class="hl">פשוט להסתכל</span>?</h2>
+  <p class="sub">באריח אחד אתם רואים טוב ממנו. הוא מנצח במקום אחר.</p>
+  <div class="tri" id="tri" role="img" aria-label="286 אריחים של מחוז. תשעה מסומנים לבדיקה"></div>
+  <p class="cap" id="whyCap"></p>
+  <i class="rv st" data-g="w"></i>
+  <div class="chips rv" data-g="w"><span>אותן שאלות, לכל שטח ולכל פקח</span><span>תשובה בטבלה, שאפשר לסנן</span><span>טיוטה ראשונה לדוח</span></div>
+  <span class="tag sim">המחשה</span>
+</section>
+
+<section class="slide dark cue" data-ch="1">
+  <span class="lbl">הדגמה חיה · 1 מתוך 4</span>
+  <h2>שואלים את התצ״א, <span class="hl">בלי אינטרנט</span></h2>
+  <span class="where"><bdi>LM Studio · Qwen4</bdi> · על המחשב הזה</span>
+  <div class="grid g3">
+    <div class="card"><span class="num">שימו לב</span><b>כמה זמן עובר עד התשובה</b></div>
+    <div class="card"><span class="num">שימו לב</span><b>מה משתנה כשמקטינים את התמונה</b></div>
+    <div class="card"><span class="num">שימו לב</span><b>מה קורה כששואלים בעברית</b></div>
+  </div>
+</section>
+
+<!-- ============ 2 · לזהות ============ -->
+<section class="slide dark opener" data-ch="2">
+  <div class="n">2</div>
+  <div><h1>לזהות</h1><p class="sub">מי פה הקיף פעם מבנים בעכבר, אחד אחד?</p></div>
+</section>
+
+<section class="slide tight" data-ch="2" id="sClick">
+  <h2>תגידו לי <span class="hl">איפה ללחוץ</span></h2>
+  <div class="row">
+    <figure class="fig" data-int id="clickFig"><img src="img/real.jpg" alt="התצ״א מהבוקר. לחיצה על עצם מסמנת את הגבול שלו"><svg viewBox="0 0 1024 649" preserveAspectRatio="none"></svg></figure>
+    <div class="side">
+      <p>נקודה אחת נכנסת. גבול מדויק יוצא.</p>
+      <div class="stat"><b id="clickN">0</b><span>סומנו</span></div>
+      <p class="note" id="clickMsg">נסו מבנה, את דרך העפר, חלקה.</p>
+      <button class="btn" id="clickClr">נקה</button>
+      <p class="rv">אימנו אותו על יותר ממיליארד גבולות מסומנים. ככה הוא למד מה זה ״עצם״.</p>
+      <p class="rv"><b>שימו לב: הוא לא שאל מה זה. הוא רק מצא איפה זה נגמר.</b></p>
+      <span class="tag real">תוצאה אמיתית: SAM על התמונה הזאת</span>
+    </div>
+  </div>
+</section>
+
+<section class="slide tight" data-ch="2" id="sAll">
+  <h2>ואם מבקשים ממנו <span class="hl">הכול</span>?</h2>
+  <div class="row">
+    <figure class="fig" id="allFig"><img src="img/real.jpg" alt="התצ״א מהבוקר, כשכל צורה שהמודל מצא צבועה בצבע אחר"><svg viewBox="0 0 1024 649" preserveAspectRatio="none" aria-hidden="true"></svg></figure>
+    <div class="side">
+      <div class="stat"><b id="allN">0</b><span>צורות</span></div>
+      <label class="lbl" for="allR">כמה בטוח הוא צריך להיות בכל צורה</label>
+      <div class="rng"><span>מספיק ניחוש</span><input type="range" id="allR" min="62" max="96" step="2" value="70"><span>רק ודאי</span></div>
+      <p class="rv">מבנה, שביל, ערימת עפר, חלקה. בשבילו כולם אותו דבר: צורה.</p>
+      <p class="rv"><b>SAM 3 מוסיף את המילה.</b> כותבים <span class="en">building</span>, ומקבלים רק מבנים.</p>
+      <span class="tag real">תוצאה אמיתית: SAM על התמונה הזאת</span>
+    </div>
+  </div>
+</section>
+
+<section class="slide dark cue" data-ch="2">
+  <span class="lbl">הדגמה חיה · 2 מתוך 4</span>
+  <h2>כותבים מילה, <span class="hl">מקבלים שכבה</span></h2>
+  <span class="where"><bdi>QGIS · GeoAI · SAM 3</bdi></span>
+  <div class="grid g3">
+    <div class="card"><span class="num">שימו לב</span><b>מה קורה כשמחליפים מילה: <span class="en">building, roof, shed</span></b></div>
+    <div class="card"><span class="num">שימו לב</span><b>מבנים צמודים שהופכים לאחד</b></div>
+    <div class="card"><span class="num">שימו לב</span><b>הקובץ שיוצא נפתח גם ב־<bdi>ArcGIS Pro</bdi></b></div>
+  </div>
+</section>
+
+<!-- ============ 3 · להשוות ============ -->
+<section class="slide dark opener" data-ch="3">
+  <div class="n">3</div>
+  <div><h1>להשוות</h1><p class="sub">משחק ילדים: מצאו את ההבדלים.</p></div>
+</section>
+
+<section class="slide tight" data-ch="3" id="sSwipe">
+  <h2>מצאו את <span class="hl">ההבדלים</span></h2>
+  <div class="row">
+    <figure class="fig swipe" data-int id="swipeFig"><img src="img/real.jpg" alt="לפני"><img class="after" id="swipeAfter" src="img/g1.jpg" alt="אחרי"><div class="divider"></div><span class="corner l">לפני</span><span class="corner r">אחרי</span></figure>
+    <div class="side">
+      <p>גררו את הקו. מה נוסף?</p>
+      <div class="seg" id="swipeSeg" role="group" aria-label="איזו תמונת אחרי"><button class="on" data-g="g1">זיוף א</button><button data-g="g2">זיוף ב</button><button data-g="g3">זיוף ד</button></div>
+      <p class="note">ה״אחרי״ הם שלושת הזיופים מהבוקר. ג׳ הייתה האמיתית.</p>
+      <p class="rv"><b>בתמונה אחת, העין מוצאת את זה בשניות. במחוז שלם זה שבועות.</b></p>
+    </div>
+  </div>
+</section>
+
+<section class="slide tight" data-ch="3" id="sDiff">
+  <h2><span class="hl">פיקסל מול פיקסל</span></h2>
+  <div class="row">
+    <figure class="fig diff" id="diffFig"><img class="base" id="diffBase" src="img/g1.jpg" alt="תמונת האחרי, כשכל פיקסל שהשתנה צבוע בכתום"><div class="lay heat"><img id="diffMap" src="img/de_g1.jpg" alt=""><i></i></div></figure>
+    <div class="side">
+      <div class="stat"><b id="diffPct" style="direction:ltr;text-align:right">0.6%</b><span>מהתמונה מסומן כשינוי</span></div>
+      <label class="lbl" for="diffR">רגישות</label>
+      <div class="rng"><span>קהה</span><input type="range" id="diffR" min="0" max="5" step="1" value="2"><span>רגיש</span></div>
+      <div class="seg w3" id="diffSeg" role="group" aria-label="איזה זוג להשוות"><button class="on" data-g="g1">זיוף א</button><button data-g="g2">זיוף ב</button><button data-g="g3">זיוף ד</button><button data-g="shift">אותה תמונה, מוזזת 3 פיקסלים</button></div>
+      <p><b>רגיש מדי, וכל שיח הוא התראה. קהה מדי, ומפספסים את המחסן הקטן.</b></p>
+      <p class="note" style="font-size:1.1em!important">בשטח, הרעש הזה הוא צל, עונה, זווית צילום, ותמונה שלא יושבת בדיוק במקום.</p>
+      <span class="tag real">חישוב אמיתי על שתי התמונות</span>
+    </div>
+  </div>
+</section>
+
+<section class="slide tight" data-ch="3" id="sCand">
+  <h2><span class="hl">אזור מול אזור</span></h2>
+  <div class="row">
+    <figure class="fig" id="candFig"><img id="candBase" src="img/g1.jpg" alt="תמונת האחרי, עם האזורים שהמודל סימן כמועמדים לשינוי, מדורגים"><svg viewBox="0 0 1024 649" preserveAspectRatio="none" aria-hidden="true"></svg></figure>
+    <div class="side">
+      <p>לכל אזור הוא מחשב מעין טביעת אצבע, פעם בכל שנה. איפה שהטביעה השתנתה, הוא מסמן.</p>
+      <div class="stat"><b id="candN">2</b><span>מועמדים לשינוי</span></div>
+      <label class="lbl" for="candR">כמה שינוי צריך כדי לסמן</label>
+      <div class="rng"><span>הרבה</span><input type="range" id="candR" min="0" max="4" step="1" value="1"><span>מעט</span></div>
+      <div class="seg" id="candSeg" role="group" aria-label="איזה זוג להשוות"><button class="on" data-g="g1">זיוף א</button><button data-g="g2">זיוף ב</button><button data-g="g3">זיוף ד</button></div>
+      <span class="tag real">חושב מראש עם SAM, לפי העיקרון של AnyChange</span>
+    </div>
+  </div>
+</section>
+
+<section class="slide dark cue" data-ch="3">
+  <span class="lbl">הדגמה חיה · 3 מתוך 4</span>
+  <h2>אותו מקום, <span class="hl">שתי שנים</span></h2>
+  <span class="where"><bdi>QGIS · GeoAI · AnyChange</bdi></span>
+  <div class="grid g3">
+    <div class="card"><span class="num">שימו לב</span><b>שתי התמונות חייבות לשבת בדיוק אחת על השנייה</b></div>
+    <div class="card"><span class="num">שימו לב</span><b>מה הוא מסמן שלא מעניין אותנו</b></div>
+    <div class="card"><span class="num">שימו לב</span><b>מה קורה כשמזיזים את הסף</b></div>
+  </div>
+</section>
+
+<!-- ============ 4 · לעגן ============ -->
+<section class="slide dark opener" data-ch="4">
+  <div class="n">4</div>
+  <div><h1>לעגן</h1><p class="sub">הגיעה תמונה מהשטח. בלי קואורדינטות.</p></div>
+</section>
+
+<section class="slide tight" data-ch="4" id="sMatch">
+  <h2>איפה התמונה הזאת <span class="hl">יושבת</span>?</h2>
+  <svg class="stage" id="stage" viewBox="0 0 1720 720" role="img" aria-label="משמאל תמונה מסובבת בלי מיקום, מימין התצ״א. קווים מחברים נקודות תואמות, ואז התמונה מתיישבת במקומה על התצ״א">
+    <text x="300" y="132" text-anchor="middle" direction="rtl">תמונה מהשטח</text>
+    <text x="1208" y="32" text-anchor="middle" direction="rtl">התצ״א</text>
+    <image href="img/real.jpg" x="696" y="45" width="1024" height="649" preserveAspectRatio="none"/>
+    <g id="kpT"></g>
+    <g id="ph"><image href="img/field.jpg" width="600" height="440" preserveAspectRatio="none"/><rect class="frame" width="600" height="440"/><g id="kpP"></g></g>
+    <g id="lns"></g>
+  </svg>
+  <div class="row" style="gap:1.4em">
+    <p class="cap" id="matchCap" style="flex:1"></p>
+    <button class="btn" id="blink" hidden>הבהב</button>
+  </div>
+  <span class="tag real">תוצאה אמיתית: LightGlue. את התמונה גזרנו וסובבנו מאותו תצ״א</span>
+  <i class="rv st"></i><i class="rv st"></i><i class="rv st"></i><i class="rv st"></i>
+</section>
+
+<section class="slide dark cue" data-ch="4">
+  <span class="lbl">הדגמה חיה · 4 מתוך 4</span>
+  <h2>מעגנים תמונה <span class="hl">מול תצ״א</span></h2>
+  <span class="where"><bdi>Python · LightGlue</bdi>, ואז <bdi>QGIS</bdi></span>
+  <div class="grid g3">
+    <div class="card rv"><span class="num">שימו לב</span><b>כמה קווים נשארים אחרי הסינון</b></div>
+    <div class="card rv"><span class="num">שימו לב</span><b>מה קורה עם צילום באלכסון, או מעונה אחרת</b></div>
+    <div class="card rv"><span class="num">שימו לב</span><b>ב־<bdi>ArcGIS Pro</bdi> יש לזה כפתור: <span class="en">Auto Georeference</span></b></div>
+  </div>
+</section>
+
+<!-- ============ together ============ -->
+<section class="slide" id="sKnobs">
+  <h2>בצ׳אט יש תיבת טקסט. כאן יש <span class="hl">לוח בקרה</span></h2>
+  <div class="grid" style="grid-template-columns:1fr 1.7fr;gap:1.6em;align-items:stretch">
+    <div class="chat">
+      <span class="lbl">צ׳אט</span>
+      <span class="q">כמה מבנים יש בתמונה?</span>
+      <div class="box"><span>שאלו משהו…</span><b>שלח</b></div>
+      <span style="font-size:1.15em;color:var(--muted)">כל השאר כבר נקבע בשבילכם.</span>
+    </div>
+    <div class="panel">
+      <span class="lbl">מודל שמריצים לבד: ככה השארנו אותו היום</span>
+      <div class="knob"><b>לפענח</b><div class="trk"><i id="kb1"></i></div><span><em id="kv1">רזולוציה: מלאה</em>מהר, או פרטים קטנים</span></div>
+      <div class="knob"><b>לזהות</b><div class="trk"><i id="kb2"></i></div><span><em id="kv2">ביטחון: 0.70</em>פחות זבל, או יותר ממצאים</span></div>
+      <div class="knob"><b>להשוות</b><div class="trk"><i id="kb3"></i></div><span><em id="kv3">רגישות: 3 מתוך 6</em>פחות התראות שווא, או פחות פספוסים</span></div>
+      <div class="knob"><b>לעגן</b><div class="trk"><i id="kb4" style="--p:35%"></i></div><span><em>סינון: 3 פיקסלים</em>דיוק, או יותר נקודות</span></div>
+    </div>
+  </div>
+  <p class="sub rv" style="max-width:none">ויש עוד: הנחיה קבועה, מצב חשיבה, פורמט התשובה. בצ׳אט מישהו אחר כיוון את כולם.</p>
+</section>
+
+<section class="slide tight" id="sPipe">
+  <h2>ועכשיו <span class="hl">מחברים</span></h2>
+  <div class="pipe">
+    <div class="pstep"><div class="th" style="background-image:url(img/field.jpg)"></div><b>מגיעה</b><span>תמונה חדשה מהשטח, בלי מיקום</span></div>
+    <div class="pstep rv"><div class="th" style="background-image:url(img/real.jpg)"><svg viewBox="0 0 1024 649" preserveAspectRatio="xMidYMid slice"><path d="M136.5 282.8 450.5 122.9 567.8 353.2 253.7 513.1z" fill="rgba(242,84,27,.25)" stroke="#f2541b" stroke-width="7"/></svg></div><b>לעגן</b><span>היא מוצאת את מקומה</span></div>
+    <div class="pstep rv"><div class="th" style="background-image:url(img/g1.jpg);background-size:520%;background-position:28% 51%"><svg viewBox="231.6 261.7 196.9 135.8" preserveAspectRatio="none"><ellipse cx="310" cy="335" rx="27" ry="31" fill="none" stroke="#f2541b" stroke-width="3" stroke-dasharray="7 5"/></svg></div><b>להשוות</b><span>משהו כאן לא היה בצילום הקודם</span></div>
+    <div class="pstep rv"><div class="th" style="background-image:url(img/g1.jpg);background-size:520%;background-position:28% 51%"><svg id="pipeMask" viewBox="231.6 261.7 196.9 135.8" preserveAspectRatio="none"></svg></div><b>לזהות</b><span>גבול מדויק לשינוי</span></div>
+    <div class="pstep rv"><div class="th" style="background:var(--ink);display:grid;place-items:center;padding:.8em"><span style="color:var(--paper);font-size:1.15em;padding:0;font-weight:500">״מבנה מלבני עם גג לבן, צמוד למבנה הארוך״</span></div><b>לפענח</b><span>מה זה, במילים</span></div>
+  </div>
+  <div class="alert rv"><b>שורה אחת בטבלה של הפקח</b><span>מבנה לבן חדש, צמוד למבנה הארוך</span><em>לבדיקה בשטח</em></div>
+  <p class="sub rv" style="max-width:none">אף אחד מהארבעה לא מספיק לבד.</p>
+  <span class="tag sim">התמונות: תוצאות אמיתיות. המשפט של המודל: להמחשה</span>
+</section>
+
+
+
+
+
+<!-- ============ on your own ============ -->
+<section class="slide tight" id="sMx">
+  <h2>איפה <span class="hl">מריצים</span> את זה?</h2>
+  <div class="mx" id="mx">
+    <div></div>
+    <div class="h" data-c="1">בדפדפן<small>בלי להתקין כלום</small></div>
+    <div class="h" data-c="2">על המחשב, בחינם<small>וגם לחומר שאסור להעלות</small></div>
+    <div class="h" data-c="3"><bdi>ArcGIS Pro</bdi><small>אצלכם בארגון</small></div>
+
+    <div class="v">לפענח</div>
+    <div data-c="1">כל צ׳אט שמקבל תמונה</div>
+    <div data-c="2">מודל פתוח<span class="en">LM Studio · Qwen</span></div>
+    <div data-c="3">מודל מוכן, שמתחבר למודל שפה<span class="en">Image Interrogation</span><small>דורש את ההרחבה <bdi>Image Analyst</bdi></small></div>
+
+    <div class="v">לזהות</div>
+    <div data-c="1">מעלים תמונה, כותבים מילה<span class="en">Segment Anything Playground</span></div>
+    <div data-c="2">תוסף, מילה או נקודה<span class="en">QGIS · GeoAI · SAM 3</span></div>
+    <div data-c="3">מודלים מוכנים להורדה<span class="en">SAM 3 · Text SAM</span><small>דורש <bdi>Image Analyst</bdi>, ורצוי כרטיס <bdi>NVIDIA</bdi></small></div>
+
+    <div class="v">להשוות</div>
+    <div data-c="1">צ׳אט: תיאור במילים, בלי גבולות</div>
+    <div data-c="2">אותו תוסף, בלי אימון<span class="en">QGIS · GeoAI · AnyChange</span></div>
+    <div data-c="3">פיקסלים: אשף מובנה. מודל: רק אחרי שמאמנים אחד<span class="en">Change Detection Wizard</span><small>דורש <bdi>Image Analyst</bdi></small></div>
+
+    <div class="v">לעגן</div>
+    <div data-c="1" class="no">אין</div>
+    <div data-c="2">כמה שורות קוד<span class="en">Python · LightGlue</span></div>
+    <div data-c="3">כפתור מובנה, בלי הרחבה<span class="en">Auto Georeference</span></div>
+  </div>
+</section>
+
+<section class="slide dark" id="sVote">
+  <h2>מאיפה מתחילים <span class="hl">מחר בבוקר</span>?</h2>
+  <div class="grid g4 start" id="votes">
+    <div class="card"><span class="num">01</span><b>לפענח</b><span>מעלים אריח לצ׳אט ושואלים כמה מבנים יש בו</span><small>ועוברים שורה שורה: רואים את זה בתמונה?</small></div>
+    <div class="card"><span class="num">02</span><b>לזהות</b><span>מעלים אריח ל־<span class="en" style="display:inline;font-size:.85em;color:inherit">Segment Anything Playground</span> וכותבים <span class="en" style="display:inline;font-size:.85em;color:inherit">building</span></span><small>מה הוא תפס, ומה הוא איחד?</small></div>
+    <div class="card"><span class="num">03</span><b>להשוות</b><span>שתי תצ״אות של אותו מקום לצ׳אט: מה השתנה?</span><small>ואז: מה מזה יכול להיות רק צל, או עונה?</small></div>
+    <div class="card"><span class="num">04</span><b>לעגן</b><span>תמונה אחת מהשטח, וכפתור <span class="en" style="display:inline;font-size:.85em;color:inherit">Auto Georeference</span> ב־<bdi>ArcGIS Pro</bdi></span><small>כמה נקודות הוא מצא, וכמה היא זזה?</small></div>
+  </div>
+</section>
+
+
+</main>
+<div id="ctr" aria-hidden="true"></div>
+
+<script src="data.js"></script>
+<script>
+(function(){
+  'use strict';
+  var D=window.DECK||{masks:[],structs:[],diff:{th:[],pairs:{}},cand:{},lg:{m:[],k0:[],k1:[],M:[1,0,0,0,1,0]}};
+  var doc=document, NS='http://www.w3.org/2000/svg';
+  function $(s,r){return (r||doc).querySelector(s);}
+  function $$(s,r){return [].slice.call((r||doc).querySelectorAll(s));}
+  function el(tag,attrs){var e=doc.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);return e;}
+  doc.documentElement.classList.add('js');
+  var deck=$('#deck'), slides=$$('.slide',deck), cur=0, ctr=$('#ctr');
+  var VERBS=['לפענח','לזהות','להשוות','לעגן'];
+  var ST={res:'מלאה',resP:92,thr:70,sens:2};   // where the presenter left each control; shown again on the control-panel slide
+
+  slides.forEach(function(s,i){
+    s.setAttribute('data-n',i+1);
+    var ch=+s.getAttribute('data-ch');
+    if(ch){
+      var n=doc.createElement('div'); n.className='strip'; n.setAttribute('aria-hidden','true');
+      n.innerHTML=VERBS.map(function(v,k){return '<b'+(k===ch-1?' class="on"':'')+'><i>'+(k+1)+'</i>'+v+'</b>';}).join('');
+      s.insertBefore(n,s.firstChild);
+    }
+  });
+
+  /* ---------- moving through the deck ---------- */
+  function fire(s,name){ s.dispatchEvent(new CustomEvent(name)); }
+  function nextGroup(s){
+    var h=s.querySelector('.rv:not(.on)'); if(!h) return null;
+    var g=h.getAttribute('data-g');
+    return g?$$('.rv[data-g="'+g+'"]:not(.on)',s):[h];
+  }
+  function prevGroup(s){
+    var on=s.querySelectorAll('.rv.on'); if(!on.length) return null;
+    var last=on[on.length-1], g=last.getAttribute('data-g');
+    return g?$$('.rv.on[data-g="'+g+'"]',s):[last];
+  }
+  function go(i,instant){
+    i=Math.max(0,Math.min(slides.length-1,i));
+    var reduce=instant||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+    slides[i].scrollIntoView({behavior:reduce?'auto':'smooth',inline:'start',block:'nearest'});
+  }
+  function next(){ var s=slides[cur], g=nextGroup(s); if(g){g.forEach(function(e){e.classList.add('on');}); fire(s,'step');} else go(cur+1); }
+  function prev(){ var s=slides[cur], g=prevGroup(s); if(g){g.forEach(function(e){e.classList.remove('on');}); fire(s,'step');} else go(cur-1); }
+  function setCur(i){
+    cur=i; ctr.textContent=(i+1)+' / '+slides.length;
+    try{ history.replaceState(null,'','#s'+(i+1)); }catch(e){}
+    fire(slides[i],'enter');
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('active'); setCur(slides.indexOf(e.target)); } else e.target.classList.remove('active'); });
+    },{root:deck,threshold:0.6});
+    slides.forEach(function(s){io.observe(s);});
+  }
+  var INT='[data-int],button,input,label,a';
+  deck.addEventListener('click',function(e){ if(e.button===0 && !(e.target.closest&&e.target.closest(INT))) next(); });
+  deck.addEventListener('contextmenu',function(e){ if(e.target.closest&&e.target.closest(INT)) return; e.preventDefault(); prev(); });
+  function refocus(){ setTimeout(function(){ try{ if(doc.activeElement&&doc.activeElement!==deck) doc.activeElement.blur(); deck.focus({preventScroll:true}); }catch(e){} },0); }
+  doc.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('button')) refocus(); });
+  doc.addEventListener('change',function(e){ if(e.target.matches&&e.target.matches('input[type=range]')) refocus(); });
+  doc.addEventListener('keydown',function(e){
+    var k=e.key, t=e.target;
+    if(t&&t.matches&&t.matches('input')) return;
+    if(t&&t.closest&&t.closest('button')&&(k===' '||k==='Enter')) return;
+    if(k==='ArrowLeft'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();next();}
+    else if(k==='ArrowRight'||k==='PageUp'||k==='Backspace'){e.preventDefault();prev();}
+    else if(k==='Home'){e.preventDefault();go(0);}
+    else if(k==='End'){e.preventDefault();go(slides.length-1);}
+    else if(k==='f'||k==='F'){try{if(doc.fullscreenElement)doc.exitFullscreen();else{var p=doc.documentElement.requestFullscreen();if(p&&p.catch)p.catch(function(){});}}catch(err){}}
+  });
+  function onSteps(slide,fn){ if(!slide) return; function run(){ fn($$('.st.on',slide).length); } slide.addEventListener('step',run); run(); }
+  function seg(root,fn){ if(!root) return; root.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; $$('button',root).forEach(function(x){x.classList.toggle('on',x===b);}); fn(b); }); }
+  function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,','); }
+
+  /* ---------- 1. the picture becomes a queue of "words" ---------- */
+  (function(){
+    var root=$('#reads'); if(!root) return;
+    var C=8,R=5,h='',q='',k;
+    function pos(i){ return 'background-position:'+((i%C)/(C-1)*100)+'% '+(Math.floor(i/C)/(R-1)*100)+'%'; }
+    for(k=0;k<C*R;k++) h+='<i style="'+pos(k)+'"></i>';
+    $('.patches',root).innerHTML=h;
+    for(k=0;k<13;k++) q+='<i style="'+pos(k)+'"></i>';
+    $('#qImg').innerHTML=q+'<em>+27</em>';
+    var CAP=['ככה אנחנו רואים את התצ״א.','ככה המודל מקבל אותו: חתוך לריבועים.','כל ריבוע הופך ל״מילה״. השאלה שלכם מצטרפת לסוף התור.','ומכאן, מה שראינו בבוקר: הוא משלים מילה אחרי מילה.'];
+    onSteps($('#sReads'),function(n){ root.className='reads'+(n>0?' s1':'')+(n>1?' s2':'')+(n>2?' s3':''); $('#readsCap').textContent=CAP[n]; });
+  })();
+
+  /* ---------- the model's own answer, one claim at a time ---------- */
+  (function(){
+    var s=$('#sQwen'); if(!s) return;
+    var rings=$$('.hl-r',s), claims=$$('.claim',s), svg=$('#cntFig svg'), marks=[];
+    svg.addEventListener('click',function(e){
+      var r=svg.getBoundingClientRect(), x=(e.clientX-r.left)/r.width*1024, y=(e.clientY-r.top)/r.height*649;
+      var g=el('g',{'class':'mk',transform:'translate('+x.toFixed(1)+' '+y.toFixed(1)+')'}), t=el('text',{});
+      g.appendChild(el('circle',{r:11})); t.textContent=marks.length+1; g.appendChild(t); svg.appendChild(g); marks.push(g);
+      $('#cntN').textContent=marks.length;
+    });
+    $('#cntClr').addEventListener('click',function(){ marks.forEach(function(g){svg.removeChild(g);}); marks=[]; $('#cntN').textContent=0; });
+    onSteps(s,function(n){
+      var c=n-1;                                   // step 1 is the answer itself, claims follow
+      rings.forEach(function(r,i){ r.classList.toggle('on',i<c); r.classList.toggle('cur',i===c-1); });
+      claims.forEach(function(x,i){ x.classList.toggle('cur',i===c-1); });
+    });
+  })();
+
+  /* ---------- resolution: the same picture, fewer pixels ---------- */
+  (function(){
+    var all=$('#resAll'), zoom=$('#resZoom'); if(!all||!all.getContext) return;
+    var img=new Image(), f=1, NAME={'1':'מלאה','0.5':'חצי','0.25':'רבע','0.125':'שמינית'}, POS={'1':92,'0.5':66,'0.25':38,'0.125':10};
+    function small(f){
+      var c=doc.createElement('canvas'), w=1024, h=649, src=img, t, x;
+      c.width=w; c.height=h; c.getContext('2d').drawImage(img,0,0,w,h); src=c;
+      while(w*0.5>=1024*f-0.5 && f<1){                      // halve step by step, the way a resampler averages pixels
+        w=Math.round(w/2); h=Math.round(h/2);
+        t=doc.createElement('canvas'); t.width=w; t.height=h; x=t.getContext('2d'); x.imageSmoothingEnabled=true; x.drawImage(src,0,0,w,h); src=t;
+      }
+      return src;
+    }
+    function draw(){
+      if(!img.complete||!img.naturalWidth) return;
+      var s=small(f), k=s.width/1024, a=all.getContext('2d'), z=zoom.getContext('2d');
+      a.imageSmoothingEnabled=false; a.clearRect(0,0,1024,649); a.drawImage(s,0,0,s.width,s.height,0,0,1024,649);
+      z.imageSmoothingEnabled=false; z.clearRect(0,0,960,608); z.drawImage(s,230*k,224*k,240*k,152*k,0,0,960,608);
+      var w=Math.round(1024*f), h=Math.round(649*f);
+      $('#resTok').textContent=fmt(Math.ceil(w/30)*Math.ceil(h/30));
+      $('#resPx').textContent=Math.max(1,Math.round(18*f));
+    }
+    img.onload=draw; img.src='img/real.jpg';
+    seg($('#resSeg'),function(b){ f=+b.getAttribute('data-f'); ST.res=NAME[String(f)]; ST.resP=POS[String(f)]; draw(); });
+  })();
+
+  /* ---------- tiles: what sits on a seam ---------- */
+  (function(){
+    var fig=$('#tilesFig'); if(!fig) return;
+    var svg=$('svg',fig), n=1, iso=null, W=D.W||1024, H=D.H||649;
+    function draw(){
+      while(svg.firstChild) svg.removeChild(svg.firstChild);
+      var xs=[],ys=[],i,j,cut=0;
+      for(i=1;i<n;i++){ xs.push(W*i/n); ys.push(H*i/n); }
+      (D.structs||[]).forEach(function(id){
+        var m=D.masks[id]; if(!m) return; var b=m.b;
+        var hit=xs.some(function(x){return x>b[0]+1&&x<b[2]-1;})||ys.some(function(y){return y>b[1]+1&&y<b[3]-1;});
+        if(hit){ cut++; svg.appendChild(el('path',{d:m.d,'class':'cut'})); }
+      });
+      xs.forEach(function(x){ svg.appendChild(el('line',{x1:x,y1:0,x2:x,y2:H,'class':'seam'})); });
+      ys.forEach(function(y){ svg.appendChild(el('line',{x1:0,y1:y,x2:W,y2:y,'class':'seam'})); });
+      if(iso&&n>1){
+        var w=W/n,h=H/n,x0=iso[0]*w,y0=iso[1]*h;
+        svg.appendChild(el('path',{'class':'veil',d:'M0 0H'+W+'V'+H+'H0ZM'+x0+' '+y0+'h'+w+'v'+h+'h'+(-w)+'Z'}));
+      }
+      for(j=0;j<n;j++) for(i=0;i<n;i++){
+        var r=el('rect',{x:W*i/n,y:H*j/n,width:W/n,height:H/n,'class':'cell'}); r.setAttribute('data-ij',i+','+j); svg.appendChild(r);
+      }
+      $('#tilesN').textContent=n*n; $('#tilesCut').textContent=cut;
+    }
+    svg.addEventListener('click',function(e){
+      var ij=e.target.getAttribute&&e.target.getAttribute('data-ij'); if(!ij||n===1) return;
+      var p=ij.split(',').map(Number); iso=(iso&&iso[0]===p[0]&&iso[1]===p[1])?null:p; draw();
+    });
+    seg($('#tilesSeg'),function(b){ n=+b.getAttribute('data-n'); iso=null; draw(); });
+    draw();
+  })();
+
+  /* ---------- why ask at all: a whole district overnight ---------- */
+  (function(){
+    var t=$('#tri'); if(!t) return;
+    var C=26,R=11,F=[17,45,60,98,131,150,203,236,271],h='',k;
+    for(k=0;k<C*R;k++) h+='<i style="--c:'+(k%C)+'"'+(F.indexOf(k)>-1?' class="f"':'')+'></i>';
+    t.innerHTML=h;
+    var CAP=['286 אריחים. פקח אחד.','המודל עובר על כולם בלילה, עם אותן שאלות לכל אריח.','ובבוקר מחכים לכם תשעה, עם הסבר למה.'];
+    var tm=null, cap=$('#whyCap');
+    onSteps($('#sWhy'),function(n){
+      clearTimeout(tm);
+      if(!n){ t.className='tri'; cap.textContent=CAP[0]; return; }
+      t.className='tri scan'; cap.textContent=CAP[1];
+      tm=setTimeout(function(){ t.className='tri done'; cap.textContent=CAP[2]; },1700);   // the scan runs, then the nine show up
+    });
+  })();
+
+  /* ---------- real SAM masks: click one, or show them all ---------- */
+  var order=(D.masks||[]).map(function(m,i){return i;}).sort(function(a,b){return D.masks[b].a-D.masks[a].a;});   // small shapes drawn last, so they win the click
+  (function(){
+    var fig=$('#clickFig'); if(!fig) return;
+    var svg=$('svg',fig), cnt=0, msg=$('#clickMsg'), MSG=msg.textContent;
+    order.forEach(function(i){ if(D.masks[i].s<0.8) return; svg.appendChild(el('path',{d:D.masks[i].d,'class':'m'})); });
+    function upd(){ cnt=$$('.m.sel',svg).length; $('#clickN').textContent=cnt; }
+    svg.addEventListener('click',function(e){
+      var r=svg.getBoundingClientRect(), x=(e.clientX-r.left)/r.width*1024, y=(e.clientY-r.top)/r.height*649;
+      var p=el('circle',{cx:x,cy:y,r:3,'class':'ping'}); p.style.pointerEvents='none'; svg.appendChild(p); setTimeout(function(){ if(p.parentNode) p.parentNode.removeChild(p); },800);
+      if(e.target.classList&&e.target.classList.contains('m')){ e.target.classList.toggle('sel'); msg.textContent=MSG; }
+      else msg.textContent='לנקודה הזאת לא הכנו תוצאה מראש. נסו מבנה, את הדרך, חלקה.';
+      upd();
+    });
+    $('#clickClr').addEventListener('click',function(){ $$('.m.sel',svg).forEach(function(m){m.classList.remove('sel');}); msg.textContent=MSG; upd(); });
+  })();
+  (function(){
+    var fig=$('#allFig'); if(!fig) return;
+    var svg=$('svg',fig), r=$('#allR'), COL=['#f2541b','#1d63d8','#7a3fd1','#1f8a4c','#e0a800','#00a3a3','#d81d74','#ffffff'], items=[];
+    order.forEach(function(i,k){ var p=el('path',{d:D.masks[i].d,'class':'ma',fill:COL[k%COL.length]}); svg.appendChild(p); items.push([p,D.masks[i].s]); });
+    function upd(){ var t=+r.value/100, n=0; items.forEach(function(it){ var on=it[1]>=t-1e-6; it[0].style.display=on?'':'none'; if(on) n++; }); $('#allN').textContent=n; ST.thr=+r.value; }
+    r.addEventListener('input',upd); upd();
+  })();
+
+  /* ---------- before and after ---------- */
+  (function(){
+    var fig=$('#swipeFig'); if(!fig) return;
+    var drag=false;
+    function set(x){ var r=fig.getBoundingClientRect(); var v=Math.max(0,Math.min(100,(x-r.left)/r.width*100)); fig.style.setProperty('--v',v+'%'); }
+    fig.addEventListener('pointerdown',function(e){ drag=true; try{fig.setPointerCapture(e.pointerId);}catch(x){} set(e.clientX); e.preventDefault(); });
+    fig.addEventListener('pointermove',function(e){ if(drag) set(e.clientX); });
+    ['pointerup','pointercancel'].forEach(function(n){ fig.addEventListener(n,function(){ drag=false; }); });
+    seg($('#swipeSeg'),function(b){ $('#swipeAfter').src='img/'+b.getAttribute('data-g')+'.jpg'; });
+  })();
+  (function(){
+    var r=$('#diffR'); if(!r) return;
+    var g='g1', TH=D.diff.th||[6,9,12,16,22,55], DMAX=D.diff.dmax||64, map=$('#diffMap'), base=$('#diffBase');
+    function upd(){
+      var i=TH.length-1-(+r.value), T=TH[i], p=(D.diff.pairs[g]||{pct:[]}).pct[i];           // slider right = more sensitive = lower threshold
+      $('.heat',$('#diffFig')).style.setProperty('--k',(DMAX/2/T).toFixed(3));
+      $('#diffPct').textContent=(p==null?'':(p>=10?Math.round(p):p.toFixed(1))+'%');
+      ST.sens=+r.value;
+    }
+    r.addEventListener('input',upd);
+    seg($('#diffSeg'),function(b){ g=b.getAttribute('data-g'); map.src='img/de_'+g+'.jpg'; base.src='img/'+(g==='shift'?'real':g)+'.jpg'; upd(); });
+    upd();
+  })();
+  (function(){
+    var fig=$('#candFig'); if(!fig) return;
+    var svg=$('svg',fig), r=$('#candR'), g='g1', LV=[60,45,30,24,20];                      // minimum angle between the two "fingerprints", in degrees
+    function draw(){
+      while(svg.firstChild) svg.removeChild(svg.firstChild);
+      var t=LV[+r.value], list=(D.cand[g]||[]).filter(function(c){return c.g>=t;});
+      list.forEach(function(c,k){
+        svg.appendChild(el('path',{d:c.d,'class':'cand'+(k>1?' weak':'')}));
+        var tx=el('text',{x:Math.min(990,c.b[2]+6),y:Math.max(20,c.b[1]+4),'class':'rank'}); tx.textContent=k+1; svg.appendChild(tx);
+      });
+      $('#candN').textContent=list.length;
+    }
+    r.addEventListener('input',draw);
+    seg($('#candSeg'),function(b){ g=b.getAttribute('data-g'); $('#candBase').src='img/'+g+'.jpg'; draw(); });
+    draw();
+  })();
+
+  /* ---------- matching: real LightGlue matches, then the photo drops into place ---------- */
+  (function(){
+    var st=$('#stage'); if(!st) return;
+    var L=D.lg, X0=696, Y0=45, PY=140, ph=$('#ph'), M=L.M;
+    var START='matrix(1,0,0,1,0,'+PY+')', END='matrix('+[M[0],M[3],M[1],M[4],M[2]+X0,M[5]+Y0].join(',')+')';
+    var kp=$('#kpP'), kt=$('#kpT'), ln=$('#lns'), good=0;
+    (L.k0||[]).forEach(function(p){ kp.appendChild(el('circle',{cx:p[0],cy:p[1],r:3.2,'class':'kp'})); });
+    (L.k1||[]).forEach(function(p){ kt.appendChild(el('circle',{cx:p[0]+X0,cy:p[1]+Y0,r:3.2,'class':'kp'})); });
+    (L.m||[]).forEach(function(m){ if(m[5]) good++; ln.appendChild(el('line',{x1:m[0],y1:m[1]+PY,x2:m[2]+X0,y2:m[3]+Y0,'class':'ln'+(m[5]?'':' bad')})); });
+    var tot=(L.m||[]).length, CAP=[
+      'מימין התצ״א. משמאל תמונה שהגיעה בלי מיקום. מי מזהה איפה היא?',
+      'המודל מסמן נקודות בולטות: '+fmt(L.n0)+' בתמונה, '+fmt(L.n1)+' בתצ״א.',
+      'ומחפש זוגות: אותה פינה, בשתי התמונות. '+tot+' התאמות.',
+      (tot-good)+' התאמות לא מסתדרות עם כל השאר. הן נזרקות.',
+      'מ־'+good+' הזוגות שנשארו מחשבים הזזה, סיבוב וקנה מידה. הסטייה: '+(L.err<0.75?'חצי פיקסל':L.err+' פיקסלים')+'.'];
+    ph.style.transform=START;
+    onSteps($('#sMatch'),function(n){
+      st.setAttribute('class','stage'+(n>0?' k1':'')+(n>1?' k2':'')+(n>2?' k3':'')+(n>3?' k4':''));
+      ph.style.transform=n>3?END:START;
+      $('#matchCap').textContent=CAP[n]; $('#blink').hidden=n<4;
+    });
+    $('#blink').addEventListener('click',function(){ st.classList.toggle('blink'); });
+  })();
+
+  /* ---------- control panel: shows where each control was left ---------- */
+  (function(){
+    var s=$('#sKnobs'); if(!s) return;
+    s.addEventListener('enter',function(){
+      $('#kv1').textContent='רזולוציה: '+ST.res; $('#kb1').style.setProperty('--p',ST.resP+'%');
+      $('#kv2').textContent='ביטחון: '+(ST.thr/100).toFixed(2); $('#kb2').style.setProperty('--p',((ST.thr-62)/34*80+10)+'%');
+      $('#kv3').textContent='רגישות: '+(ST.sens+1)+' מתוך 6'; $('#kb3').style.setProperty('--p',(ST.sens/5*80+10)+'%');
+    });
+  })();
+  (function(){ var p=$('#pipeMask'), c=(D.cand.g1||[])[0]; if(p&&c) p.appendChild(el('path',{d:c.d,fill:'rgba(242,84,27,.35)',stroke:'#f2541b','stroke-width':3})); })();
+
+  /* ---------- exercise timers ---------- */
+  $$('.timer').forEach(function(t){
+    var total=(+t.getAttribute('data-min'))*60, left=total, id=null, out=$('b',t), go=$('.go',t);
+    function show(){ var m=Math.floor(left/60), s=left%60; out.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s; t.classList.toggle('end',left===0); }
+    function stop(){ clearInterval(id); id=null; go.textContent='המשך'; }
+    go.addEventListener('click',function(){
+      if(id){ stop(); return; }
+      if(left===0) left=total;
+      go.textContent='עצור'; id=setInterval(function(){ left=Math.max(0,left-1); show(); if(left===0){ stop(); go.textContent='התחל'; } },1000);
+    });
+    $('.rs',t).addEventListener('click',function(){ clearInterval(id); id=null; left=total; go.textContent='התחל'; show(); });
+    show();
+  });
+
+  /* ---------- where to run, and the show of hands ---------- */
+  (function(){ var mx=$('#mx'); if(!mx) return; mx.addEventListener('click',function(e){ var h=e.target.closest('.h'); if(!h) return; e.stopPropagation(); var c='c'+h.getAttribute('data-c'); mx.className='mx'+(mx.classList.contains(c)?'':' '+c); }); })();
+  (function(){
+    var rows=$$('#votes .vote'), n=rows.map(function(){return 0;});
+    function upd(){ var mx=Math.max.apply(null,n.concat([6])); rows.forEach(function(r,i){ $('em',r).textContent=n[i]; $('.bar i',r).style.setProperty('--w',(n[i]/mx*100)+'%'); }); }
+    rows.forEach(function(r,i){
+      $('.bar',r).addEventListener('click',function(){ n[i]++; upd(); });
+      $('button',r).addEventListener('click',function(){ n[i]=Math.max(0,n[i]-1); upd(); });
+    });
+  })();
+
+  /* ---------- start ---------- */
+  var m=/^#s(\d+)$/.exec(location.hash||'');
+  if(m) go(+m[1]-1,true); else setCur(0);
+  deck.focus({preventScroll:true});
+})();
+</script>
+</body>
+</html>

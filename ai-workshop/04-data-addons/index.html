@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>דאטה ואוטומציות: תוספות</title>
+<meta name="claude:search" content="מצגת שקפים בעברית עם שלוש יחידות המשך לסשן דאטה ואוטומציות: לדבר עם הדאטה בשפה חופשית, סקרייפינג בסיסי מדף אינטרנט לטבלה, ומסמכים, מיילים ופלטפורמות אוטומציה כמו Power Automate, Make, n8n ו־Zapier. מתפריט הפתיחה קופצים לכל יחידה, ולכל יחידה יש הדגמה ותרגיל עם טיימר. נייר בהיר וירוק כהה, עם כתום וסגול.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&family=Karantina:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Same visual language as the day's decks. This block's colour is the route's purple; survey orange still marks the one thing to look at.
+     Layout: one idea per slide, big display type, lots of air. */
+  --paper:#eef1ea; --ink:#12302a; --muted:#586b65; --line:#c6cfc5; --card:#fbfcf9;
+  --survey:#f2541b; --survey-on-dark:#ff8a57; --mutedd:#b7c6bf; --block:#7a3fd1; --block-on-dark:#bba4f6;
+  --display:"Karantina","Heebo","Arial Hebrew",Arial,sans-serif;
+  --body:"Heebo","Segoe UI","Arial Hebrew",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);overflow:hidden;cursor:default}
+button{font:inherit;color:inherit}
+.deck{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;outline:none}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;overflow:hidden;
+  font-size:max(9px,min(1.42vw,2.5vh));padding:3.2em 4.6em;display:flex;flex-direction:column;justify-content:center;gap:1.4em}
+.slide.tight{padding:3em 3.6em 1.9em;gap:1em}
+.slide.dark{background:var(--ink);color:var(--paper)}
+h1,h2{font-family:var(--display);font-weight:700;line-height:.95;text-wrap:balance}
+h1{font-size:8em} h2{font-size:4.6em}
+.tight h2{font-size:3.7em}
+.sub{font-size:1.45em;color:var(--muted);max-width:36em;line-height:1.45}
+.dark .sub{color:var(--mutedd)}
+.hl{color:var(--survey)} .dark .hl{color:var(--survey-on-dark)}
+.grid{display:grid;gap:1em}
+.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border:1px solid var(--line);padding:1.2em 1.3em;min-width:0}
+.card b{display:block;font-size:1.4em;font-weight:700;margin-bottom:.25em;line-height:1.2}
+.card span{color:var(--muted);font-size:1.12em;line-height:1.4;display:block}
+.dark .card{background:transparent;border-color:#3d5a53}
+.dark .card span{color:var(--mutedd)}
+.num{font-family:var(--mono);color:var(--survey)!important;font-size:.9em!important;margin-bottom:.6em;display:block}
+.dark .num{color:var(--survey-on-dark)!important}
+.en,.c{font-family:var(--mono);font-weight:500;direction:ltr;unicode-bidi:isolate;display:inline-block;font-size:.88em}
+.lbl{font-size:.9em;font-weight:700;color:var(--muted);display:block}
+.dark .lbl{color:var(--survey-on-dark)}
+.cols{display:flex;gap:2.6em;align-items:center}
+.cols>*{flex:1;min-width:0}
+.cap{font-size:1.5em;font-weight:700;line-height:1.3}
+.cap::before{content:"";display:inline-block;width:.5em;height:.5em;background:var(--survey);margin-inline-end:.6em;transform:translateY(-.1em)}
+.foot{font-size:1.05em;color:var(--muted);border-top:1px solid var(--line);padding-top:.7em}
+.dark .foot{color:var(--mutedd);border-color:#3d5a53}
+.foot .en{color:var(--block)} .dark .foot .en{color:var(--block-on-dark)}
+.btn{font-weight:700;padding:.35em 1em;border:.12em solid var(--ink);background:var(--card);cursor:pointer;align-self:flex-start}
+.dark .btn{background:transparent;border-color:var(--paper);color:var(--paper)}
+button:focus-visible{outline:.2em solid var(--survey);outline-offset:.15em}
+
+/* reveal: click, space or left arrow shows the next .rv before moving on */
+.js .rv{opacity:0;transform:translateY(.4em);transition:opacity .35s,transform .35s}
+.js .rv.on{opacity:1;transform:none}
+
+#ctr{position:fixed;bottom:.7em;left:1em;font:500 12px var(--mono);color:var(--muted);opacity:.55;direction:ltr;pointer-events:none;z-index:5}
+
+/* chapter strip, written by the script on every slide that has data-ch */
+.strip{position:absolute;top:1.25em;inset-inline-start:3.6em;display:flex;gap:1.5em;font-size:.95em;font-weight:500;color:var(--muted)}
+.strip b{font-weight:500;opacity:.6;display:flex;gap:.4em;align-items:baseline}
+.strip b i{font-style:normal;font-family:var(--mono);font-size:.85em}
+.strip b.on{opacity:1;font-weight:800;color:var(--survey)}
+.dark .strip{color:var(--mutedd)} .dark .strip b.on{color:var(--survey-on-dark)}
+
+/* cover */
+.cover h1{font-size:10em}
+.cover .rule{width:6em;height:.35em;background:var(--block)}
+.cover .sub{font-size:2em;color:var(--ink);max-width:24em}
+.verbs{display:flex;gap:1.1em;font-family:var(--display);font-size:3.4em;line-height:1;color:var(--block)}
+.verbs span+span::before{content:"·";margin-inline-end:.32em;color:var(--line)}
+
+/* chapter opener and live-demo cue */
+.opener{flex-direction:row;align-items:center;justify-content:flex-start;gap:3em}
+.opener .n{font-family:var(--display);font-size:26em;line-height:.72;color:var(--survey-on-dark);flex:none}
+.opener h1{font-size:11em}
+.opener .sub{font-size:1.9em;color:var(--paper);margin-top:.5em}
+.cue .where{align-self:flex-start;font-weight:700;font-size:1.15em;background:var(--block);color:#fff;padding:.3em 1em}
+.cue .card b{font-size:1.5em;margin:0}
+
+/* icons */
+.ico{width:4em;height:4em;border-radius:50%;background:var(--ink);display:grid;place-items:center;flex:none}
+.ico svg{width:58%;height:58%;fill:none;stroke:var(--paper);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+
+/* code */
+.code{background:#0b211d;color:#dfe6dc;font-family:var(--mono);direction:ltr;text-align:left;padding:.6em 0;font-size:1em;line-height:1.5;white-space:pre;overflow:hidden}
+.code .ln{padding:.3em 1.2em;border-left:.35em solid transparent}
+.code .k{color:#8fb8ff} .code .s{color:var(--survey-on-dark)} .code .m{color:#7f968e}
+.code mark{background:rgba(255,138,87,.22);color:#ffd9c7;padding:0 .2em}
+
+/* a prompt to copy */
+.prompt{background:#0b211d;color:var(--paper);padding:1.1em 1.3em;border-inline-start:.4em solid var(--survey);min-width:0}
+.prompt .ph{display:flex;justify-content:space-between;align-items:center;gap:1em;margin-bottom:.5em}
+.prompt .lbl{color:var(--survey-on-dark)}
+.prompt p{font-size:1.3em;line-height:1.5;font-weight:500}
+.prompt p+p{margin-top:.6em}
+.slot{color:var(--survey-on-dark);border-bottom:.1em dashed var(--survey-on-dark)}
+.copy{font-weight:700;font-size:.85em;background:transparent;color:var(--paper);border:1px solid var(--mutedd);padding:.2em .9em;cursor:pointer;flex:none}
+.copy.ok{background:var(--survey);border-color:var(--survey)}
+
+/* exercise: steps beside a timer */
+.ex{display:grid;grid-template-columns:1fr 15em;gap:2.4em;align-items:center}
+.steps{display:flex;flex-direction:column;gap:.7em}
+.stp{display:flex;gap:1em;align-items:baseline;font-size:1.45em;line-height:1.35}
+.stp>i{font-style:normal;font-family:var(--mono);color:var(--survey-on-dark);font-size:.75em;flex:none}
+.stp .p{background:#0b211d;border-inline-start:.3em solid var(--survey);padding:.45em .8em;font-weight:500;display:block}
+.stp .p+.p,.stp span+.p{margin-top:.35em}
+.timer{border:1px solid #3d5a53;padding:1.2em;display:flex;flex-direction:column;gap:.8em;align-items:center}
+.timer b{font-family:var(--display);font-size:7em;line-height:.9;direction:ltr;font-variant-numeric:tabular-nums}
+.timer.end b{color:var(--survey-on-dark)}
+.timer .btns{display:flex;gap:.5em}
+
+/* show of hands */
+.votes{display:flex;flex-direction:column;gap:.7em}
+.vote{display:grid;grid-template-columns:11em 1fr 3em 2.4em;gap:1em;align-items:center}
+.vote>b{font-family:var(--display);font-size:3.2em;line-height:1}
+.vote .bar{height:2.6em;background:#24443d;cursor:pointer;position:relative}
+.vote .bar i{position:absolute;inset-block:0;inset-inline-start:0;width:var(--w,0%);background:var(--survey-on-dark);transition:width .25s}
+.vote em{font-style:normal;font-family:var(--display);font-size:3.2em;line-height:1;text-align:center}
+.vote .btn{border-color:#3d5a53;color:var(--mutedd);padding:.1em 0;width:2.2em;text-align:center}
+
+@media (max-width:760px){
+  /* phone: one column, and a slide that is taller than the screen scrolls instead of clipping */
+  .slide,.slide.tight{padding:3.4em 1.6em 2.4em;font-size:max(9px,min(3vw,2.3vh));overflow-y:auto;justify-content:flex-start}
+  .slide::before,.slide::after{content:"";margin-block:auto}
+  h1{font-size:6em} h2,.tight h2{font-size:3.6em}
+  .cover h1{font-size:7.4em}
+  .g4{grid-template-columns:repeat(2,1fr)} .g3,.g2,.ex{grid-template-columns:1fr}
+  .cols,.opener{flex-direction:column;align-items:stretch}
+  .opener .n{font-size:12em}.opener h1{font-size:7em}
+  .strip{inset-inline-start:1.6em;gap:.9em}
+  .verbs{flex-wrap:wrap;font-size:2.6em;gap:.6em}
+  .vote{grid-template-columns:7em 1fr 2.4em 2.2em;gap:.6em} .vote>b,.vote em{font-size:2.4em}
+  .code{font-size:.82em;overflow-x:auto}
+  .timer b{font-size:5em}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="deck" id="deck" tabindex="0" data-verbs="לשאול|לאסוף|לחבר" aria-label="מצגת. לחיצה, רווח או חץ שמאלה מתקדמים. חץ ימינה חוזר.">
+
+<!-- cover -->
+<section class="slide cover">
+  <div class="rule"></div>
+  <span class="lbl" style="font-size:1.3em">דאטה ואוטומציות · המשך</span>
+  <h1>תוספות</h1>
+</section>
+
+<!-- menu: the presenter picks by the time that is left -->
+<style>
+.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2em}
+.menu button{display:flex;flex-direction:column;align-items:flex-start;gap:.4em;background:var(--card);border:.15em solid var(--ink);padding:1.3em 1.4em 1.2em;cursor:pointer;text-align:start;min-width:0;box-shadow:.4em .4em 0 rgba(18,48,42,.12)}
+.menu button:hover{background:#fff}
+.menu i{font-style:normal;font-family:var(--display);font-size:6em;line-height:.8;color:var(--survey)}
+.menu b{font-family:var(--display);font-size:4.4em;line-height:.95}
+.menu span{font-size:1.2em;color:var(--muted);line-height:1.35;min-height:2.7em}
+.menu small{font-family:var(--mono);font-size:.95em;color:var(--block);font-weight:500;margin-top:.4em}
+</style>
+<section class="slide" id="menu">
+  <h2>מה <span class="hl">פותחים</span> עכשיו?</h2>
+  <div class="menu">
+    <button type="button" data-go="u1"><i>1</i><b>לשאול</b><span>לדבר עם הדאטה בעברית, ולקבל מספר, טבלה או גרף</span></button>
+    <button type="button" data-go="u2"><i>2</i><b>לאסוף</b><span>סקרייפינג בסיסי: מדף אינטרנט לטבלה</span></button>
+    <button type="button" data-go="u3"><i>3</i><b>לחבר</b><span>מסמכים, מיילים ופלטפורמות אוטומציה</span></button>
+  </div>
+  <p class="sub">לחיצה על יחידה קופצת אליה. התרגול עצמו בדף המשימות של חלק ב׳, ובסוף כל יחידה יש כפתור חזרה לכאן.</p>
+</section>
+
+<!-- ============ 1 · לשאול ============ -->
+<section class="slide dark opener" data-ch="1" id="u1">
+  <div class="n">1</div>
+  <div><h1>לשאול</h1><p class="sub">שואלים את הטבלה בעברית. מקבלים מספר, טבלה או גרף.</p></div>
+</section>
+
+<style>
+/* four boxes in a row; the steps under them appear on the click */
+.row{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6em;position:relative}
+.row::before{content:"";position:absolute;top:3.2em;inset-inline:8%;border-top:.15em dashed var(--muted);opacity:.6}
+.part{position:relative;z-index:1;display:flex;flex-direction:column;gap:.6em;min-width:0}
+.part .box{background:var(--ink);border:.15em solid var(--ink);padding:.8em 1em;min-height:6.4em;display:flex;flex-direction:column;justify-content:center}
+.part .box b{font-family:var(--display);font-size:2.8em;line-height:1;color:var(--paper)}
+.part .box span{color:var(--mutedd);font-size:1em}
+.part .step{display:flex;gap:.5em;align-items:baseline;font-size:1.3em;line-height:1.35;font-weight:500}
+.part .step i{font-style:normal;font-family:var(--mono);background:var(--survey);color:#fff;font-size:.8em;padding:.05em .45em;flex:none}
+.arch{display:flex;flex-direction:column;gap:1.4em}
+.js .quiz.rv{opacity:1;transform:none}
+.quiz .step,.quiz .cap{transition:opacity .35s}
+.js .quiz:not(.on) .step,.js .quiz:not(.on) .cap{opacity:0}
+</style>
+<section class="slide" data-ch="1">
+  <h2>מה קורה כששואלים <span class="hl">שאלה על קובץ</span>?</h2>
+  <div class="arch quiz rv">
+    <div class="row">
+      <div class="part"><div class="box"><b>שאלה</b><span>בעברית רגילה</span></div><div class="step"><i>1</i>״כמה תיקים פתוחים יש בכל רשות?״</div></div>
+      <div class="part"><div class="box"><b>קוד</b><span>המודל כותב</span></div><div class="step"><i>2</i>סקריפט קטן או שאילתה, לפי השאלה</div></div>
+      <div class="part"><div class="box"><b>הרצה</b><span>על הקובץ שהעליתם</span></div><div class="step"><i>3</i>הקוד עובר על כל השורות</div></div>
+      <div class="part"><div class="box"><b>תשובה</b><span>מספר, טבלה או גרף</span></div><div class="step"><i>4</i>ואפשר לשאול שאלת המשך</div></div>
+    </div>
+    <p class="cap">המודל לא מנחש את המספר. הוא כותב סקריפט ומריץ אותו, כמו שעשיתם קודם.</p>
+  </div>
+</section>
+
+<style>
+.q2s{display:grid;grid-template-columns:.85fr auto 1.7fr auto .85fr;gap:1em;align-items:center}
+.q2s .code{font-size:.95em}
+.q2s>.ar{font-size:2em;color:var(--survey);font-weight:700}
+.q2s>div{display:flex;flex-direction:column;gap:.4em;min-width:0}
+.qbox{background:var(--card);border:.15em solid var(--ink);padding:1em 1.2em}
+.qbox p{font-size:1.55em;font-weight:500;line-height:1.35}
+.tbl{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);font-size:1.15em}
+.tbl th,.tbl td{text-align:start;padding:.4em .8em;border-bottom:1px solid var(--line)}
+.tbl th{background:#e4eae1;font-size:.85em;font-family:var(--mono);font-weight:500}
+.tbl td:last-child,.tbl th:last-child{text-align:end;font-variant-numeric:tabular-nums}
+.sample{font-size:.8em;color:var(--muted);font-weight:700;border:1px dashed var(--muted);padding:.05em .6em;align-self:flex-start}
+.expr{display:flex;gap:1em;align-items:center;flex-wrap:wrap}
+.expr .code{padding:.5em 1.1em;font-size:1.1em}
+</style>
+<section class="slide tight" data-ch="1">
+  <h2>אותה שאלה, <span class="hl">בשפה של הטבלה</span></h2>
+  <div class="q2s">
+    <div><span class="lbl">שואלים</span><div class="qbox"><p>כמה תיקים פתוחים יש בכל רשות?</p></div></div>
+    <span class="ar rv" data-g="q">←</span>
+    <div class="rv" data-g="q"><span class="lbl">המודל כותב שאילתה</span>
+<div class="code"><div class="ln"><span class="k">SELECT</span> rashut, <span class="k">COUNT</span>(*) <span class="k">AS</span> open_cases
+<span class="k">FROM</span> findings
+<span class="k">WHERE</span> status = <span class="s">'<bdi>פתוח</bdi>'</span>
+<span class="k">GROUP BY</span> rashut
+<span class="k">ORDER BY</span> open_cases <span class="k">DESC</span></div></div></div>
+    <span class="ar rv" data-g="r">←</span>
+    <div class="rv" data-g="r"><span class="lbl">ומקבלים</span>
+      <table class="tbl"><thead><tr><th>rashut</th><th>open_cases</th></tr></thead>
+      <tbody><tr><td>נווה תמר</td><td>41</td></tr><tr><td>גבעת אלון</td><td>27</td></tr><tr><td>מעלה שקד</td><td>19</td></tr><tr><td>כפר ערבה</td><td>8</td></tr></tbody></table>
+      <span class="sample">נתוני דוגמה, בדויים</span>
+    </div>
+  </div>
+  <div class="expr rv" data-g="e"><span class="lbl">ואותו רעיון בתוך התוכנה שלכם, ב־<span class="en">Select By Attributes</span></span>
+<div class="code">status = <span class="s">'<bdi>פתוח</bdi>'</span> <span class="k">AND</span> rashut = <span class="s">'<bdi>נווה תמר</bdi>'</span></div></div>
+  <p class="cap rv" data-g="e">מתארים את השדות, מקבלים ביטוי, מריצים אצלכם. שום נתון לא יצא מהמחשב.</p>
+</section>
+
+<style>
+.card span.tag{display:inline-flex;align-items:center;gap:.45em;font-size:.9em;font-weight:700;padding:.2em .7em;border:1px solid currentColor;align-self:flex-start;line-height:1.5;margin-top:auto}
+.card span.tag::before{content:"";width:.55em;height:.55em;border-radius:50%;background:currentColor;flex:none}
+.card span.tag.out{color:var(--survey)} .card span.tag.in{color:var(--block)} .card span.tag.org{color:var(--muted)}
+.ask .card{display:flex;flex-direction:column;gap:.3em}
+.ask .card .en{color:var(--block);margin:.2em 0 .9em;font-size:.95em;display:block;text-align:right}
+.ask .card>span:not(.num):not(.tag):not(.en){margin-bottom:.9em}
+</style>
+<section class="slide ask" data-ch="1">
+  <h2>שלוש דרכים <span class="hl">לשאול</span></h2>
+  <div class="grid g3">
+    <div class="card"><span class="num">01</span><b>מעלים קובץ לצ׳אט</b><span>הכי מהיר. מתאים לקובץ <bdi>CSV</bdi> או <bdi>Excel</bdi> שמותר להוציא מהארגון.</span><span class="tag out">הקובץ עולה לענן</span></div>
+    <div class="card"><span class="num">02</span><b>מבקשים רק את הביטוי</b><span>מתארים את השדות, מקבלים שאילתה או נוסחה, ומריצים בתוכנה שלכם.</span><span class="en">Select By Attributes · Field Calculator · Excel</span><span class="tag in">הנתונים לא זזים</span></div>
+    <div class="card"><span class="num">03</span><b>עוזר בתוך התוכנה</b><span>העוזר של <bdi>ArcGIS Pro</bdi>, בגרסת בטא, כותב שאילתות וקוד <bdi>ArcPy</bdi> מתוך הפרויקט.</span><span class="tag org">לפי מה שהארגון אישר</span></div>
+  </div>
+  <p class="sub">השאלה הראשונה היא לא איזה כלי, אלא איזה מידע מותר להוציא.</p>
+</section>
+
+<section class="slide dark" data-ch="1">
+  <h2>איך יודעים <span class="hl">שהתשובה נכונה</span>?</h2>
+  <div class="grid g3">
+    <div class="card"><span class="num">01</span><b>מבקשים את הקוד</b><span>״הראה לי את הקוד שהרצת״. אין קוד? אז זה ניחוש.</span></div>
+    <div class="card"><span class="num">02</span><b>בודקים מספר אחד ביד</b><span>מסננים רשות אחת באקסל, וסופרים.</span></div>
+    <div class="card"><span class="num">03</span><b>שואלים אחרת</b><span>אותה שאלה בניסוח שונה. יצאה אותה תשובה?</span></div>
+  </div>
+  <p class="sub">מספר בלי קוד מאחוריו הוא לא מספר.</p>
+</section>
+
+<section class="slide dark cue" data-ch="1">
+  <span class="lbl">הדגמה חיה</span>
+  <h2>שואלים את <span class="hl">טבלת הממצאים</span></h2>
+  <span class="where">צ׳אט שמריץ קוד · <bdi>findings.csv</bdi></span>
+  <div class="grid g3">
+    <div class="card rv"><span class="num">שימו לב</span><b>מתי הוא כותב קוד, ומתי הוא רק מדבר</b></div>
+    <div class="card rv"><span class="num">שימו לב</span><b>מה קורה כשהשאלה לא חד־משמעית</b></div>
+    <div class="card rv"><span class="num">שימו לב</span><b>מה הוא עושה עם ערכים חסרים</b></div>
+  </div>
+</section>
+
+<style>
+.side2{display:flex;flex-direction:column;gap:.9em;align-items:stretch}
+.lv3 .stp{font-size:1.7em;gap:1.2em}
+.lv3 .stp>i{font-size:.6em;min-width:5.2em;font-weight:500}
+.side2 .btn{align-self:stretch;text-align:center}
+</style>
+<section class="slide dark" data-ch="1">
+  <span class="lbl">תרגול · דף המשימות, חלק ב׳</span>
+  <h2>משימה 1: <span class="hl">לשאול את הדאטה</span></h2>
+  <div class="ex">
+    <div class="steps lv3"><div class="stp"><i>רמה 1</i><span>שואלים את <span class="c">findings.csv</span>, ומבקשים את הקוד</span></div><div class="stp"><i>רמה 2</i><span>אותה שאלה, על הטבלה כמו שהוקלדה באמת</span></div><div class="stp"><i>רמה 3</i><span>בלי להעלות קובץ: ביטוי, נוסחה או שאילתה</span></div></div>
+    <div class="side2"><div class="timer" data-min="8"><b>08:00</b><div class="btns"><button class="btn go" type="button">התחל</button><button class="btn rs" type="button">אפס</button></div></div><button class="btn" type="button" data-go="menu">חזרה לתפריט</button></div>
+  </div>
+</section>
+
+<!-- ============ 2 · לאסוף ============ -->
+<section class="slide dark opener" data-ch="2" id="u2">
+  <div class="n">2</div>
+  <div><h1>לאסוף</h1><p class="sub">הנתון כבר מפורסם ברשת. רק לא בפורמט שנוח לכם.</p></div>
+</section>
+
+<style>
+.doors .card{display:flex;flex-direction:column;gap:.3em}
+.doors .card b{font-family:var(--display);font-size:2.8em;line-height:1}
+.doors .card .en{color:var(--block);margin-top:auto;padding-top:.9em;font-size:.9em;display:block;text-align:right}
+.doors .last{border:.15em solid var(--survey)}
+</style>
+<section class="slide doors" data-ch="2">
+  <div class="grid g3">
+    <div class="card"><b>יש קובץ להורדה?</b><span><bdi>CSV</bdi>, <bdi>Excel</bdi> או <bdi>Shapefile</bdi>. מורידים, וסיימנו.</span><span class="en">data.gov.il</span></div>
+    <div class="card"><b>יש API?</b><span>כתובת שמחזירה את הנתונים מסודרים, בלי הדף שמסביב.</span><span class="en">data.gov.il/api/3/action/<wbr>datastore_search</span></div>
+    <div class="card last"><b>רק דף אינטרנט?</b><span>כאן מתחיל הסקרייפינג: סקריפט שקורא את הדף במקומכם.</span></div>
+  </div>
+  <p class="cap">סקרייפינג הוא הדלת האחרונה. הוא נשבר בכל פעם שהאתר משתנה.</p>
+</section>
+
+<section class="slide" data-ch="2">
+  <div class="arch quiz rv">
+    <div class="row">
+      <div class="part"><div class="box"><b>בקשה</b><span class="en">requests</span></div><div class="step"><i>1</i>הסקריפט מבקש את הדף, כמו דפדפן</div></div>
+      <div class="part"><div class="box"><b>טקסט</b><span class="en">HTML</span></div><div class="step"><i>2</i>ומקבל את הקוד שמאחורי הדף</div></div>
+      <div class="part"><div class="box"><b>חילוץ</b><span class="en">BeautifulSoup · pandas</span></div><div class="step"><i>3</i>מוצא את הטבלה בין התגיות</div></div>
+      <div class="part"><div class="box"><b>שמירה</b><span class="en">CSV</span></div><div class="step"><i>4</i>שורות ועמודות, מוכנות לאקסל</div></div>
+    </div>
+    <p class="cap">זוכרים? קוד הוא רק טקסט. סקרייפינג קורא את הטקסט הזה במקומכם.</p>
+  </div>
+</section>
+
+<style>
+.browser{border:.15em solid var(--ink);background:#fff}
+.browser .bar{background:#dfe6dc;padding:.4em .8em;font-family:var(--mono);direction:ltr;text-align:left;font-size:.8em;color:var(--muted)}
+.browser .page{padding:1em 1.2em 1.2em;display:flex;flex-direction:column;gap:.6em}
+.browser .page h3{font-size:1.5em;font-weight:800}
+.html-cols{align-items:flex-start}
+.html-cols .code{font-size:.95em}
+.ptbl{font-size:.74em}.ptbl th{font-family:var(--body)!important;font-weight:700!important;font-size:.9em}.ptbl td,.ptbl th{padding:.35em .5em!important;text-align:start!important;white-space:nowrap}
+.html-cols .stack{display:flex;flex-direction:column;gap:.4em}
+</style>
+<section class="slide tight" data-ch="2">
+  <h2>מהדף <span class="hl">לטבלה</span></h2>
+  <div class="cols html-cols">
+    <div class="stack" style="flex:1.2"><span class="lbl">מה שאתם רואים בדפדפן</span>
+      <div class="browser"><div class="bar">localhost:8000/permits_1.html</div>
+        <div class="page"><h3>בקשות להיתר בנייה</h3>
+          <table class="tbl ptbl"><thead><tr><th>מספר היתר</th><th>כתובת</th><th>סוג הבקשה</th><th>תאריך הגשה</th><th>סטטוס</th></tr></thead>
+          <tbody><tr><td>2026-118</td><td>הזית 4, נווה תמר</td><td>תוספת בנייה</td><td>02/09/2026</td><td>בבדיקה</td></tr><tr><td>2026-119</td><td>הדקל 12, נווה תמר</td><td>בנייה חדשה</td><td>03/09/2026</td><td>אושר</td></tr><tr><td>2026-120</td><td>האלה 7, גבעת אלון</td><td>תוספת בנייה</td><td>03/09/2026</td><td>בבדיקה</td></tr></tbody></table>
+          <span class="sample">דף תרגול, בדוי</span>
+        </div>
+      </div>
+    </div>
+    <div class="stack rv" style="flex:1"><span class="lbl">מה שהסקריפט מקבל</span>
+<div class="code"><div class="ln"><span class="k">&lt;table&gt;</span>
+  <span class="k">&lt;tr&gt;</span>
+    <span class="k">&lt;td&gt;</span>2026-118<span class="k">&lt;/td&gt;</span>
+    <span class="k">&lt;td&gt;</span><bdi>הזית 4, נווה תמר</bdi><span class="k">&lt;/td&gt;</span>
+    <span class="k">&lt;td&gt;</span><bdi>תוספת בנייה</bdi><span class="k">&lt;/td&gt;</span>
+    <span class="k">&lt;td&gt;</span>02/09/2026<span class="k">&lt;/td&gt;</span>
+    <span class="k">&lt;td&gt;</span><bdi>בבדיקה</bdi><span class="k">&lt;/td&gt;</span>
+  <span class="k">&lt;/tr&gt;</span>
+  <span class="k">&lt;tr&gt;</span>
+    <span class="k">&lt;td&gt;</span>2026-119<span class="k">&lt;/td&gt;</span>
+    <span class="m">...</span>
+<span class="k">&lt;/table&gt;</span></div></div>
+    </div>
+  </div>
+  <p class="cap rv">כל <span class="en">&lt;tr&gt;</span> היא שורה, כל <span class="en">&lt;td&gt;</span> הוא תא. את הכלל הזה הסקריפט מחפש.</p>
+</section>
+
+<section class="slide dark" data-ch="2">
+  <h2>ארבעה <span class="hl">כללי דרך</span></h2>
+  <div class="grid g4">
+    <div class="card"><span class="num">01</span><b>מותר?</b><span>קוראים את תנאי השימוש של האתר, ואת הקובץ <bdi>robots.txt</bdi>.</span></div>
+    <div class="card"><span class="num">02</span><b>לאט</b><span>בקשה אחת בכל כמה שניות. לא מפילים אתר של מישהו אחר.</span></div>
+    <div class="card"><span class="num">03</span><b>בלי מידע אישי</b><span>גם אם הוא גלוי בדף. שמות, טלפונים ותעודות זהות נשארים בחוץ.</span></div>
+    <div class="card"><span class="num">04</span><b>זה יישבר</b><span>האתר ישתנה, והסקריפט יפסיק לעבוד. בודקים את התוצאה בכל הרצה.</span></div>
+  </div>
+</section>
+
+<section class="slide dark cue" data-ch="2">
+  <span class="lbl">הדגמה חיה</span>
+  <h2>מדף אינטרנט <span class="hl">לטבלה</span></h2>
+  <span class="where"><bdi>Python</bdi> · <bdi>localhost:8000</bdi></span>
+  <div class="grid g3">
+    <div class="card rv"><span class="num">שימו לב</span><b>מה ביקשתי, ומה ה־AI שאל בחזרה</b></div>
+    <div class="card rv"><span class="num">שימו לב</span><b>מה קורה כשהדף בנוי אחרת ממה שחשבנו</b></div>
+    <div class="card rv"><span class="num">שימו לב</span><b>איך בודקים שלא חסרות שורות</b></div>
+  </div>
+</section>
+
+<section class="slide dark" data-ch="2">
+  <span class="lbl">תרגול · דף המשימות, חלק ב׳</span>
+  <h2>משימה 2: <span class="hl">מדף אינטרנט לטבלה</span></h2>
+  <div class="ex">
+    <div class="steps lv3"><div class="stp"><i>רמה 1</i><span>טבלה אחת, מדף אחד</span></div><div class="stp"><i>רמה 2</i><span>כל העמודים, בנימוס</span></div><div class="stp"><i>רמה 3</i><span>דאטה פתוח אמיתי, דרך <bdi>API</bdi></span></div></div>
+    <div class="side2"><div class="timer" data-min="10"><b>10:00</b><div class="btns"><button class="btn go" type="button">התחל</button><button class="btn rs" type="button">אפס</button></div></div><button class="btn" type="button" data-go="menu">חזרה לתפריט</button></div>
+  </div>
+</section>
+
+<!-- ============ 3 · לחבר ============ -->
+<section class="slide dark opener" data-ch="3" id="u3">
+  <div class="n">3</div>
+  <div><h1>לחבר</h1><p class="sub">מייל נכנס, קובץ נשמר, שורה נוספת לטבלה. אף אחד לא נגע.</p></div>
+</section>
+
+<style>
+.doc{background:#fff;border:1px solid var(--line);box-shadow:.4em .4em 0 rgba(18,48,42,.1);padding:1.3em 1.5em;font-size:1.15em;line-height:1.65;display:flex;flex-direction:column;gap:.5em}
+.doc h4{font-size:1.15em;font-weight:800}
+.doc small{color:var(--muted);font-size:.9em}
+.doc mark{background:#ffe2d4;padding:0 .15em;color:inherit}
+.fields{display:grid;grid-template-columns:auto 1fr;border-top:.15em solid var(--ink)}
+.fields dt,.fields dd{padding:.32em .7em;border-bottom:1px solid var(--line);font-size:1.15em}
+.fields dt{font-weight:700;color:var(--muted)}
+.fields dd{font-weight:500}
+.fields dd.none{color:var(--muted);font-weight:400}
+.doc-cols{align-items:center}
+.doc-cols .stack{display:flex;flex-direction:column;gap:.5em}
+</style>
+<section class="slide tight" data-ch="3">
+  <h2>מסמך הוא <span class="hl">דאטה שעוד לא סודר</span></h2>
+  <div class="cols doc-cols">
+    <div class="stack"><span class="lbl">מה שהגיע במייל</span>
+      <div class="doc">
+        <h4>דוח פיקוח מס׳ <mark>2026-0412</mark></h4>
+        <small>תאריך הסיור: <mark>03.11.2026</mark> · צוות צפון</small>
+        <p>בסיור באזור התעשייה של <mark>נווה תמר</mark> נמצאה <mark>תוספת בנייה ללא היתר</mark>, בגוש <mark>4127</mark> חלקה <mark>36</mark>. מדובר בסככה של כ־<mark>120 מ״ר</mark>, שלא מופיעה בתצ״א מ־2025. נמסרה התראה בכתב. ביקורת חוזרת נקבעה ל־<mark>03.12.2026</mark>.</p>
+        <span class="sample">מסמך לדוגמה, בדוי</span>
+      </div>
+    </div>
+    <div class="stack rv"><span class="lbl">מה שנכנס לטבלה</span>
+      <dl class="fields">
+        <dt>מספר דוח</dt><dd>2026-0412</dd>
+        <dt>תאריך</dt><dd>03.11.2026</dd>
+        <dt>רשות</dt><dd>נווה תמר</dd>
+        <dt>גוש / חלקה</dt><dd>4127 / 36</dd>
+        <dt>סוג הממצא</dt><dd>תוספת בנייה ללא היתר</dd>
+        <dt>שטח</dt><dd>120 מ״ר</dd>
+        <dt>ביקורת חוזרת</dt><dd>03.12.2026</dd>
+        <dt>מספר היתר</dt><dd class="none">ריק. לא מופיע במסמך</dd>
+      </dl>
+    </div>
+  </div>
+  <p class="cap rv">אתם מגדירים אילו שדות. המודל ממלא. מה שחסר נשאר ריק.</p>
+</section>
+
+<style>
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr auto 1fr;gap:.5em;align-items:stretch}
+.flow>.ar{align-self:center;font-size:1.5em;color:var(--survey);font-weight:700}
+.fnode{background:var(--card);border:.15em solid var(--ink);padding:.9em .9em 1em;display:flex;flex-direction:column;gap:.3em;min-width:0}
+.fnode i{font-style:normal;font-family:var(--mono);font-size:.82em;color:var(--block);font-weight:500}
+.fnode b{font-family:var(--display);font-size:2.6em;line-height:1}
+.fnode span{font-size:1.05em;color:var(--muted);line-height:1.35}
+.fnode.trg{background:var(--ink);color:var(--paper)} .fnode.trg i{color:var(--block-on-dark)} .fnode.trg span{color:var(--mutedd)}
+.fnode.ai{border-color:var(--survey);background:var(--survey);color:#fff} .fnode.ai i,.fnode.ai span{color:#fff}
+</style>
+<section class="slide" data-ch="3">
+  <h2>אוטומציה היא <span class="hl">טריגר וצעדים</span></h2>
+  <div class="flow">
+    <div class="fnode trg"><i>טריגר</i><b>מייל נכנס</b><span>עם קובץ מצורף, לתיבה ייעודית</span></div>
+    <span class="ar">←</span>
+    <div class="fnode"><i>צעד 1</i><b>שומרים</b><span>הקובץ נכנס לתיקייה, לפי תאריך</span></div>
+    <span class="ar">←</span>
+    <div class="fnode ai"><i>צעד 2 · AI</i><b>מחלצים</b><span>המודל קורא את המסמך ומחזיר שדות</span></div>
+    <span class="ar">←</span>
+    <div class="fnode"><i>צעד 3</i><b>רושמים</b><span>שורה חדשה בטבלה או בשכבה</span></div>
+    <span class="ar">←</span>
+    <div class="fnode"><i>צעד 4</i><b>מודיעים</b><span>הודעה לצוות, עם קישור לרשומה</span></div>
+  </div>
+  <p class="cap rv">רק צעד אחד כאן צריך AI. כל השאר הם צינורות.</p>
+  <p class="sub rv">אותו סקריפט שרץ לבד מהחלק הקודם. רק שכאן מרכיבים אותו מקוביות, בלי קוד.</p>
+</section>
+
+<style>
+.plat .card{display:flex;flex-direction:column}
+.plat .card b{font-family:var(--mono);font-size:1.7em;font-weight:500;direction:ltr;text-align:right;margin-bottom:.4em}
+</style>
+<section class="slide plat" data-ch="3">
+  <h2>ארבע פלטפורמות, <span class="hl">אותו רעיון</span></h2>
+  <div class="grid g4">
+    <div class="card"><span class="num">אם הארגון כבר שם</span><b>Power Automate</b><span>חלק מ־<bdi>Microsoft 365</bdi>. מתחבר ל־<bdi>Outlook</bdi>, ל־<bdi>SharePoint</bdi>, ל־<bdi>Excel</bdi> ול־<bdi>Teams</bdi>.</span></div>
+    <div class="card"><span class="num">להתחיל מהר</span><b>Make</b><span>לוח ויזואלי. רואים מה עבר בכל צעד, ואיפה זה נתקע.</span></div>
+    <div class="card"><span class="num">כשהמידע רגיש</span><b>n8n</b><span>אפשר להתקין על שרת של הארגון, והנתונים נשארים בפנים.</span></div>
+    <div class="card"><span class="num">לדבר קטן ומהיר</span><b>Zapier</b><span>הפשוט מכולם, עם הרבה מאוד חיבורים מוכנים.</span></div>
+  </div>
+  <p class="sub" style="max-width:none">איך בוחרים? מה כבר יש בארגון, איפה הנתונים עוברים, ומי יתחזק את זה בעוד שנה.</p>
+  <p class="foot">ובעולם ה־<bdi>GIS</bdi>: טופס ב־<span class="en">Survey123</span> יכול להיות הטריגר. יש לו חיבור מוכן ל־<span class="en">Power Automate</span> ול־<span class="en">Make</span>.</p>
+</section>
+
+<style>
+.vs .card{padding:1.5em}
+.vs .card b{font-family:var(--display);font-size:3.2em;line-height:1;margin-bottom:.25em}
+.vs .tagline{font-family:var(--mono);direction:ltr;text-align:right;color:var(--block);font-weight:500;margin-bottom:.5em}
+.vs .card span{font-size:1.3em}
+</style>
+<section class="slide vs" data-ch="3">
+  <h2>סקריפט <span class="hl">או</span> פלטפורמה?</h2>
+  <div class="grid g2">
+    <div class="card"><b>סקריפט</b><div class="tagline">export_open.py</div><span>קבצים ושכבות, במחשב או ברשת של הארגון. בחינם, והכול נשאר אצלכם.</span></div>
+    <div class="card"><b>פלטפורמה</b><div class="tagline">Power Automate · Make · n8n · Zapier</div><span>שירותים בענן: מייל, טפסים, גיליונות, הודעות. בלי לתחזק קוד.</span></div>
+  </div>
+  <p class="sub">ואפשר גם וגם: פלטפורמה שמקבלת את המייל, וסקריפט שמעדכן את השכבה.</p>
+</section>
+
+<section class="slide dark" data-ch="3">
+  <span class="lbl">תרגול · דף המשימות, חלק ב׳</span>
+  <h2>משימות 3 ו־4: <span class="hl">ממסמך לשורה</span>, ותהליך <span class="hl">שרץ לבד</span></h2>
+  <div class="ex">
+    <div class="steps lv3"><div class="stp"><i>משימה 3</i><span>מסמך אחד, שבעה מסמכים, ואז סקריפט עם סכמה</span></div><div class="stp"><i>משימה 4</i><span>תכנון על הדף, תיקיית <span class="c">inbox</span>, ואז פלטפורמה</span></div><div class="stp"><i>בכל משימה</i><span>שלוש רמות, תוצאה צפויה ובדיקה</span></div></div>
+    <div class="side2"><div class="timer" data-min="10"><b>10:00</b><div class="btns"><button class="btn go" type="button">התחל</button><button class="btn rs" type="button">אפס</button></div></div><button class="btn" type="button" data-go="menu">חזרה לתפריט</button></div>
+  </div>
+</section>
+
+<!-- close -->
+<section class="slide dark">
+  <h1>המחשב עובד.<br><span class="hl">אתם אחראים.</span></h1>
+  <p class="sub" style="font-size:1.8em">לתאר, להריץ, לבדוק. גם כשזה רץ לבד.</p>
+</section>
+
+<style>
+@media (max-width:760px){
+  .menu,.q2s,.flow{grid-template-columns:1fr}
+  .row{grid-template-columns:repeat(2,1fr)} .row::before{display:none}
+  .q2s>.ar,.flow>.ar{transform:rotate(-90deg)!important;justify-self:center}
+  .menu span{min-height:0}
+  .menu b{font-size:3.4em} .menu i{font-size:4em}
+}
+</style>
+</main>
+<div id="ctr" aria-hidden="true"></div>
+
+<script>
+(function(){
+  'use strict';
+  var doc=document;
+  function $(s,r){return (r||doc).querySelector(s);}
+  function $$(s,r){return [].slice.call((r||doc).querySelectorAll(s));}
+  doc.documentElement.classList.add('js');
+  var deck=$('#deck'), slides=$$('.slide',deck), cur=0, ctr=$('#ctr');
+
+  /* chapter strip: the deck names its chapters once, every slide with data-ch shows where it is */
+  var VERBS=(deck.getAttribute('data-verbs')||'').split('|').filter(Boolean);
+  slides.forEach(function(s){
+    var ch=+s.getAttribute('data-ch');
+    if(ch&&VERBS.length){
+      var n=doc.createElement('div'); n.className='strip'; n.setAttribute('aria-hidden','true');
+      n.innerHTML=VERBS.map(function(v,k){return '<b'+(k===ch-1?' class="on"':'')+'><i>'+(k+1)+'</i>'+v+'</b>';}).join('');
+      s.insertBefore(n,s.firstChild);
+    }
+  });
+
+  /* ---------- moving through the deck ---------- */
+  function nextGroup(s){
+    var h=s.querySelector('.rv:not(.on)'); if(!h) return null;
+    var g=h.getAttribute('data-g');
+    return g?$$('.rv[data-g="'+g+'"]:not(.on)',s):[h];
+  }
+  function prevGroup(s){
+    var on=s.querySelectorAll('.rv.on'); if(!on.length) return null;
+    var last=on[on.length-1], g=last.getAttribute('data-g');
+    return g?$$('.rv.on[data-g="'+g+'"]',s):[last];
+  }
+  function go(i,instant){
+    i=Math.max(0,Math.min(slides.length-1,i));
+    var reduce=instant||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+    slides[i].scrollIntoView({behavior:reduce?'auto':'smooth',inline:'start',block:'nearest'});
+  }
+  function next(){ var g=nextGroup(slides[cur]); if(g) g.forEach(function(e){e.classList.add('on');}); else go(cur+1); }
+  function prev(){ var g=prevGroup(slides[cur]); if(g) g.forEach(function(e){e.classList.remove('on');}); else go(cur-1); }
+  function setCur(i){
+    cur=i; if(ctr) ctr.textContent=(i+1)+' / '+slides.length;
+    try{ history.replaceState(null,'','#s'+(i+1)); }catch(e){}
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting) setCur(slides.indexOf(e.target)); });
+    },{root:deck,threshold:0.6});
+    slides.forEach(function(s){io.observe(s);});
+  }
+  var INT='[data-int],button,a';
+  deck.addEventListener('click',function(e){ if(e.button===0 && !(e.target.closest&&e.target.closest(INT))) next(); });
+  deck.addEventListener('contextmenu',function(e){ if(e.target.closest&&e.target.closest(INT)) return; e.preventDefault(); prev(); });
+  function refocus(){ setTimeout(function(){ try{ if(doc.activeElement&&doc.activeElement!==deck) doc.activeElement.blur(); deck.focus({preventScroll:true}); }catch(e){} },0); }
+  doc.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('button')) refocus(); });
+  doc.addEventListener('keydown',function(e){
+    var k=e.key, t=e.target;
+    if(t&&t.closest&&t.closest('button')&&(k===' '||k==='Enter')) return;
+    if(k==='ArrowLeft'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();next();}
+    else if(k==='ArrowRight'||k==='PageUp'||k==='Backspace'){e.preventDefault();prev();}
+    else if(k==='Home'){e.preventDefault();go(0);}
+    else if(k==='End'){e.preventDefault();go(slides.length-1);}
+    else if(k==='f'||k==='F'){try{if(doc.fullscreenElement)doc.exitFullscreen();else{var p=doc.documentElement.requestFullscreen();if(p&&p.catch)p.catch(function(){});}}catch(err){}}
+  });
+  var m=/^#s(\d+)$/.exec(location.hash||''); if(m) go(+m[1]-1,true);
+
+  /* ---------- jump buttons (the add-ons menu, and the way back to it) ---------- */
+  $$('[data-go]').forEach(function(b){
+    b.addEventListener('click',function(){ var t=doc.getElementById(b.getAttribute('data-go')); if(t) go(slides.indexOf(t)); });
+  });
+
+  /* ---------- copy a prompt ---------- */
+  $$('.copy').forEach(function(b){
+    var label=b.textContent;
+    b.addEventListener('click',function(){
+      var box=b.closest('.prompt'), ps=$$('p',box);
+      var text=ps.map(function(p){return p.textContent.replace(/\s+/g,' ').trim();}).join('\n\n');
+      function done(){ b.classList.add('ok'); b.textContent='הועתק'; setTimeout(function(){ b.classList.remove('ok'); b.textContent=label; },1600); }
+      function manual(){ try{ var r=doc.createRange(); r.selectNodeContents(ps.length>1?box:ps[0]); var sel=window.getSelection(); sel.removeAllRanges(); sel.addRange(r); }catch(e){} b.textContent='סומן. העתיקו ביד'; }
+      try{ navigator.clipboard.writeText(text).then(done,manual); }catch(err){ manual(); }
+    });
+  });
+
+  /* ---------- exercise timers ---------- */
+  $$('.timer').forEach(function(t){
+    var total=(+t.getAttribute('data-min'))*60, left=total, id=null, out=$('b',t), goB=$('.go',t);
+    function show(){ var mm=Math.floor(left/60), s=left%60; out.textContent=(mm<10?'0':'')+mm+':'+(s<10?'0':'')+s; t.classList.toggle('end',left===0); }
+    function stop(){ clearInterval(id); id=null; goB.textContent='המשך'; }
+    goB.addEventListener('click',function(){
+      if(id){ stop(); return; }
+      if(left===0) left=total;
+      goB.textContent='עצור'; id=setInterval(function(){ left=Math.max(0,left-1); show(); if(left===0){ stop(); goB.textContent='התחל'; } },1000);
+    });
+    $('.rs',t).addEventListener('click',function(){ clearInterval(id); id=null; left=total; goB.textContent='התחל'; show(); });
+    show();
+  });
+
+  /* ---------- show of hands: a click on a bar adds one ---------- */
+  $$('.votes').forEach(function(box){
+    var rows=$$('.vote',box), n=rows.map(function(){return 0;});
+    function upd(){ var mx=Math.max.apply(null,n.concat([6])); rows.forEach(function(r,i){ $('em',r).textContent=n[i]; $('.bar i',r).style.setProperty('--w',(n[i]/mx*100)+'%'); }); }
+    rows.forEach(function(r,i){
+      $('.bar',r).addEventListener('click',function(){ n[i]++; upd(); });
+      $('button',r).addEventListener('click',function(){ n[i]=Math.max(0,n[i]-1); upd(); });
+    });
+  });
+
+  deck.focus();
+})();
+</script>
+</body>
+</html>
