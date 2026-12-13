@@ -1,0 +1,545 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.75319,
+     31.25181
+    ]
+   },
+   "properties": {
+    "id": 1,
+    "title": "בנייה – נקודה 1",
+    "category": "בנייה",
+    "status": "פתוח",
+    "date": "2026-09-04",
+    "inspector": "מירב"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.92013,
+     31.29325
+    ]
+   },
+   "properties": {
+    "id": 2,
+    "title": "פסולת – נקודה 2",
+    "category": "פסולת",
+    "status": "פתוח",
+    "date": "2026-02-14",
+    "inspector": "עומר"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.73996,
+     31.21118
+    ]
+   },
+   "properties": {
+    "id": 3,
+    "title": "גידור – נקודה 3",
+    "category": "גידור",
+    "status": "פתוח",
+    "date": "2026-10-04",
+    "inspector": "דוד"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.84826,
+     31.3009
+    ]
+   },
+   "properties": {
+    "id": 4,
+    "title": "בנייה – נקודה 4",
+    "category": "בנייה",
+    "status": "נסגר",
+    "date": "2026-10-13",
+    "inspector": "שושנה"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.73025,
+     31.3562
+    ]
+   },
+   "properties": {
+    "id": 5,
+    "title": "פסולת – נקודה 5",
+    "category": "פסולת",
+    "status": "בטיפול",
+    "date": "2026-07-05",
+    "inspector": "יעל"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.78787,
+     31.21885
+    ]
+   },
+   "properties": {
+    "id": 6,
+    "title": "פסולת – נקודה 6",
+    "category": "פסולת",
+    "status": "פתוח",
+    "date": "2026-10-19",
+    "inspector": "אבי"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.74143,
+     31.23006
+    ]
+   },
+   "properties": {
+    "id": 7,
+    "title": "בנייה – נקודה 7",
+    "category": "בנייה",
+    "status": "נסגר",
+    "date": "2026-01-20",
+    "inspector": "דוד"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.83698,
+     31.27943
+    ]
+   },
+   "properties": {
+    "id": 8,
+    "title": "עבודות עפר – נקודה 8",
+    "category": "עבודות עפר",
+    "status": "בטיפול",
+    "date": "2026-10-15",
+    "inspector": "מירב"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.89476,
+     31.24796
+    ]
+   },
+   "properties": {
+    "id": 9,
+    "title": "פסולת – נקודה 9",
+    "category": "פסולת",
+    "status": "פתוח",
+    "date": "2026-10-10",
+    "inspector": "יעל"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.79556,
+     31.27922
+    ]
+   },
+   "properties": {
+    "id": 10,
+    "title": "גידור – נקודה 10",
+    "category": "גידור",
+    "status": "בטיפול",
+    "date": "2026-10-03",
+    "inspector": "שושנה"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.75629,
+     31.28191
+    ]
+   },
+   "properties": {
+    "id": 11,
+    "title": "עבודות עפר – נקודה 11",
+    "category": "עבודות עפר",
+    "status": "פתוח",
+    "date": "2026-08-14",
+    "inspector": "שושנה"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.73708,
+     31.35392
+    ]
+   },
+   "properties": {
+    "id": 12,
+    "title": "אחר – נקודה 12",
+    "category": "אחר",
+    "status": "נסגר",
+    "date": "2026-06-11",
+    "inspector": "אבי"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.82927,
+     31.25603
+    ]
+   },
+   "properties": {
+    "id": 13,
+    "title": "גידור – נקודה 13",
+    "category": "גידור",
+    "status": "פתוח",
+    "date": "2026-02-09",
+    "inspector": "עומר"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.7343,
+     31.31153
+    ]
+   },
+   "properties": {
+    "id": 14,
+    "title": "עבודות עפר – נקודה 14",
+    "category": "עבודות עפר",
+    "status": "נסגר",
+    "date": "2026-10-22",
+    "inspector": "עומר"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.80487,
+     31.24554
+    ]
+   },
+   "properties": {
+    "id": 15,
+    "title": "עבודות עפר – נקודה 15",
+    "category": "עבודות עפר",
+    "status": "פתוח",
+    "date": "2026-08-12",
+    "inspector": "דוד"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.82861,
+     31.29775
+    ]
+   },
+   "properties": {
+    "id": 16,
+    "title": "פסולת – נקודה 16",
+    "category": "פסולת",
+    "status": "בטיפול",
+    "date": "2026-03-24",
+    "inspector": "דוד"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.9217,
+     31.26366
+    ]
+   },
+   "properties": {
+    "id": 17,
+    "title": "גידור – נקודה 17",
+    "category": "גידור",
+    "status": "פתוח",
+    "date": "2026-03-15",
+    "inspector": "עומר"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.91434,
+     31.28791
+    ]
+   },
+   "properties": {
+    "id": 18,
+    "title": "גידור – נקודה 18",
+    "category": "גידור",
+    "status": "נסגר",
+    "date": "2026-05-23",
+    "inspector": "עומר"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.8702,
+     31.35783
+    ]
+   },
+   "properties": {
+    "id": 19,
+    "title": "גידור – נקודה 19",
+    "category": "גידור",
+    "status": "פתוח",
+    "date": "2026-03-03",
+    "inspector": "דוד"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.86487,
+     31.22421
+    ]
+   },
+   "properties": {
+    "id": 20,
+    "title": "בנייה – נקודה 20",
+    "category": "בנייה",
+    "status": "בטיפול",
+    "date": "2026-10-06",
+    "inspector": "מירב"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.75205,
+     31.24511
+    ]
+   },
+   "properties": {
+    "id": 21,
+    "title": "אחר – נקודה 21",
+    "category": "אחר",
+    "status": "בטיפול",
+    "date": "2026-10-19",
+    "inspector": "מירב"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.87191,
+     31.3525
+    ]
+   },
+   "properties": {
+    "id": 22,
+    "title": "אחר – נקודה 22",
+    "category": "אחר",
+    "status": "נסגר",
+    "date": "2026-11-22",
+    "inspector": "אבי"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.9179,
+     31.20864
+    ]
+   },
+   "properties": {
+    "id": 23,
+    "title": "אחר – נקודה 23",
+    "category": "אחר",
+    "status": "בטיפול",
+    "date": "2026-07-13",
+    "inspector": "עומר"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.85954,
+     31.21657
+    ]
+   },
+   "properties": {
+    "id": 24,
+    "title": "בנייה – נקודה 24",
+    "category": "בנייה",
+    "status": "פתוח",
+    "date": "2026-02-07",
+    "inspector": "עומר"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.79481,
+     31.22597
+    ]
+   },
+   "properties": {
+    "id": 25,
+    "title": "בנייה – נקודה 25",
+    "category": "בנייה",
+    "status": "פתוח",
+    "date": "2026-01-19",
+    "inspector": "דוד"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.92877,
+     31.28586
+    ]
+   },
+   "properties": {
+    "id": 26,
+    "title": "אחר – נקודה 26",
+    "category": "אחר",
+    "status": "פתוח",
+    "date": "2026-02-28",
+    "inspector": "דוד"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.75268,
+     31.29825
+    ]
+   },
+   "properties": {
+    "id": 27,
+    "title": "עבודות עפר – נקודה 27",
+    "category": "עבודות עפר",
+    "status": "בטיפול",
+    "date": "2026-10-12",
+    "inspector": "עומר"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.90677,
+     31.21965
+    ]
+   },
+   "properties": {
+    "id": 28,
+    "title": "גידור – נקודה 28",
+    "category": "גידור",
+    "status": "בטיפול",
+    "date": "2026-08-10",
+    "inspector": "שושנה"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.88493,
+     31.22306
+    ]
+   },
+   "properties": {
+    "id": 29,
+    "title": "עבודות עפר – נקודה 29",
+    "category": "עבודות עפר",
+    "status": "בטיפול",
+    "date": "2026-03-17",
+    "inspector": "שושנה"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.92944,
+     31.23283
+    ]
+   },
+   "properties": {
+    "id": 30,
+    "title": "עבודות עפר – נקודה 30",
+    "category": "עבודות עפר",
+    "status": "פתוח",
+    "date": "2026-09-01",
+    "inspector": "יעל"
+   }
+  }
+ ]
+}

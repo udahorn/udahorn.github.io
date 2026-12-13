@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מפת דיווחים</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#eef1ea; --ink:#12302a; --muted:#586b65; --line:#c6cfc5; --card:#fbfcf9; --survey:#f2541b;
+  --body:"Heebo","Segoe UI","Arial Hebrew",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--body);color:var(--ink);background:var(--paper);display:flex;flex-direction:column}
+header{background:var(--ink);color:var(--paper);padding:10px 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font-size:20px;font-weight:800;margin-inline-end:8px}
+.ctl{display:flex;align-items:center;gap:6px;font-size:14px}
+.ctl label{color:#b7c6bf}
+select,button,.filebtn{font:500 14px var(--body);border:1px solid #3d5a53;background:#0b211d;color:var(--paper);padding:6px 10px;cursor:pointer}
+button.primary{background:var(--survey);border-color:var(--survey);font-weight:700}
+button:focus-visible,select:focus-visible,.filebtn:focus-within{outline:3px solid var(--survey);outline-offset:2px}
+.filebtn input{display:none}
+.live.on{background:#1f8a4c;border-color:#1f8a4c}
+.count{margin-inline-start:auto;font-size:14px;color:#b7c6bf}
+.count b{color:var(--paper)}
+main{flex:1;position:relative;min-height:0}
+#map{position:absolute;inset:0}
+.legend{background:var(--card);border:1px solid var(--line);padding:8px 10px;font:13px var(--body);color:var(--ink);min-width:120px;direction:rtl}
+.legend b{display:block;margin-bottom:4px}
+.legend div{display:flex;align-items:center;gap:6px;margin:2px 0}
+.legend i{width:12px;height:12px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.3)}
+.empty{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:500}
+.empty div{background:var(--card);border:1px solid var(--line);padding:18px 22px;text-align:center;pointer-events:auto;max-width:360px}
+.empty b{display:block;font-size:18px;margin-bottom:4px}
+.leaflet-popup-content{font-family:var(--body);direction:rtl;margin:12px 14px}
+.pop h3{font-size:16px;margin-bottom:6px}
+.pop table{border-collapse:collapse;font-size:13px}
+.pop td{padding:2px 6px;border-bottom:1px solid #eee;vertical-align:top}
+.pop td:first-child{color:var(--muted);white-space:nowrap}
+.pop img{max-width:220px;display:block;margin-top:6px}
+.pop button{margin-top:8px;background:var(--ink);border-color:var(--ink);font-size:13px}
+.toast{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:8px 14px;font-size:14px;z-index:1000;display:none}
+.dash{position:absolute;top:0;bottom:0;left:0;width:min(420px,100%);background:var(--card);border-inline-start:1px solid var(--line);z-index:900;overflow-y:auto;padding:14px 16px 20px;box-shadow:4px 0 16px rgba(18,48,42,.12);display:flex;flex-direction:column;gap:14px}
+.dash[hidden]{display:none}
+main.dash-open .leaflet-left{left:min(420px,100%)}
+.dash-h{display:flex;align-items:baseline;gap:8px}
+.dash-h b{font-size:18px}
+.dash-h span{font-size:13px;color:var(--muted)}
+.dash-h .x{margin-inline-start:auto;background:transparent;color:var(--ink);border:0;font-size:22px;line-height:1;padding:0 4px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kpi{border:1px solid var(--line);padding:8px 10px;background:#fff}
+.kpi b{display:block;font-size:24px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi span{font-size:12px;color:var(--muted)}
+.dash h4{font-size:14px;margin-bottom:6px}
+.dash canvas{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line)}
+.pie-row{display:flex;gap:10px;align-items:center}
+.pie-row canvas{width:52%}
+.pie-leg{flex:1;font-size:13px;display:flex;flex-direction:column;gap:4px}
+.pie-leg div{display:flex;align-items:center;gap:6px}
+.pie-leg i{width:11px;height:11px;border-radius:50%;flex:none}
+.pie-leg em{font-style:normal;color:var(--muted);margin-inline-start:auto;font-variant-numeric:tabular-nums}
+#dashBtn[aria-expanded="true"]{background:var(--paper);color:var(--ink)}
+dialog{border:1px solid var(--line);padding:18px 20px;font-family:var(--body);direction:rtl;min-width:320px;color:var(--ink)}
+dialog::backdrop{background:rgba(18,48,42,.4)}
+dialog h2{font-size:18px;margin-bottom:10px}
+dialog label{display:block;font-size:13px;color:var(--muted);margin-top:10px}
+dialog input,dialog select{width:100%;font:15px var(--body);padding:6px 8px;border:1px solid var(--line);background:#fff;color:var(--ink);margin-top:3px}
+dialog .row{display:flex;gap:8px;justify-content:flex-start;margin-top:16px}
+dialog button{background:var(--ink);border-color:var(--ink)}
+dialog button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+</style>
+</head>
+<body>
+<header>
+  <h1>מפת דיווחים</h1>
+  <label class="filebtn">בחר קובץ GeoJSON<input type="file" id="file" accept=".geojson,.json,application/geo+json,application/json"></label>
+  <button type="button" class="live" id="live" title="טוען את data/reports.geojson כל 10 שניות. עובד רק דרך שרת מקומי">מצב חי</button>
+  <span class="ctl"><label for="colorBy">צבע לפי</label><select id="colorBy"></select></span>
+  <span class="ctl"><label for="filter">הצג</label><select id="filter"><option value="">הכול</option></select></span>
+  <span class="ctl"><label for="base">רקע</label><select id="base"><option value="osm">מפה</option><option value="sat">תצלום אוויר</option></select></span>
+  <button type="button" class="primary" id="aidBtn">הפק עזר</button>
+  <button type="button" id="dashBtn" aria-expanded="false" aria-controls="dash">גרפים</button>
+  <span class="count" id="count"></span>
+</header>
+<main>
+  <div id="map"></div>
+  <div class="empty" id="empty"><div><b>אין עדיין נתונים</b>בחרו קובץ GeoJSON מהמחשב, למשל <a href="sample.geojson" download>sample.geojson</a>, או הפעילו ״מצב חי״ דרך שרת מקומי.</div></div>
+  <div class="toast" id="toast" role="status"></div>
+  <aside class="dash" id="dash" hidden aria-label="גרפים">
+    <div class="dash-h"><b>גרפים</b><span id="dashSub"></span><button type="button" class="x" id="dashClose" aria-label="סגירה">×</button></div>
+    <div class="kpis" id="kpis"></div>
+    <section><h4 id="timeTitle">דיווחים לאורך זמן</h4><canvas id="chTime" width="760" height="380" role="img" aria-label="גרף עמודות של מספר הנקודות לפי תאריך"></canvas></section>
+    <section><h4 id="pieTitle">חלוקה</h4><div class="pie-row"><canvas id="chPie" width="380" height="380" role="img" aria-label="גרף עוגה של חלוקת הנקודות"></canvas><div class="pie-leg" id="pieLeg"></div></div></section>
+    <button type="button" class="primary" id="chartsPng">הורד גרפים כ-PNG</button>
+  </aside>
+</main>
+
+<dialog id="aidDlg">
+  <form method="dialog" id="aidForm">
+    <h2>הפקת עזר</h2>
+    <label for="aidTpl">תבנית</label>
+    <select id="aidTpl"><option value="landscape">לרוחב</option><option value="portrait">לאורך</option></select>
+    <label for="aidTitle">כותרת</label>
+    <input id="aidTitle" value="מפת דיווחים">
+    <label for="aidAuthor">הוכן על ידי</label>
+    <input id="aidAuthor" placeholder="שם">
+    <div class="row"><button value="ok" type="submit">הפק PNG</button><button value="cancel" type="button" class="ghost" id="aidCancel">ביטול</button></div>
+  </form>
+</dialog>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.11.0/proj4.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+/* ---------- settings: change here ---------- */
+var LIVE_URL = '../data/reports.geojson';   // file the Telegram bot writes
+var PHOTO_BASE = '../data/';                 // photo paths in the file are relative to the data folder
+var LIVE_EVERY_MS = 10000;
+var PALETTE = ['#1d63d8','#f2541b','#1f8a4c','#7a3fd1','#d4a017','#c0392b','#0e9aa7','#7f8c8d'];
+var PREFERRED_FIELDS = ['category','status','קטגוריה','סטטוס','type'];
+var LABELS = {id:'מספר',title:'כותרת',category:'קטגוריה',status:'סטטוס',summary:'סיכום',transcript:'תמלול',date:'תאריך',reporter:'מדווח',inspector:'פקח'};
+/* ------------------------------------------ */
+
+if (window.proj4) proj4.defs('EPSG:2039','+proj=tmerc +lat_0=31.7343936111111 +lon_0=35.2045169444444 +k=1.0000067 +x_0=219529.584 +y_0=626907.39 +ellps=GRS80 +towgs84=-24.0024,-17.1032,-17.8444,-0.33077,-1.85269,1.66969,5.4248 +units=m +no_defs');
+
+var map = L.map('map', {preferCanvas:true, zoomControl:true}).setView([31.5, 34.9], 8);
+var bases = {
+  osm: L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, crossOrigin:'anonymous', attribution:'© OpenStreetMap'}),
+  sat: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {maxZoom:19, crossOrigin:'anonymous', attribution:'Esri World Imagery'})
+};
+bases.osm.addTo(map);
+var scaleCtl = L.control.scale({metric:true, imperial:false, position:'bottomleft'}).addTo(map);
+
+var data = null, layer = null, colorField = null, colorMap = {}, liveTimer = null, lastLiveText = '';
+var legendCtl = L.control({position:'bottomright'});
+legendCtl.onAdd = function(){ this._div = L.DomUtil.create('div','legend'); return this._div; };
+legendCtl.addTo(map);
+
+function $(id){ return document.getElementById(id); }
+function toast(msg){ var t=$('toast'); t.textContent=msg; t.style.display='block'; clearTimeout(t._h); t._h=setTimeout(function(){t.style.display='none';},3200); }
+function esc(v){ return String(v==null?'':v).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+
+/* ITM coordinates (Israel grid) are converted to lon/lat automatically */
+function fixCoords(gj){
+  var looksITM = false;
+  (gj.features||[]).some(function(f){
+    var c = f.geometry && f.geometry.type==='Point' && f.geometry.coordinates;
+    if (c && Math.abs(c[0])>1000 && Math.abs(c[1])>1000){ looksITM = true; return true; }
+    return false;
+  });
+  if (!looksITM) return gj;
+  if (!window.proj4){ toast('הקואורדינטות ב-ITM ואין חיבור להמרה'); return gj; }
+  gj.features.forEach(function(f){
+    if (f.geometry && f.geometry.type==='Point'){ f.geometry.coordinates = proj4('EPSG:2039','EPSG:4326', f.geometry.coordinates.slice(0,2)); }
+  });
+  toast('זוהו קואורדינטות ITM והומרו');
+  return gj;
+}
+
+function fieldsOf(gj){
+  var keys = {};
+  (gj.features||[]).forEach(function(f){ Object.keys(f.properties||{}).forEach(function(k){ keys[k]=(keys[k]||0)+1; }); });
+  return Object.keys(keys);
+}
+function pickColorField(fields){
+  for (var i=0;i<PREFERRED_FIELDS.length;i++) if (fields.indexOf(PREFERRED_FIELDS[i])>=0) return PREFERRED_FIELDS[i];
+  return fields[0] || null;
+}
+
+function loadData(gj, keepView){
+  if (!gj || !gj.features){ toast('הקובץ לא נראה כמו GeoJSON'); return; }
+  data = fixCoords(gj);
+  var fields = fieldsOf(data);
+  var sel = $('colorBy'), cur = colorField;
+  sel.innerHTML = fields.map(function(k){ return '<option value="'+esc(k)+'">'+esc(LABELS[k]||k)+'</option>'; }).join('');
+  colorField = (cur && fields.indexOf(cur)>=0) ? cur : pickColorField(fields);
+  if (colorField) sel.value = colorField;
+  buildColors(); buildFilter(); draw(keepView);
+  $('empty').style.display = data.features.length ? 'none' : '';
+}
+
+function buildColors(){
+  colorMap = {};
+  if (!colorField) return;
+  var vals = [];
+  data.features.forEach(function(f){ var v=(f.properties||{})[colorField]; if (v!=null && vals.indexOf(String(v))<0) vals.push(String(v)); });
+  vals.sort();
+  vals.forEach(function(v,i){ colorMap[v] = PALETTE[i % PALETTE.length]; });
+}
+function buildFilter(){
+  var sel=$('filter'), cur=sel.value;
+  sel.innerHTML = '<option value="">הכול</option>' + Object.keys(colorMap).map(function(v){ return '<option>'+esc(v)+'</option>'; }).join('');
+  if (cur && colorMap[cur]) sel.value = cur;
+}
+
+function popupHtml(p){
+  var title = p.title || p.summary || p['כותרת'] || ('דיווח ' + (p.id||''));
+  var rows = Object.keys(p).filter(function(k){ return k!=='photo' && k!=='title'; }).map(function(k){ return '<tr><td>'+esc(LABELS[k]||k)+'</td><td>'+esc(p[k])+'</td></tr>'; }).join('');
+  var img = p.photo ? '<img src="'+esc(PHOTO_BASE + p.photo)+'" alt="תמונה מהדיווח">' : '';
+  return '<div class="pop"><h3>'+esc(title)+'</h3><table>'+rows+'</table>'+img+'</div>';
+}
+
+function draw(keepView){
+  if (layer) map.removeLayer(layer);
+  var only = $('filter').value, shown = 0;
+  layer = L.geoJSON(data, {
+    filter: function(f){ return !only || String((f.properties||{})[colorField])===only; },
+    pointToLayer: function(f, ll){
+      shown++;
+      var v = String((f.properties||{})[colorField]);
+      return L.circleMarker(ll, {radius:7, weight:2, color:'#ffffff', fillColor:colorMap[v]||'#7f8c8d', fillOpacity:.95});
+    },
+    onEachFeature: function(f, l){ l.bindPopup(popupHtml(f.properties||{}), {maxWidth:280}); }
+  }).addTo(map);
+  $('count').innerHTML = 'מוצגות <b>'+shown+'</b> מתוך '+data.features.length;
+  drawLegend();
+  if (typeof renderDash==='function') renderDash();
+  if (!keepView && shown){ try{ map.fitBounds(layer.getBounds().pad(0.15), {maxZoom:16}); }catch(e){} }
+}
+function drawLegend(){
+  var d = legendCtl._div;
+  if (!colorField || !Object.keys(colorMap).length){ d.style.display='none'; return; }
+  d.style.display='';
+  d.innerHTML = '<b>'+esc(LABELS[colorField]||colorField)+'</b>' + Object.keys(colorMap).map(function(v){ return '<div><i style="background:'+colorMap[v]+'"></i>'+esc(v)+'</div>'; }).join('');
+}
+
+/* ---------- controls ---------- */
+$('file').addEventListener('change', function(e){
+  var f = e.target.files[0]; if (!f) return;
+  var r = new FileReader();
+  r.onload = function(){ try{ loadData(JSON.parse(r.result)); toast('נטען: '+f.name); }catch(err){ toast('לא הצלחתי לקרוא את הקובץ: '+err.message); } };
+  r.readAsText(f);
+  e.target.value='';
+});
+$('colorBy').addEventListener('change', function(){ colorField=this.value; buildColors(); buildFilter(); draw(true); });
+$('filter').addEventListener('change', function(){ draw(true); });
+$('base').addEventListener('change', function(){ Object.keys(bases).forEach(function(k){ map.removeLayer(bases[k]); }); bases[this.value].addTo(map); });
+
+function pollLive(first){
+  fetch(LIVE_URL + '?t=' + Date.now()).then(function(r){ if(!r.ok) throw new Error(r.status); return r.text(); })
+  .then(function(txt){ if (txt===lastLiveText) return; lastLiveText=txt; var n = data?data.features.length:0; loadData(JSON.parse(txt), !first); if(!first && data.features.length>n) toast('דיווח חדש הגיע'); })
+  .catch(function(){ toast('אין גישה ל-'+LIVE_URL+'. צריך להריץ שרת מקומי'); stopLive(); });
+}
+function stopLive(){ clearInterval(liveTimer); liveTimer=null; $('live').classList.remove('on'); }
+$('live').addEventListener('click', function(){
+  if (liveTimer){ stopLive(); return; }
+  if (location.protocol==='file:'){ toast('מצב חי עובד רק דרך שרת מקומי. ראו README'); return; }
+  this.classList.add('on'); lastLiveText=''; pollLive(true); liveTimer=setInterval(function(){pollLive(false);}, LIVE_EVERY_MS);
+});
+if (/[?&]live=1/.test(location.search) && location.protocol!=='file:') $('live').click();
+
+
+/* ---------- dashboard: two basic charts ---------- */
+var DATE_FIELDS = ['date','תאריך','created','datetime'];
+function shownFeatures(){
+  if (!data) return [];
+  var only=$('filter').value;
+  return data.features.filter(function(f){ return !only || String((f.properties||{})[colorField])===only; });
+}
+function dateField(){
+  if (!data) return null;
+  var fields=fieldsOf(data);
+  for (var i=0;i<DATE_FIELDS.length;i++) if (fields.indexOf(DATE_FIELDS[i])>=0) return DATE_FIELDS[i];
+  return fields.find(function(k){ return data.features.some(function(f){ return /^\d{4}-\d{2}-\d{2}/.test(String((f.properties||{})[k])); }); }) || null;
+}
+function parseDate(v){ var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(v||'')); return m ? new Date(+m[1], +m[2]-1, +m[3]) : null; }
+function timeBuckets(feats, field){
+  var ds=feats.map(function(f){ return parseDate((f.properties||{})[field]); }).filter(Boolean);
+  if (!ds.length) return {labels:[], values:[], unit:''};
+  var min=new Date(Math.min.apply(null,ds)), max=new Date(Math.max.apply(null,ds));
+  var byDay = (max-min) < 62*864e5;
+  var key=function(d){ return byDay ? d.toISOString().slice(0,10) : d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'); };
+  var counts={}; ds.forEach(function(d){ var k=key(d); counts[k]=(counts[k]||0)+1; });
+  var labels=[], cur=new Date(min.getFullYear(), byDay?min.getMonth():min.getMonth(), byDay?min.getDate():1);
+  while (cur<=max){ labels.push(key(cur)); if (byDay) cur.setDate(cur.getDate()+1); else cur.setMonth(cur.getMonth()+1); }
+  return {labels:labels, values:labels.map(function(k){ return counts[k]||0; }), unit: byDay?'יום':'חודש'};
+}
+function niceMax(v){ if (v<=5) return 5; var p=Math.pow(10,Math.floor(Math.log10(v))), n=v/p; return (n<=2?2:n<=5?5:10)*p; }
+function drawBars(cv, b){
+  var x=cv.getContext('2d'), W=cv.width, H=cv.height, L=64, R=16, T=20, B=96;
+  x.clearRect(0,0,W,H); x.fillStyle='#fff'; x.fillRect(0,0,W,H);
+  x.font='22px Heebo, Arial'; x.fillStyle='#586b65';
+  if (!b.labels.length){ x.textAlign='center'; x.fillText('אין שדה תאריך בנתונים', W/2, H/2); return; }
+  var top=niceMax(Math.max.apply(null,b.values)), pw=W-L-R, ph=H-T-B, n=b.labels.length, gap=n>40?1:2, bw=Math.max(1,pw/n-gap);
+  x.strokeStyle='#e6ebe4'; x.lineWidth=1; x.textAlign='right'; x.textBaseline='middle';
+  for (var g=0; g<=4; g++){ var yv=top*g/4, y=T+ph-ph*g/4; x.beginPath(); x.moveTo(L,y); x.lineTo(W-R,y); x.stroke(); x.fillText(String(Math.round(yv)), L-8, y); }
+  b.values.forEach(function(v,i){
+    var h=ph*v/top, xx=L+i*(pw/n)+gap/2, y=T+ph-h;
+    x.fillStyle='#1d63d8';
+    if (h>0){ var r=Math.min(4,bw/2,h); x.beginPath(); x.moveTo(xx,T+ph); x.lineTo(xx,y+r); x.quadraticCurveTo(xx,y,xx+r,y); x.lineTo(xx+bw-r,y); x.quadraticCurveTo(xx+bw,y,xx+bw,y+r); x.lineTo(xx+bw,T+ph); x.closePath(); x.fill(); }
+  });
+  x.strokeStyle='#12302a'; x.beginPath(); x.moveTo(L,T+ph); x.lineTo(W-R,T+ph); x.stroke();
+  // x labels: at most ~8, rotated
+  x.fillStyle='#586b65'; x.textAlign='right'; x.textBaseline='top'; x.font='20px Heebo, Arial';
+  var step=Math.ceil(n/6);
+  b.labels.forEach(function(l,i){ if (i%step) return; var cx=L+i*(pw/n)+(pw/n)/2; x.save(); x.translate(cx, T+ph+8); x.rotate(-Math.PI/5); x.fillText(l, 0, 0); x.restore(); });
+}
+function drawPie(cv, entries){
+  var x=cv.getContext('2d'), W=cv.width, H=cv.height, cx=W/2, cy=H/2, r=Math.min(W,H)/2-14, total=entries.reduce(function(a,e){return a+e[1];},0);
+  x.clearRect(0,0,W,H); x.fillStyle='#fff'; x.fillRect(0,0,W,H);
+  if (!total){ x.fillStyle='#586b65'; x.font='14px Heebo, Arial'; x.textAlign='center'; x.fillText('אין נתונים', cx, cy); return; }
+  var a=-Math.PI/2;
+  entries.forEach(function(e){
+    var s=e[1]/total*Math.PI*2;
+    x.beginPath(); x.moveTo(cx,cy); x.arc(cx,cy,r,a,a+s); x.closePath(); x.fillStyle=colorMap[e[0]]||'#7f8c8d'; x.fill();
+    x.strokeStyle='#fff'; x.lineWidth=3; x.stroke(); a+=s;
+  });
+  x.beginPath(); x.arc(cx,cy,r*.55,0,Math.PI*2); x.fillStyle='#fff'; x.fill();
+  x.fillStyle='#12302a'; x.textAlign='center'; x.textBaseline='middle'; x.font='800 44px Heebo, Arial'; x.fillText(String(total), cx, cy-8);
+  x.font='15px Heebo, Arial'; x.fillStyle='#586b65'; x.fillText('נקודות', cx, cy+26);
+}
+function renderDash(){
+  if ($('dash').hidden) return;
+  var feats=shownFeatures(), df=dateField();
+  var counts={}; feats.forEach(function(f){ var v=String((f.properties||{})[colorField]); counts[v]=(counts[v]||0)+1; });
+  var entries=Object.keys(counts).map(function(k){ return [k,counts[k]]; }).sort(function(a,b){ return b[1]-a[1]; });
+  var tb=df?timeBuckets(feats,df):{labels:[],values:[],unit:''};
+  var lab=LABELS[colorField]||colorField||'';
+  $('dashSub').textContent = $('filter').value ? ('מסונן: '+$('filter').value) : 'כל הנקודות המוצגות';
+  var last = tb.labels.length ? tb.labels[tb.labels.length-1] : '—';
+  $('kpis').innerHTML = '<div class="kpi"><b>'+feats.length+'</b><span>נקודות</span></div>'
+    + '<div class="kpi"><b>'+entries.length+'</b><span>ערכי '+esc(lab)+'</span></div>'
+    + '<div class="kpi"><b style="font-size:16px;padding-top:6px">'+esc(last)+'</b><span>תאריך אחרון</span></div>';
+  $('timeTitle').textContent = 'נקודות לפי ' + (tb.unit||'תאריך');
+  $('pieTitle').textContent = 'חלוקה לפי ' + lab;
+  drawBars($('chTime'), tb);
+  drawPie($('chPie'), entries);
+  $('pieLeg').innerHTML = entries.map(function(e){ return '<div><i style="background:'+(colorMap[e[0]]||'#7f8c8d')+'"></i>'+esc(e[0])+'<em>'+e[1]+'</em></div>'; }).join('');
+}
+$('dashBtn').addEventListener('click', function(){
+  var d=$('dash'); d.hidden=!d.hidden; this.setAttribute('aria-expanded', String(!d.hidden)); document.querySelector('main').classList.toggle('dash-open', !d.hidden);
+  if (!d.hidden){ if (!data) toast('טענו קודם קובץ נתונים'); renderDash(); }
+});
+$('dashClose').addEventListener('click', function(){ $('dash').hidden=true; $('dashBtn').setAttribute('aria-expanded','false'); document.querySelector('main').classList.remove('dash-open'); });
+$('chartsPng').addEventListener('click', function(){
+  if (!data){ toast('אין נתונים'); return; }
+  var W=1600, H=900, c=document.createElement('canvas'); c.width=W; c.height=H; var x=c.getContext('2d');
+  x.fillStyle='#fff'; x.fillRect(0,0,W,H);
+  x.fillStyle='#12302a'; x.fillRect(0,0,W,110); x.fillStyle='#f2541b'; x.fillRect(0,110,W,8);
+  x.direction='rtl'; x.textAlign='right'; x.fillStyle='#fff'; x.font='800 50px Heebo, Arial'; x.fillText('תמונת מצב: '+($('aidTitle').value||'מפת דיווחים'), W-50, 72);
+  x.fillStyle='#12302a'; x.font='700 28px Heebo, Arial';
+  x.fillText($('timeTitle').textContent, W-50, 170); x.fillText($('pieTitle').textContent, 640, 170);
+  x.drawImage($('chTime'), 700, 190, 850, 425);
+  x.drawImage($('chPie'), 210, 190, 425, 425);
+  var y=650, legs=[].slice.call(document.querySelectorAll('#pieLeg div'));
+  x.font='500 24px Heebo, Arial';
+  legs.slice(0,6).forEach(function(d,i){ var col=d.querySelector('i').style.background; x.fillStyle=col; x.beginPath(); x.arc(620-(i%2)*300, y+Math.floor(i/2)*40-8, 9, 0, Math.PI*2); x.fill(); x.fillStyle='#12302a'; x.fillText(d.textContent.replace(/(\d+)$/,' · $1'), 600-(i%2)*300, y+Math.floor(i/2)*40); });
+  x.fillStyle='#eef1ea'; x.fillRect(0,H-80,W,80); x.fillStyle='#586b65'; x.font='500 24px Heebo, Arial';
+  x.fillText('תאריך: '+new Date().toLocaleDateString('he-IL')+'   ·   '+$('dashSub').textContent+'   ·   '+document.querySelectorAll('#kpis .kpi b')[0].textContent+' נקודות', W-50, H-32);
+  c.toBlob(function(bl){ var a=document.createElement('a'); a.href=URL.createObjectURL(bl); a.download='גרפים.png'; document.body.appendChild(a); a.click(); a.remove(); toast('הגרפים ירדו למחשב'); });
+});
+
+/* ---------- aid export (PNG) ---------- */
+var dlg = $('aidDlg');
+$('aidBtn').addEventListener('click', function(){ if (typeof dlg.showModal==='function') dlg.showModal(); else makeAid(); });
+$('aidCancel').addEventListener('click', function(){ dlg.close('cancel'); });
+dlg.addEventListener('close', function(){ if (dlg.returnValue==='ok') makeAid(); });
+
+function scaleText(){
+  var el = document.querySelector('.leaflet-control-scale-line');
+  return el ? el.textContent : '';
+}
+function northArrow(ctx, x, y, s){
+  ctx.save(); ctx.fillStyle='#12302a';
+  ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x+s*.45, y+s); ctx.lineTo(x, y+s*.75); ctx.lineTo(x-s*.45, y+s); ctx.closePath(); ctx.fill();
+  ctx.font='bold '+Math.round(s*.45)+'px Heebo, Arial'; ctx.textAlign='center'; ctx.fillText('N', x, y-6); ctx.restore();
+}
+function makeAid(){
+  var tpl=$('aidTpl').value, title=$('aidTitle').value||'מפה', author=$('aidAuthor').value;
+  toast('מפיק עזר...');
+  var mapEl=$('map'), hidden=document.querySelectorAll('.leaflet-control-container');
+  hidden.forEach(function(e){ e.style.visibility='hidden'; });
+  html2canvas(mapEl, {useCORS:true, backgroundColor:'#eef1ea', logging:false}).then(function(mc){
+    hidden.forEach(function(e){ e.style.visibility=''; });
+    var W = tpl==='landscape'?1600:1100, H = tpl==='landscape'?1100:1600, pad=50, head=120, foot=90;
+    var c=document.createElement('canvas'); c.width=W; c.height=H; var x=c.getContext('2d');
+    x.fillStyle='#ffffff'; x.fillRect(0,0,W,H);
+    x.fillStyle='#12302a'; x.fillRect(0,0,W,head);
+    x.fillStyle='#f2541b'; x.fillRect(0,head,W,8);
+    x.direction='rtl'; x.textAlign='right'; x.fillStyle='#ffffff'; x.font='800 54px Heebo, Arial';
+    x.fillText(title, W-pad, 78);
+    var legendW = tpl==='landscape'?300:0, legendH = tpl==='portrait'?220:0;
+    var mx=pad, my=head+40, mw=W-pad*2-legendW-(legendW?30:0), mh=H-my-foot-legendH-(legendH?20:0);
+    var r=Math.min(mw/mc.width, mh/mc.height), dw=mc.width*r, dh=mc.height*r, dx=mx+(mw-dw)/2, dy=my+(mh-dh)/2;
+    x.drawImage(mc, dx, dy, dw, dh);
+    x.strokeStyle='#12302a'; x.lineWidth=3; x.strokeRect(dx, dy, dw, dh);
+    northArrow(x, dx+40, dy+40, 40);
+    // legend
+    var lx = tpl==='landscape' ? W-pad : W-pad, ly = tpl==='landscape' ? my+10 : my+mh+40;
+    x.fillStyle='#12302a'; x.font='700 30px Heebo, Arial'; x.fillText(LABELS[colorField]||colorField||'מקרא', lx, ly+28);
+    var only=$('filter').value, i=0;
+    Object.keys(colorMap).forEach(function(v){
+      if (only && v!==only) return;
+      var yy = ly+70+i*44, xx = tpl==='landscape' ? lx : lx - Math.floor(i/4)*320;
+      if (tpl==='portrait') yy = ly+70+(i%4)*44;
+      x.fillStyle=colorMap[v]; x.beginPath(); x.arc(xx-12, yy-10, 12, 0, Math.PI*2); x.fill();
+      x.fillStyle='#12302a'; x.font='500 26px Heebo, Arial'; x.fillText(v, xx-36, yy); i++;
+    });
+    // footer
+    x.fillStyle='#eef1ea'; x.fillRect(0,H-foot,W,foot);
+    x.fillStyle='#586b65'; x.font='500 24px Heebo, Arial';
+    var d=new Date(), date=d.toLocaleDateString('he-IL');
+    x.fillText('תאריך: '+date + (author?'   ·   הוכן על ידי: '+author:''), W-pad, H-36);
+    x.textAlign='left'; x.direction='ltr'; x.fillText('קנה מידה: '+scaleText(), pad, H-36);
+    try{
+      c.toBlob(function(b){
+        var a=document.createElement('a'); a.href=URL.createObjectURL(b);
+        a.download=(title.replace(/[\\/:*?"<>|]/g,'')||'aid')+'.png'; document.body.appendChild(a); a.click(); a.remove();
+        toast('העזר ירד למחשב');
+      });
+    }catch(err){ toast('מפת הרקע חוסמת העתקה. נסו רקע אחר, או הדביקו את השגיאה בצ׳אט'); console.error(err); }
+  }).catch(function(err){ hidden.forEach(function(e){ e.style.visibility=''; }); toast('ההפקה נכשלה: '+err.message); console.error(err); });
+}
+</script>
+</body>
+</html>
