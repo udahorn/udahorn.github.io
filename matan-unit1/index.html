@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>Think About It! Unit 1 · המסע לפסגה</title>
+<title>Unit 1 Sports League 🏀🏎️🎾🎳</title>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&family=Russo+One&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#07131f;--panel:#10233a;--panel2:#173252;--ink:#eef6ff;--muted:#8fb0cc;--neon:#3dffa2;--sky:#4cc9ff;--gold:#ffcf3f;--red:#ff5266;--orange:#ff8f3f;--shadow:0 10px 28px rgba(0,0,0,.45)}
@@ -14,7 +14,7 @@ body{margin:0;min-height:100vh;font-family:Rubik,system-ui,sans-serif;color:var(
 .wrap{max-width:560px;margin:0 auto;padding:14px 14px 40px}
 .hidden{display:none!important}
 /* mountain header */
-.mtn{position:relative;height:190px;border-radius:24px;overflow:hidden;margin-bottom:14px;box-shadow:var(--shadow);
+.mtnOld{position:relative;height:190px;border-radius:24px;overflow:hidden;margin-bottom:14px;box-shadow:var(--shadow);
  background:linear-gradient(#0e2b4a,#1b4f7a 60%,#2a6b8f)}
 .mtn svg{position:absolute;inset:0;width:100%;height:100%}
 .climber{position:absolute;font-size:30px;transform:translate(-50%,-80%);transition:all 1s;filter:drop-shadow(0 3px 3px rgba(0,0,0,.5))}
@@ -91,7 +91,7 @@ details.story summary{cursor:pointer;font-weight:900;color:var(--gold)}
 .wd.hit{background:var(--neon);color:#03220f}.wd.miss{background:var(--red)}
 .tipbox{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;color:#102;padding:10px 18px;border-radius:99px;font-weight:900;box-shadow:var(--shadow);z-index:90;opacity:0;transition:.2s;pointer-events:none}
 .tipbox.show{opacity:1}
-.combo{position:fixed;top:16px;left:50%;transform:translateX(-50%);font:22px "Russo One";color:var(--gold);text-shadow:0 2px 8px #000;z-index:95;opacity:0;transition:.2s}
+.combo{position:fixed;top:78px;left:50%;transform:translateX(-50%);font:22px "Russo One";color:var(--gold);text-shadow:0 2px 8px #000;z-index:95;opacity:0;transition:.2s}
 .combo.show{opacity:1}
 .res{text-align:center}
 .res .bigE{font-size:74px}
@@ -105,32 +105,70 @@ details.story summary{cursor:pointer;font-weight:900;color:var(--gold)}
 .confetti{position:fixed;top:-12px;width:9px;height:14px;z-index:99;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
 footer{text-align:center;color:var(--muted);font-size:12px;margin-top:10px}
+/* league header */
+.lg{border-radius:24px;padding:16px;margin-bottom:14px;box-shadow:var(--shadow);background:linear-gradient(135deg,#132a4a,#24124a);border:1px solid #2a4d75;position:relative;overflow:hidden}
+.lg:before{content:"🏀 🏎️ 🎾 🎳";position:absolute;left:-6px;bottom:-14px;font-size:46px;opacity:.12;letter-spacing:6px}
+.lg .t{font:24px "Russo One";color:var(--neon);text-shadow:0 0 14px rgba(61,255,162,.45);direction:ltr;text-align:right}
+.lg .t span{color:#fff}
+.lg .sub{color:#cfe9ff;font-size:13px;margin-top:2px}
+.rk{display:flex;align-items:center;gap:12px;margin-top:12px;background:rgba(0,0,0,.28);border-radius:16px;padding:10px 12px}
+.rk .ic{font-size:34px}.rk b{font:16px "Russo One";color:var(--gold);display:block}
+.rk .bar{height:8px;background:#2a3d63;border-radius:9px;overflow:hidden;margin-top:5px}.rk .bar div{height:100%;background:linear-gradient(90deg,var(--neon),var(--sky))}
+.rk small{color:var(--muted);font-size:12px;direction:ltr;display:block;text-align:right}
+.trophies{display:flex;gap:8px;margin-top:10px}
+.trophies div{flex:1;background:rgba(0,0,0,.25);border-radius:12px;padding:8px;text-align:center;font-size:12px;color:var(--muted)}
+.trophies b{display:block;font:20px "Russo One";color:#fff}
+/* arena */
+#arena{margin-bottom:10px}
+.ar{position:relative;height:132px;border-radius:20px;overflow:hidden;border:2px solid #2a4d75;box-shadow:var(--shadow);direction:ltr}
+.ar.bball{background:radial-gradient(ellipse at 50% 120%,#c9772f 0 40%,#a85a1f 41% 60%,#5a2f12 61%)}
+.ar.tennis{background:linear-gradient(#2f7a43,#25633a);}
+.ar.tennis:after{content:"";position:absolute;left:0;right:0;top:54%;height:4px;background:#fff;opacity:.8}
+.ar.bowl{background:repeating-linear-gradient(90deg,#d9a46a 0 22px,#cf9a5e 22px 44px)}
+.ar.race{background:#2b2f3a;height:132px}
+.sb{position:absolute;top:6px;left:50%;transform:translateX(-50%);display:flex;gap:6px;align-items:center;background:rgba(0,0,0,.65);padding:4px 10px;border-radius:12px;font:15px "Russo One";z-index:3;white-space:nowrap}
+.sb .y{color:var(--neon)}.sb .r{color:var(--red)}.sb .n{font-size:11px;color:#cfe9ff;font-family:Rubik}
+.hoop{position:absolute;top:38px;left:50%;transform:translateX(-50%);width:64px;height:12px;border:4px solid #ff5a1f;border-radius:50%;z-index:2}
+.board{position:absolute;top:30px;left:50%;transform:translateX(-50%);width:92px;height:52px;border:3px solid #fff;background:rgba(255,255,255,.15);border-radius:4px}
+.net{position:absolute;top:50px;left:50%;transform:translateX(-50%);width:48px;height:26px;background:repeating-linear-gradient(60deg,#fff 0 2px,transparent 2px 8px),repeating-linear-gradient(-60deg,#fff 0 2px,transparent 2px 8px);opacity:.75;clip-path:polygon(0 0,100% 0,82% 100%,18% 100%)}
+.tg{position:absolute;top:34px;left:50%;transform:translateX(-50%);font-size:40px;z-index:2;transition:.3s}
+.pins{position:absolute;top:36px;left:50%;transform:translateX(-50%);font-size:34px;letter-spacing:-8px;transition:.3s}
+.pins.fall{transform:translateX(-50%) rotate(80deg) translateY(-20px);opacity:.35}
+.ballx{position:absolute;bottom:8px;left:50%;transform:translate(-50%,0);font-size:32px;transition:all .55s cubic-bezier(.25,.8,.35,1);z-index:4}
+.fm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:38px "Russo One";text-shadow:0 4px 0 #000;opacity:0;transition:.2s;z-index:5;pointer-events:none}
+.fm.show{opacity:1}
+.lane{position:absolute;left:0;right:0;height:44px;border-bottom:2px dashed #ffffff55}
+.lane.l1{top:36px}.lane.l2{top:82px;border:none}
+.car{position:absolute;top:2px;font-size:32px;transition:left .6s cubic-bezier(.3,.8,.4,1);transform:scaleX(-1)}
+.flag{position:absolute;right:6px;top:34px;bottom:4px;width:18px;background:repeating-conic-gradient(#fff 0 25%,#000 0 50%) 0 0/9px 9px;opacity:.85}
+.clk{height:7px;background:rgba(0,0,0,.5);position:absolute;left:0;right:0;bottom:0;z-index:6}
+.clk div{height:100%;width:100%;background:var(--gold)}
+.fire{position:absolute;right:8px;top:8px;font:13px "Russo One";color:#ffb02e;z-index:3;text-shadow:0 0 8px #ff4d00}
+.result{font:34px "Russo One";margin:4px 0}
+.vs{display:flex;justify-content:center;align-items:center;gap:14px;font:30px "Russo One";direction:ltr;margin:6px 0}
+.vs small{display:block;font:12px Rubik;color:var(--muted)}
+.lvlup{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.78);z-index:120;flex-direction:column;font:30px "Russo One";color:var(--gold);text-align:center}
 </style>
 </head>
 <body>
 <div class="wrap">
  <section id="homeS">
-  <div class="mtn" id="mtn">
-   <svg viewBox="0 0 400 190" preserveAspectRatio="none">
-    <polygon points="0,190 70,110 120,140 210,28 300,120 340,95 400,150 400,190" fill="#123553"/>
-    <polygon points="210,28 238,58 225,55 210,66 196,54 184,58" fill="#e8f6ff"/>
-    <polygon points="0,190 40,160 90,175 150,150 220,172 290,150 350,170 400,160 400,190" fill="#0b2238"/>
-    <path id="trail" d="M30,175 C80,165 90,140 130,135 S180,95 170,80 S205,50 210,30" stroke="#ffcf3f" stroke-width="3" stroke-dasharray="6 6" fill="none" opacity=".8"/>
-    <text x="212" y="24" font-size="20">🚩</text>
-   </svg>
-   <div class="climber" id="climber">🧗</div>
-   <div class="ttl"><b class="en">Think About It!</b><span>Unit 1 · המסע לפסגה</span></div>
-   <div class="alt" id="alt"></div>
+  <div class="lg">
+   <div class="t">UNIT 1 <span>LEAGUE</span></div>
+   <div class="sub">Think About It! · 4 ענפי ספורט + גמר הגביע</div>
+   <div class="rk"><span class="ic" id="rkIc">🥉</span><div style="flex:1"><b id="rkName"></b><div class="bar"><div id="rkBar"></div></div><small id="rkTxt"></small></div></div>
+   <div class="trophies"><div><b id="tW">0</b>ניצחונות</div><div><b id="tS">0</b>⭐ כוכבים</div><div><b id="tB">0</b>🔥 רצף שיא</div></div>
   </div>
-  <button class="exam" id="examBtn"><span class="ic">🏔️</span><span>מבחן הפסגה<small>מבחן דמה: 20 שאלות כמו במבחן, ציון מ-100</small></span><span class="pr" id="examBest"></span></button>
+  <button class="exam" id="examBtn"><span class="ic">🏆</span><span>גמר הגביע<small>מבחן דמה: 20 שאלות כמו במבחן, ציון מ-100</small></span><span class="pr" id="examBest"></span></button>
   <div id="stations"></div>
   <button class="tips" id="tipsBtn">📘 הסברי דקדוק מהדף</button>
-  <footer>לא צריך מקלדת, הכל בלחיצות. 🔊 משמיע באנגלית. עוברים שלב עם 70% ומעלה</footer>
+  <footer>תשובה נכונה = נקודות לך · טעות = נקודות ליריב · ניצחון = 70% ומעלה · 🔊 משמיע באנגלית</footer>
  </section>
 
  <section id="gameS" class="hidden">
   <div class="top"><button class="back" id="backBtn">→</button><div class="hud" id="hud"></div></div>
   <div class="prog"><div id="pg"></div></div>
+  <div id="arena"></div>
   <div id="stage"></div>
  </section>
 </div>
@@ -267,19 +305,19 @@ function qSpell(d){const[s,a]=d;const ex="abcdefghiklmnoprstuy".split("").filter
 
 const take=(a,n)=>mix(a).slice(0,n);
 const STATIONS=[
- {id:"voc",name:"מחנה 1 · אוצר מילים",sub:"פירושים, השלמת משפטים, מצבים",ic:"📚",col:"#2a7de1",lv:[
+ {id:"voc",sp:"bball",rival:"🤖 Word Bots",name:"🏀 ליגת הסלים · אוצר מילים",sub:"פירושים, השלמת משפטים, מצבים",ic:"🏀",col:"#e0662a",lv:[
   ["מילים",()=>take(V,10).map((v,i)=>qTrans(v,3,i%2))],
   ["משפטים",()=>mix([...take(DEF.slice(0,10),4).map(d=>qDef(d,4)),...take(VB,4).map(b=>qVB(b,2)),...take(SIT,4).map(qSit)])],
   ["כתיבה",()=>mix([...take(DEF,5).map(qSpell),...take(DEF,2).map(d=>qDef(d,10)),...take(VB,3).map(b=>qVB(b,4))])]]},
- {id:"gram",name:"מחנה 2 · דקדוק",sub:"am/is/are · have/has · הווה פשוט",ic:"🧩",col:"#8a4fe8",lv:[
+ {id:"gram",sp:"race",rival:"🚙 Grammar Gang",name:"🏎️ גרנד פרי הדקדוק",sub:"am/is/are · have/has · הווה פשוט",ic:"🏎️",col:"#d63345",lv:[
   ["להיות / יש",()=>mix([...take(BE,5).map(x=>qBe(x,2)),...take(HV,5).map(qHv)])],
   ["הווה פשוט",()=>mix([...take(BE,3).map(x=>qBe(x,3)),...take(MIX,3).map(qMix),...take(PS,4).map(x=>qPS(x,3))])],
   ["אלוף דקדוק",()=>mix([...take(PS,5).map(x=>qPS(x,4)),...take(MIX,2).map(qMix),...Array.from({length:3},qFixSent)])]]},
- {id:"read",name:"מחנה 3 · הבנת הנקרא",sub:"A Day on the Mountain",ic:"📖",col:"#e5394f",lv:[
+ {id:"read",sp:"tennis",rival:"🦊 Text Foxes",name:"🎾 טורניר הקריאה",sub:"A Day on the Mountain",ic:"🎾",col:"#2f9e55",lv:[
   ["נכון / לא נכון",()=>take(TF,8).map(qTF)],
   ["בחירת תשובה",()=>mix([...take(TF,4).map(qTF),...take(RMC.slice(0,3),3).map(x=>qRMC(x,2)),...take(RMC.slice(3),2).map(x=>qRMC(x,3))])],
   ["בלש טקסט",()=>mix([...take(FIND,4).map(qFind),...take(RMC.slice(3),4).map(x=>qRMC(x,3))])]]},
- {id:"write",name:"מחנה 4 · כתיבה",sub:"משפטים לפי כרטיס מידע",ic:"✍️",col:"#ff8f3f",lv:[
+ {id:"write",sp:"bowl",rival:"🐻 Pen Bears",name:"🎳 אליפות הכתיבה",sub:"משפטים לפי כרטיס מידע",ic:"🎳",col:"#8a4fe8",lv:[
   ["משפט נכון",()=>Array.from({length:8},(_,i)=>qWriteChoose(i%2?"Omer":"Dina"))],
   ["בנה משפט",()=>Array.from({length:6},(_,i)=>qWriteTiles(i%2?"Omer":"Dina",0))],
   ["מאסטר כתיבה",()=>Array.from({length:6},(_,i)=>qWriteTiles(i%2?"Omer":"Dina",1))]]}];
@@ -290,31 +328,62 @@ function examQs(){return[
  qWriteChoose("Dina"),qWriteChoose("Omer"),qWriteTiles(pick(["Dina","Omer"]),0),qWriteTiles(pick(["Dina","Omer"]),1)].map((q,i)=>(q.sec=i<6?0:i<12?1:i<16?2:3,q))}
 const SECN=["📚 אוצר מילים","🧩 דקדוק","📖 הבנת הנקרא","✍️ כתיבה"];
 
+/* ================= LEAGUE ================= */
+const RANKS=[[0,"🥉","Rookie"],[60,"🎽","Amateur"],[150,"🥈","Semi-Pro"],[300,"⚡","Pro"],[500,"🎯","Starter"],[800,"🥇","Star"],
+ [1200,"🧢","Captain"],[1700,"🌟","All-Star"],[2400,"💎","MVP"],[3200,"🏆","Champion"],[4200,"👑","Legend"],[5500,"🐐","G.O.A.T"]];
+let xp=store.get("u1xp",0),wins=store.get("u1wins",0),bestStreak=store.get("u1best",0);
+function rankOf(x){let i=0;RANKS.forEach((r,k)=>{if(x>=r[0])i=k});return i}
+function drawRank(){const i=rankOf(xp),r=RANKS[i],n=RANKS[i+1];$("rkIc").textContent=r[1];$("rkName").textContent=`Lv ${i+1} · ${r[2]}`;
+ $("rkBar").style.width=n?((xp-r[0])/(n[0]-r[0])*100)+"%":"100%";$("rkTxt").textContent=n?`${xp} / ${n[0]} XP`:`${xp} XP · MAX`;
+ $("tW").textContent=wins;$("tS").textContent=starsTotal();$("tB").textContent=bestStreak}
+function addXP(n){const b=rankOf(xp);xp+=n;store.set("u1xp",xp);const a=rankOf(xp);
+ if(a>b){const d=document.createElement("div");d.className="lvlup";d.innerHTML=`<div>LEVEL UP!</div><div style="font-size:60px;margin:10px 0">${RANKS[a][1]}</div><div>Lv ${a+1} · ${RANKS[a][2]}</div>`;document.body.appendChild(d);confetti();setTimeout(()=>d.remove(),1900)}}
+const SPORT={bball:{ball:"🏀",hit:"SWISH!",miss:"BLOCKED!",bonus:"🔥 ON FIRE"},tennis:{ball:"🎾",hit:"ACE!",miss:"OUT!",bonus:"🔥 IN THE ZONE"},
+ bowl:{ball:"🎳",hit:"STRIKE!",miss:"GUTTER!",bonus:"🔥 TURKEY"},race:{hit:"BOOST!",miss:"SPIN OUT!",bonus:"🔥 NITRO"}};
+function arenaHTML(){const sp=G.sp,me=`<span class="n">YOU</span> <span class="y">${G.me}</span> : <span class="r">${G.rv}</span> <span class="n">${G.rival}</span>`;
+ let h=`<div class="ar ${sp}"><div class="sb">${me}</div>${G.streak>=3?`<div class="fire">${SPORT[sp].bonus}</div>`:""}`;
+ if(sp==="race"){const mx=Math.max(20,G.qs.length*2.4),p=v=>Math.min(86,4+v/mx*82);
+  h+=`<div class="flag"></div><div class="lane l1"><span class="car" id="carMe" style="left:${p(G.meP||0)}%">🏎️</span></div><div class="lane l2"><span class="car" id="carRv" style="left:${p(G.rvP||0)}%">🚙</span></div>`;G.pos=p}
+ else if(sp==="bball")h+=`<div class="board"></div><div class="hoop"></div><div class="net"></div><div class="ballx" id="bx">🏀</div>`;
+ else if(sp==="tennis")h+=`<div class="tg" id="tgt">🦊</div><div class="ballx" id="bx">🎾</div>`;
+ else h+=`<div class="pins" id="pins" style="font-size:46px;letter-spacing:0">🎳</div><div class="ballx" id="bx" style="font-size:26px">🔵</div>`;
+ return h+`<div class="fm" id="fm"></div><div class="clk"><div id="clkb" style="width:${G.clock?100:0}%"></div></div></div>`}
+function drawArena(){$("arena").innerHTML=arenaHTML()}
+function playArena(ok,pts){const sp=G.sp,f=$("fm"),bx=$("bx");if(!f)return;
+ if(sp==="race"){if(ok){G.meP=(G.meP||0)+pts;$("carMe").style.left=G.pos(G.meP)+"%"}else{G.rvP=(G.rvP||0)+pts;$("carRv").style.left=G.pos(G.rvP)+"%"}}
+ else if(bx){if(ok){bx.style.bottom=sp==="bball"?"74px":"70px";bx.style.fontSize="22px";if(sp==="bowl")setTimeout(()=>{const p=$("pins");if(p)p.classList.add("fall")},380)}
+  else{bx.style.left=(Math.random()<.5?"12%":"88%");bx.style.bottom="90px";bx.style.opacity=".5"}}
+ setTimeout(()=>{if(!$("fm"))return;f.textContent=ok?SPORT[sp].hit:SPORT[sp].miss;f.style.color=ok?"var(--gold)":"var(--red)";f.classList.add("show");
+  const sb=document.querySelector(".sb");if(sb)sb.innerHTML=`<span class="n">YOU</span> <span class="y">${G.me}</span> : <span class="r">${G.rv}</span> <span class="n">${G.rival}</span>`},420)}
+function startClock(sec){clearInterval(G.ck);if(!sec)return;const t0=Date.now(),id=G.i;
+ G.ck=setInterval(()=>{const left=sec-(Date.now()-t0)/1000,el=$("clkb");if(el){el.style.width=Math.max(0,left/sec*100)+"%";el.style.background=left<sec*.3?"var(--red)":"var(--gold)"}
+  if(left<=0){clearInterval(G.ck);if(G.lock||G.i!==id)return;const q=G.qs[G.i];
+   if(q.t==="mc"){const e=document.querySelectorAll(".opt")[q.opts.indexOf(q.ans)];if(e)e.classList.add("right")}
+   if(q.t==="find")document.querySelectorAll(".wd").forEach(x=>{if(x.dataset.w===q.ans)x.classList.add("hit")});
+   G.timeout=1;done(false)}},100)}
+
 /* ================= HOME ================= */
 function starsTotal(){let t=0;STATIONS.forEach(s=>s.lv.forEach((_,i)=>t+=(prog[s.id+i]||0)));return t}
-function renderHome(){const max=36,t=starsTotal(),pct=t/max;
- const path=document.querySelector("#trail"),L=path.getTotalLength(),pt=path.getPointAtLength(L*pct),box=$("mtn").getBoundingClientRect();
- $("climber").style.left=(pt.x/400*100)+"%";$("climber").style.top=(pt.y/190*100)+"%";
- $("alt").innerHTML=`${Math.round(pct*2800)} m <small>⭐ ${t}/${max}</small>`;
+function renderHome(){drawRank();
  $("examBest").textContent=examBest!=null?`🏆 ${examBest}`:"";
  $("stations").innerHTML=STATIONS.map(s=>`<div class="station"><div class="st-h"><div class="st-ic" style="background:${s.col}">${s.ic}</div><div><b>${s.name}</b><small>${s.sub}</small></div></div>
   <div class="lvls">${s.lv.map((l,i)=>{const st=prog[s.id+i]||0,lock=i>0&&!prog[s.id+(i-1)],nx=!lock&&!st;
-   return `<button class="lv ${lock?"lock":""} ${nx?"next":""}" data-s="${s.id}" data-l="${i}" ${lock?"disabled":""}>${lock?"🔒 ":""}שלב ${i+1}<br>${l[0]}<span class="s">${"⭐".repeat(st)}${"☆".repeat(3-st)}</span></button>`}).join("")}</div></div>`).join("");
+   return `<button class="lv ${lock?"lock":""} ${nx?"next":""}" data-s="${s.id}" data-l="${i}" ${lock?"disabled":""}>${lock?"🔒 ":""}משחק ${i+1}<br>${l[0]}<span class="s">${"⭐".repeat(st)}${"☆".repeat(3-st)}</span></button>`}).join("")}</div></div>`).join("");
  document.querySelectorAll(".lv").forEach(b=>b.onclick=()=>{if(!b.disabled)startLevel(b.dataset.s,+b.dataset.l)})}
 function showS(id){["homeS","gameS"].forEach(x=>$(x).classList.toggle("hidden",x!==id));scrollTo(0,0)}
-function goHome(){G={};showS("homeS");renderHome()}
+function goHome(){clearInterval(G.ck);G={};showS("homeS");$("arena").innerHTML="";renderHome()}
 
 /* ================= RUNNER ================= */
 let G={};
-function startLevel(sid,l){const s=STATIONS.find(x=>x.id===sid);G={sid,l,s,qs:s.lv[l][1](),i:0,ok:0,streak:0,title:`${s.ic} ${s.lv[l][0]}`};showS("gameS");nextQ()}
-function startExam(){G={exam:1,qs:examQs(),i:0,ok:0,streak:0,secOk:[0,0,0,0],secN:[0,0,0,0],title:"🏔️ מבחן הפסגה"};G.qs.forEach(q=>G.secN[q.sec]++);showS("gameS");nextQ()}
-function hud(){$("hud").innerHTML=`<span>${G.title}</span><span><b>${G.i+1}</b>/${G.qs.length}</span><span>✅ ${G.ok}</span>`;$("pg").style.width=(G.i/G.qs.length*100)+"%"}
+function startLevel(sid,l){const s=STATIONS.find(x=>x.id===sid);G={sid,l,s,qs:s.lv[l][1](),i:0,ok:0,streak:0,me:0,rv:0,sp:s.sp,rival:s.rival,clock:[0,25,15][l],mult:l+1,title:`${s.ic} ${s.lv[l][0]}`};showS("gameS");nextQ()}
+function startExam(){G={exam:1,qs:examQs(),i:0,ok:0,streak:0,me:0,rv:0,sp:"bball",rival:"👑 Champions",clock:25,mult:3,secOk:[0,0,0,0],secN:[0,0,0,0],title:"🏆 גמר הגביע"};G.qs.forEach(q=>G.secN[q.sec]++);showS("gameS");nextQ()}
+function hud(){$("hud").innerHTML=`<span>${G.title}</span><span><b>${G.i+1}</b>/${G.qs.length}</span><span>${G.clock?"⏱️ "+G.clock+"s":"🟢 ללא שעון"}</span>`;$("pg").style.width=(G.i/G.qs.length*100)+"%"}
 function storyHTML(open,find){const words=new Set(V.flatMap(v=>v.en.split(" ")).filter(w=>w.length>3&&w!=="take"));
  const tok=STORY.map(p=>`<p>${p.split(" ").map(w=>{const c=w.replace(/[^A-Za-z']/g,"").toLowerCase(),base=c.replace(/(es|s)$/,"");
   const v=words.has(c)||words.has(base)||words.has(c.replace(/s$/,""));return `<span class="wd ${v&&!find?"v":""}" data-w="${c}">${w}</span>`}).join(" ")}</p>`).join("");
  return `<details class="story" ${open?"open":""}><summary>📖 A Day on the Mountain</summary><div class="storytxt"><h4>A Day on the Mountain</h4>${tok}</div></details>`}
 function ffHTML(n){return `<div class="ff">${KIDS[n].rows.map(r=>`<span>${r[0]}</span><span>${r[1]}</span>`).join("")}</div>`}
-function nextQ(){if(G.i>=G.qs.length)return finish();hud();const q=G.qs[G.i];G.lock=0;G.findMiss=0;
+function nextQ(){clearInterval(G.ck);if(G.i>=G.qs.length)return finish();hud();const q=G.qs[G.i];G.lock=0;G.findMiss=0;G.timeout=0;drawArena();
  let h=`<div class="card"><span class="kind">${q.kind}</span>${q.ff?ffHTML(q.ff)+"<div style='height:10px'></div>":""}${q.q}`;
  if(q.sayT&&q.t!=="find")h+=`<div style="text-align:center;margin-top:6px"><button class="spk" id="spk">🔊</button></div>`;
  if(q.t==="mc")h+=`<div class="opts ${q.two?"two":""}">${q.opts.map((o,k)=>`<button class="opt ${q.optEn?"en":""}" data-k="${k}">${o}</button>`).join("")}</div>`;
@@ -327,6 +396,7 @@ function nextQ(){if(G.i>=G.qs.length)return finish();hud();const q=G.qs[G.i];G.l
   if(q.t==="find"){if(G.lock)return;const ok=w===q.ans||w.replace(/s$/,"")===q.ans.replace(/s$/,"");sp.classList.add(ok?"hit":"miss");
    if(ok){say(sp.textContent.replace(/[^A-Za-z']/g,""));done(true)}else{setTimeout(()=>sp.classList.remove("miss"),500);G.findMiss=(G.findMiss||0)+1;sfx(false);if(G.findMiss>=2){G.findMiss=0;document.querySelectorAll(".wd").forEach(x=>{if(x.dataset.w===q.ans)x.classList.add("hit")});done(false)}}return}
   const v=V.find(x=>x.en.split(" ").some(p=>p.length>3&&(w===p||w.replace(/(es|s)$/,"")===p||w.replace(/s$/,"")===p)));if(v)tip(`${v.en} = ${v.he}`)});
+ startClock(G.clock?G.clock*(q.t==="mc"?1:2):0);
  if(q.t==="mc"){if(q.autoSay)say(q.sayT);document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(G.lock)return;const ok=q.opts[+b.dataset.k]===q.ans;
   b.classList.add(ok?"right":"wrong");if(!ok)document.querySelectorAll(".opt")[q.opts.indexOf(q.ans)].classList.add("right");done(ok)})}
  if(q.t==="tiles"){const sel=[];const draw=()=>{$("ans").innerHTML=sel.map((k,j)=>`<button class="tile" data-j="${j}">${q.tiles[k]}</button>`).join("");
@@ -345,32 +415,37 @@ function nextQ(){if(G.i>=G.qs.length)return finish();hud();const q=G.qs[G.i];G.l
      setTimeout(()=>{sel.length=0;draw();slots.forEach(s=>s.style.borderColor="")},900);return}
     slots.forEach(s=>s.style.borderColor=ok?"var(--neon)":"var(--red)");q.after=`${q.ans} = ${enHe(q.ans)}`;if(!ok)q.after="המילה הנכונה: <b class='en'>"+q.ans+"</b> ("+enHe(q.ans)+")";done(ok&&!q.tried?true:ok?"half":false)}})}
 }
-function done(ok){G.lock=1;const q=G.qs[G.i];const good=ok===true||ok==="half";
- if(good){G.ok+=ok==="half"?.5:1;G.streak++;if(G.exam)G.secOk[q.sec]+=ok==="half"?.5:1;sfx(true);if(G.streak>=3&&G.streak%3===0)flashCombo(G.streak)}else{G.streak=0;sfx(false)}
+function done(ok){G.lock=1;clearInterval(G.ck);const q=G.qs[G.i];const good=ok===true||ok==="half";let pts;
+ if(good){G.ok+=ok==="half"?.5:1;G.streak++;if(G.exam)G.secOk[q.sec]+=ok==="half"?.5:1;sfx(true);if(G.streak>=3&&G.streak%3===0)flashCombo(G.streak);
+  pts=ok==="half"?1:(G.streak>=3?3:2);G.me+=pts;addXP(pts*G.mult);if(G.streak>bestStreak){bestStreak=G.streak;store.set("u1best",bestStreak)}}
+ else{G.streak=0;sfx(false);pts=4;G.rv+=pts}
+ playArena(good,pts);
  if(q.t==="mc"&&!q.noSay)say(q.sayA?q.ans:(q.sayT.includes("___")?q.ans:q.sayT));
  const fb=good?`<div class="fb ok">✅ ${pick(["Great!","Excellent!","Perfect!","Well done!","Super!"])} ${q.after?"<br>"+q.after:""}</div>`
-  :`<div class="fb no">❌ לא נכון.${q.t==="mc"?` התשובה: <b class="en">${q.ans}</b>`:""}${q.after?"<br>"+q.after:""}${q.rule?`<span class="rule">${q.rule}</span>`:""}</div>`;
+  :`<div class="fb no">${G.timeout?"⏰ נגמר הזמן!":"❌ לא נכון."}${q.t==="mc"?` התשובה: <b class="en">${q.ans}</b>`:""}${q.after?"<br>"+q.after:""}${q.rule?`<span class="rule">${q.rule}</span>`:""}</div>`;
  $("fbw").innerHTML=fb+(good?"":`<div class="row" style="margin-top:10px"><button class="btn b-s" id="nx">המשך ←</button></div>`);
  if(good)setTimeout(()=>{G.i++;nextQ()},q.after?1700:1000);else $("nx").onclick=()=>{G.i++;nextQ()};
  if(!good)$("fbw").scrollIntoView({behavior:"smooth",block:"nearest"})}
-function finish(){$("pg").style.width="100%";const n=G.qs.length,pct=G.ok/n;
+function finish(){clearInterval(G.ck);$("pg").style.width="100%";const n=G.qs.length,pct=G.ok/n;
+ const won=pct>=.7;if(won){wins++;store.set("u1wins",wins)}
+ const vs=`<div class="vs"><div>${G.me}<small>YOU</small></div><div style="color:var(--muted)">:</div><div style="color:var(--red)">${G.rv}<small>${G.rival}</small></div></div>`;
  if(G.exam){const sc=Math.round(pct*100);if(examBest==null||sc>examBest){examBest=sc;store.set("u1exam",sc)}if(sc>=70)confetti();
-  $("stage").innerHTML=`<div class="card res"><div class="bigE">${sc>=90?"🏔️🚩":sc>=70?"🧗":"⛺"}</div><h2>מבחן הפסגה</h2><div class="grade">${sc}</div>
-   <p class="muted">${sc>=90?"הגעת לפסגה! מוכן למבחן":sc>=70?"טוב מאוד! עוד קצת תרגול ואתה בפסגה":"כדאי לחזור על המחנות ולנסות שוב"}</p>
+  $("stage").innerHTML=`<div class="card res"><div class="bigE">${sc>=90?"🏆":sc>=70?"🥈":"💪"}</div><h2>גמר הגביע</h2>${vs}<div class="grade">${sc}</div>
+   <p class="muted">${sc>=90?"זכית בגביע! מוכן למבחן":sc>=70?"משחק חזק! עוד קצת אימון והגביע שלך":"כדאי לחזור על הענפים ולנסות שוב"}</p>
    <div class="brk">${SECN.map((s,i)=>`<div>${s}<br><b>${G.secOk[i]}/${G.secN[i]}</b></div>`).join("")}</div>
-   <div class="row"><button class="btn b-d" id="hm">למפה</button><button class="btn b-y" id="again">מבחן חדש</button></div></div>`;
+   <div class="row"><button class="btn b-d" id="hm">לטבלת הליגה</button><button class="btn b-y" id="again">גמר חדש</button></div></div>`;
   $("hm").onclick=goHome;$("again").onclick=startExam;return}
  const st=pct>=1?3:pct>=.85?2:pct>=.7?1:0,key=G.sid+G.l,prev=prog[key]||0;if(st>prev){prog[key]=st;store.set("u1prog",prog)}if(st)confetti();
  const nextL=G.l<2&&st?G.l+1:null;
- $("stage").innerHTML=`<div class="card res"><div class="bigE">${st?"🏅":"⛺"}</div><h2>${G.title}</h2><p style="font-size:18px">${G.ok} מתוך ${n} נכונות</p>
-  <div class="stars">${"⭐".repeat(st)}${"☆".repeat(3-st)}</div><p class="muted">${st?(st<3?"ל-3 כוכבים צריך את כל התשובות נכונות":"מושלם!"):"צריך 70% כדי לעבור את השלב. נסה שוב!"}</p>
-  <div class="row"><button class="btn b-d" id="hm">למפה</button><button class="btn b-s" id="again">שוב</button>${nextL!=null?`<button class="btn b-g" id="nxl">שלב ${nextL+1} ←</button>`:""}</div></div>`;
+ $("stage").innerHTML=`<div class="card res"><div class="result" style="color:${won?"var(--gold)":"var(--red)"}">${won?"🏆 VICTORY!":"💔 DEFEAT"}</div>${vs}<h2>${G.title}</h2><p style="font-size:18px">${G.ok} מתוך ${n} נכונות</p>
+  <div class="stars">${"⭐".repeat(st)}${"☆".repeat(3-st)}</div><p class="muted">${st?(st<3?"ל-3 כוכבים צריך את כל התשובות נכונות":"מושלם!"):"היריב ניצח הפעם. צריך 70% כדי לנצח, נסה שוב!"}</p>
+  <div class="row"><button class="btn b-d" id="hm">לליגה</button><button class="btn b-s" id="again">משחק חוזר</button>${nextL!=null?`<button class="btn b-g" id="nxl">משחק ${nextL+1} ←</button>`:""}</div></div>`;
  $("hm").onclick=goHome;$("again").onclick=()=>startLevel(G.sid,G.l);if(nextL!=null)$("nxl").onclick=()=>startLevel(G.sid,nextL)}
-function showTips(){G={};showS("gameS");$("hud").innerHTML=`<span>📘 הסברי דקדוק</span>`;$("pg").style.width="0";
+function showTips(){clearInterval(G.ck);G={};$("arena").innerHTML="";showS("gameS");$("hud").innerHTML=`<span>📘 הסברי דקדוק</span>`;$("pg").style.width="0";
  $("stage").innerHTML=Object.values(TIP).map(t=>`<div class="rulecard">${t}</div>`).join("")+`<div class="row"><button class="btn b-s" id="hm">חזרה</button></div>`;$("hm").onclick=goHome}
 
 $("examBtn").onclick=startExam;$("tipsBtn").onclick=showTips;$("backBtn").onclick=goHome;
-renderHome();addEventListener("resize",renderHome);
+renderHome();
 </script>
 </body>
 </html>
