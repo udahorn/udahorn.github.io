@@ -3,211 +3,191 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>Unit 1 Sports League 🏀🏎️🎾🎳</title>
+<title>English League ⚽ Unit 1</title>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&family=Russo+One&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#07131f;--panel:#10233a;--panel2:#173252;--ink:#eef6ff;--muted:#8fb0cc;--neon:#3dffa2;--sky:#4cc9ff;--gold:#ffcf3f;--red:#ff5266;--orange:#ff8f3f;--shadow:0 10px 28px rgba(0,0,0,.45)}
+:root{--bg:#0b1020;--panel:#141b33;--panel2:#1c2547;--ink:#eef2ff;--muted:#8f9bc7;--neon:#39ff88;--blue:#3fa9ff;--gold:#ffd23f;--red:#ff4d5e;--purple:#a46bff;--shadow:0 10px 30px rgba(0,0,0,.45)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;min-height:100vh;font-family:Rubik,system-ui,sans-serif;color:var(--ink);background:var(--bg);
- background-image:radial-gradient(circle at 80% 0%,rgba(76,201,255,.18),transparent 45%),radial-gradient(circle at 0% 70%,rgba(61,255,162,.1),transparent 40%);background-attachment:fixed}
-.en{font-family:"Russo One",Rubik,sans-serif;direction:ltr;unicode-bidi:isolate}
-.wrap{max-width:560px;margin:0 auto;padding:14px 14px 40px}
+ background-image:radial-gradient(circle at 20% 0%,rgba(57,255,136,.14),transparent 40%),radial-gradient(circle at 100% 60%,rgba(63,169,255,.14),transparent 40%);background-attachment:fixed}
+.en{font-family:"Russo One",Rubik,sans-serif;direction:ltr;unicode-bidi:isolate;letter-spacing:.5px}
+.wrap{max-width:540px;margin:0 auto;padding:14px 14px 40px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.logo{font:24px "Russo One";color:var(--neon);text-shadow:0 0 14px rgba(57,255,136,.5)}
+.logo span{color:var(--ink)}
+.xp{background:var(--panel);border:1px solid #27325e;border-radius:14px;padding:6px 12px;text-align:left;min-width:150px}
+.xp .r{font-weight:900;font-size:14px;color:var(--gold)}
+.xp .b{height:6px;background:#27325e;border-radius:9px;margin-top:4px;overflow:hidden}
+.xp .b div{height:100%;background:linear-gradient(90deg,var(--neon),var(--blue))}
+.xp small{color:var(--muted);font-size:11px;direction:ltr;display:block}
+.mode .hs:empty{display:none}
+.panel{background:var(--panel);border:1px solid #232d57;border-radius:22px;padding:16px;box-shadow:var(--shadow);margin-bottom:14px}
+.lbl{font-size:13px;color:var(--muted);margin:10px 0 6px}
+.filters{display:flex;gap:8px}
+.f{flex:1;border:2px solid #2b3768;background:transparent;color:var(--ink);border-radius:12px;padding:9px 4px;font:700 14px Rubik;cursor:pointer}
+.f.on{background:var(--neon);border-color:var(--neon);color:#062312}
+.f.d1.on{background:var(--gold);border-color:var(--gold)}.f.d2.on{background:var(--red);border-color:var(--red);color:#fff}
+h2{margin:0;font-size:20px}
+.muted{color:var(--muted);font-size:14px;margin:4px 0 0}
+.career{width:100%;border:none;border-radius:22px;padding:18px;margin-bottom:14px;cursor:pointer;color:#1a1300;text-align:right;
+ background:linear-gradient(135deg,#ffe066,#ffb703);box-shadow:0 0 0 2px #ffd23f55,var(--shadow);display:flex;align-items:center;gap:14px;font:900 22px Rubik}
+.career .ic{font-size:44px}.career small{display:block;font:500 13px Rubik;opacity:.8}
+.career .pr{margin-right:auto;font:16px "Russo One";background:rgba(0,0,0,.15);padding:6px 10px;border-radius:10px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mode{position:relative;overflow:hidden;border:none;border-radius:20px;padding:16px 10px;color:#fff;font:900 17px Rubik;cursor:pointer;box-shadow:var(--shadow);text-align:right;min-height:112px}
+.mode .ic{font-size:32px;display:block;margin-bottom:6px}
+.mode small{display:block;font-weight:400;font-size:12px;opacity:.85;margin-top:3px}
+.mode .hs{position:absolute;top:10px;left:10px;font:11px "Russo One";background:rgba(0,0,0,.3);padding:3px 7px;border-radius:8px}
+.mode .new{position:absolute;top:10px;left:10px;font:900 11px Rubik;background:var(--gold);color:#000;padding:3px 7px;border-radius:8px}
+.mode:active,.career:active{transform:scale(.97)}
+.m1{background:linear-gradient(135deg,#1d8f4e,#0f5c31)}.m2{background:linear-gradient(135deg,#e53950,#9b1730)}
+.m3{background:linear-gradient(135deg,#2f7de1,#1a4a9c)}.m4{background:linear-gradient(135deg,#8a4fe8,#5326a6)}
+.m5{background:linear-gradient(135deg,#f5a623,#b86b00)}.m6{background:linear-gradient(135deg,#14b8c4,#0b6f80)}
+.m7{background:linear-gradient(135deg,#444c6e,#1f2440)}.m9{background:linear-gradient(135deg,#ff8a3d,#c2410c)}.m10{background:linear-gradient(135deg,#e11d48,#7f1d1d)}.m8{background:linear-gradient(135deg,#0f9d58,#065c32)}
 .hidden{display:none!important}
-/* mountain header */
-.mtnOld{position:relative;height:190px;border-radius:24px;overflow:hidden;margin-bottom:14px;box-shadow:var(--shadow);
- background:linear-gradient(#0e2b4a,#1b4f7a 60%,#2a6b8f)}
-.mtn svg{position:absolute;inset:0;width:100%;height:100%}
-.climber{position:absolute;font-size:30px;transform:translate(-50%,-80%);transition:all 1s;filter:drop-shadow(0 3px 3px rgba(0,0,0,.5))}
-.mtn .ttl{position:absolute;top:12px;right:16px;text-align:right}
-.mtn .ttl b{font:22px "Russo One";display:block;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.5)}
-.mtn .ttl span{font-size:13px;color:#cfe9ff}
-.mtn .alt{position:absolute;bottom:12px;right:16px;background:rgba(0,0,0,.4);padding:6px 12px;border-radius:12px;font:15px "Russo One"}
-.mtn .alt small{font:12px Rubik;color:#cfe9ff;margin-right:4px}
-/* stations */
-.station{background:var(--panel);border:1px solid #1f3e63;border-radius:22px;padding:14px;margin-bottom:12px;box-shadow:var(--shadow)}
-.st-h{display:flex;align-items:center;gap:12px;margin-bottom:10px}
-.st-ic{width:50px;height:50px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:28px;flex:none}
-.st-h b{font-size:18px;display:block}.st-h small{color:var(--muted);font-size:12.5px}
-.lvls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.lv{border:2px solid #2a4d75;background:var(--panel2);color:var(--ink);border-radius:14px;padding:9px 4px;cursor:pointer;font:700 13px Rubik;text-align:center}
-.lv .s{display:block;font-size:14px;margin-top:3px;letter-spacing:1px}
-.lv.lock{opacity:.4;cursor:default}
-.lv.next{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,207,63,.25)}
-.exam{width:100%;border:none;border-radius:22px;padding:18px;cursor:pointer;color:#1d1300;text-align:right;display:flex;align-items:center;gap:14px;font:900 21px Rubik;
- background:linear-gradient(135deg,#ffe066,#ff9f1c);box-shadow:var(--shadow);margin-bottom:12px}
-.exam .ic{font-size:42px}.exam small{display:block;font:500 13px Rubik;opacity:.8}.exam .pr{margin-right:auto;font:16px "Russo One";background:rgba(0,0,0,.15);padding:6px 10px;border-radius:10px}
-.tips{width:100%;border:2px dashed #2a4d75;background:transparent;color:var(--ink);border-radius:18px;padding:12px;font:700 15px Rubik;cursor:pointer;margin-bottom:12px}
-/* game */
-.top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
 .back{border:none;background:var(--panel2);color:var(--ink);border-radius:14px;width:44px;height:44px;font-size:20px;cursor:pointer;flex:none}
-.hud{flex:1;display:flex;justify-content:space-between;align-items:center;background:var(--panel);border-radius:14px;padding:8px 14px;font:14px "Russo One";gap:6px}
+.hud{flex:1;display:flex;justify-content:space-between;align-items:center;background:var(--panel);border-radius:14px;padding:8px 14px;font:15px "Russo One";gap:8px}
 .hud b{color:var(--neon)}
-.prog{height:8px;background:var(--panel2);border-radius:9px;overflow:hidden;margin-bottom:12px}
-.prog div{height:100%;width:0;background:linear-gradient(90deg,var(--sky),var(--neon));transition:width .3s}
-.card{background:var(--panel);border:1px solid #1f3e63;border-radius:22px;padding:18px;box-shadow:var(--shadow);margin-bottom:12px}
-.kind{display:inline-block;font-size:12px;color:var(--gold);border:1px solid #5a4a12;border-radius:9px;padding:3px 9px;margin-bottom:8px}
-.q{font-size:20px;font-weight:700;line-height:1.5}
-.q.en{font:21px "Russo One";line-height:1.55;text-align:left}
-.blank{display:inline-block;min-width:60px;border-bottom:3px dashed var(--gold);color:var(--gold);text-align:center}
-.qhe{color:var(--muted);font-size:14px;margin-top:6px}
-.big{font:36px "Russo One";direction:ltr;text-align:center;margin:6px 0}
-.bighe{font-size:30px;font-weight:900;text-align:center;margin:6px 0}
-.spk{border:none;background:var(--panel2);color:var(--ink);border-radius:50%;width:42px;height:42px;font-size:19px;cursor:pointer;vertical-align:middle;margin:0 6px}
-.opts{display:grid;gap:10px;margin-top:14px}
+.prog{height:8px;background:var(--panel2);border-radius:9px;overflow:hidden;margin-bottom:14px}
+.prog div{height:100%;width:0;background:var(--neon);transition:width .3s}
+.clk{height:8px;background:var(--panel2);border-radius:9px;overflow:hidden;margin:8px 0}
+.clk div{height:100%;width:100%;background:var(--gold)}
+.big{text-align:center}
+.w{font:38px "Russo One";direction:ltr;margin:6px 0;word-break:break-word}
+.he{font-size:26px;font-weight:700}
+.tag{display:inline-block;font-size:12px;color:var(--muted);border:1px solid #2b3768;border-radius:9px;padding:3px 9px}
+.spk{border:none;background:var(--panel2);color:var(--ink);border-radius:50%;width:54px;height:54px;font-size:24px;cursor:pointer;margin:8px}
+.opts{display:grid;gap:10px;margin-top:12px}
 .opts.two{grid-template-columns:1fr 1fr}
-.opt{border:2px solid #2a4d75;background:var(--panel2);color:var(--ink);border-radius:16px;padding:14px 10px;font:700 17px Rubik;cursor:pointer;transition:.15s;line-height:1.35}
-.opt.en{font:16px "Russo One";direction:ltr}
-.opt.right{background:var(--neon);border-color:var(--neon);color:#03220f;animation:pop .3s}
+.opt{border:2px solid #2b3768;background:var(--panel2);color:var(--ink);border-radius:16px;padding:14px 8px;font:700 18px Rubik;cursor:pointer;transition:.15s}
+.opt.en{font:16px "Russo One"}
+.opt.right{background:var(--neon);border-color:var(--neon);color:#062312;animation:pop .3s}
 .opt.wrong{background:var(--red);border-color:var(--red);color:#fff;animation:shake .3s}
-@keyframes pop{50%{transform:scale(1.05)}}
-@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
-.fb{margin-top:12px;border-radius:16px;padding:12px 14px;font-size:15px;line-height:1.55}
-.fb.ok{background:#0f4a30;color:#c9ffe3}.fb.no{background:#4a1520;color:#ffd9de}
-.fb .rule{display:block;margin-top:6px;background:rgba(0,0,0,.25);border-radius:10px;padding:8px 10px;font-size:14px}
+.opt.out{visibility:hidden}
 .row{display:flex;gap:10px}
-.btn{flex:1;border:none;border-radius:16px;padding:15px;font:900 17px Rubik;cursor:pointer;color:#fff}
-.b-g{background:var(--neon);color:#03220f}.b-s{background:var(--sky);color:#02233a}.b-d{background:var(--panel2);color:var(--ink)}.b-y{background:var(--gold);color:#1d1300}
-/* tiles */
-.answer{min-height:58px;border:2px dashed #2a4d75;border-radius:16px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;direction:ltr;align-items:center;margin:12px 0}
-.answer.ok{border-color:var(--neon);background:#0f4a30}.answer.no{border-color:var(--red);background:#4a1520}
-.pool{display:flex;flex-wrap:wrap;gap:8px;direction:ltr;justify-content:center}
-.tile{border:none;background:var(--sky);color:#02233a;border-radius:12px;padding:10px 12px;font:16px "Russo One";cursor:pointer;box-shadow:0 4px 0 #1a7fae}
-.tile.used{visibility:hidden}
-.answer .tile{background:#fff;box-shadow:0 4px 0 #9ab}
-.slots{display:flex;gap:4px;justify-content:center;direction:ltr;margin:14px 0;flex-wrap:wrap}
-.slot{width:32px;height:46px;border-bottom:4px solid var(--sky);font:26px "Russo One";display:flex;align-items:center;justify-content:center;cursor:pointer;text-transform:lowercase}
-.slot.gap{border:none;width:14px}
-.letters .tile{width:46px;height:50px;padding:0;font-size:22px}
-/* fact file */
-.ff{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;background:var(--panel2);border-radius:16px;padding:12px 14px;direction:ltr;font-size:15px}
-.ff span:nth-child(odd){color:var(--muted)}.ff span:nth-child(even){font-weight:700}
-/* story */
-details.story{background:#0c1d30;border:1px solid #1f3e63;border-radius:18px;padding:10px 14px;margin-bottom:12px}
-details.story summary{cursor:pointer;font-weight:900;color:var(--gold)}
-.storytxt{direction:ltr;text-align:left;font-size:16px;line-height:1.8;margin-top:8px}
-.storytxt h4{margin:0 0 4px;font-family:"Russo One"}
-.wd{border-radius:6px;padding:0 1px;cursor:pointer}
-.wd.v{border-bottom:2px dotted var(--gold)}
-.wd.hit{background:var(--neon);color:#03220f}.wd.miss{background:var(--red)}
-.tipbox{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;color:#102;padding:10px 18px;border-radius:99px;font-weight:900;box-shadow:var(--shadow);z-index:90;opacity:0;transition:.2s;pointer-events:none}
-.tipbox.show{opacity:1}
-.combo{position:fixed;top:78px;left:50%;transform:translateX(-50%);font:22px "Russo One";color:var(--gold);text-shadow:0 2px 8px #000;z-index:95;opacity:0;transition:.2s}
-.combo.show{opacity:1}
-.res{text-align:center}
-.res .bigE{font-size:74px}
-.res h2{margin:4px 0;font-size:24px}
-.stars{font-size:40px;margin:6px 0}
-.grade{font:64px "Russo One";color:var(--gold)}
-.brk{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
-.brk div{background:var(--panel2);border-radius:12px;padding:8px;font-size:14px}
-.rulecard{background:var(--panel2);border-radius:16px;padding:12px 14px;margin-bottom:10px;line-height:1.6}
-.rulecard b{color:var(--gold)}.rulecard .ex{direction:ltr;text-align:left;font-family:"Russo One";font-size:14px;color:#cfe9ff;margin-top:4px}
+.btn{flex:1;border:none;border-radius:16px;padding:16px;font:900 18px Rubik;cursor:pointer;color:#fff}
+.btn:disabled{opacity:.35}
+.b-g{background:var(--neon);color:#062312}.b-r{background:var(--red)}.b-b{background:var(--blue)}.b-d{background:var(--panel2);color:var(--ink)}.b-y{background:var(--gold);color:#1a1300}
+@keyframes pop{50%{transform:scale(1.06)}}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.flip{perspective:900px;height:250px;cursor:pointer;margin-bottom:14px}
+.fi{position:relative;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.t .fi{transform:rotateY(180deg)}
+.fc{position:absolute;inset:0;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:16px;text-align:center}
+.fc1{background:var(--panel);border:2px solid #2b3768}
+.fc2{background:linear-gradient(135deg,#1d8f4e,#2f7de1);transform:rotateY(180deg)}
+.pitch{position:relative;height:140px;border-radius:20px;background:repeating-linear-gradient(90deg,#1f7a3d 0 40px,#238a45 40px 80px);overflow:hidden;margin-bottom:12px;border:2px solid #2fa35a}
+.goal{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:190px;height:66px;border:5px solid #fff;border-bottom:none;background:repeating-linear-gradient(45deg,rgba(255,255,255,.15) 0 2px,transparent 2px 10px)}
+.keeper{position:absolute;top:28px;left:50%;transform:translateX(-50%);font-size:38px;transition:left .35s}
+.ball{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);font-size:32px;transition:all .45s cubic-bezier(.3,.7,.4,1)}
+.score{position:absolute;top:8px;right:10px;font:15px "Russo One";background:rgba(0,0,0,.45);padding:4px 10px;border-radius:9px}
+.flash-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:42px "Russo One";color:var(--gold);text-shadow:0 4px 0 #000;opacity:0;transition:.2s}
+.flash-msg.show{opacity:1}
+.court{position:relative;height:140px;border-radius:20px;overflow:hidden;margin-bottom:12px;border:2px solid #b45309;background:radial-gradient(ellipse at 50% 130%,#d9822b 0 45%,#b4641f 46% 62%,#6b3510 63%)}
+.bboard{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:96px;height:56px;border:3px solid #fff;background:rgba(255,255,255,.15);border-radius:4px}
+.hoop{position:absolute;top:44px;left:50%;transform:translateX(-50%);width:62px;height:12px;border:4px solid #ff5a1f;border-radius:50%;z-index:2}
+.bnet{position:absolute;top:54px;left:50%;transform:translateX(-50%);width:46px;height:26px;opacity:.75;background:repeating-linear-gradient(60deg,#fff 0 2px,transparent 2px 8px),repeating-linear-gradient(-60deg,#fff 0 2px,transparent 2px 8px);clip-path:polygon(0 0,100% 0,82% 100%,18% 100%)}
+.track{position:relative;height:92px;border-radius:18px;background:#2b2f3a;overflow:hidden;margin-bottom:12px;direction:ltr;border:2px solid #444c6e}
+.track .ln{position:absolute;left:0;right:0;top:45px;border-top:2px dashed #ffffff55}
+.track .car{position:absolute;font-size:30px;transition:left .6s cubic-bezier(.3,.8,.4,1);transform:scaleX(-1)}
+.track .fl{position:absolute;right:6px;top:4px;bottom:4px;width:16px;background:repeating-conic-gradient(#fff 0 25%,#000 0 50%) 0 0/8px 8px}
+.ffc{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;background:var(--panel2);border-radius:14px;padding:10px 12px;direction:ltr;font-size:14px;text-align:left}
+.ffc span:nth-child(odd){color:var(--muted)}.ffc span:nth-child(even){font-weight:700}
+.ansl{min-height:54px;border:2px dashed #2b3768;border-radius:14px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;direction:ltr;align-items:center;margin:10px 0}
+.ansl.ok{border-color:var(--neon);background:#0f3d24}.ansl.no{border-color:var(--red);background:#3d1520}
+.wpool{display:flex;flex-wrap:wrap;gap:8px;direction:ltr;justify-content:center}
+.wt{border:none;background:var(--blue);color:#06233a;border-radius:12px;padding:10px 12px;font:15px "Russo One";cursor:pointer;box-shadow:0 4px 0 #1f6fb0}
+.wt.used{visibility:hidden}.ansl .wt{background:#fff;box-shadow:0 4px 0 #9ab}
+.rule{background:var(--panel2);border-radius:12px;padding:10px;font-size:14px;line-height:1.6;margin-top:10px;text-align:right}
+.rule b{color:var(--gold)}.rule .ex{direction:ltr;text-align:left;font-family:"Russo One";font-size:13px;color:#cfe9ff;margin-top:4px}
+.pair{background:var(--panel2);border-radius:20px;padding:18px 10px;text-align:center;margin:10px 0 12px;transition:background .15s}
+.eq{color:var(--muted);font-size:24px;margin:2px 0}
+.combo{text-align:center;font:18px "Russo One";color:var(--neon);min-height:24px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{border:2px solid #2b3768;background:var(--panel2);color:var(--ink);border-radius:14px;padding:12px 6px;min-height:56px;font:700 15px Rubik;cursor:pointer;transition:.2s}
+.tile.en{font-family:"Russo One";font-size:14px}
+.tile.sel{border-color:var(--blue);box-shadow:0 0 0 3px rgba(63,169,255,.35)}
+.tile.ok{background:var(--neon);border-color:var(--neon);color:#062312}
+.tile.gone{opacity:0;transform:scale(.7);pointer-events:none}
+.tile.bad{background:var(--red);border-color:var(--red);animation:shake .3s}
+/* rain */
+.rainbox{position:relative;height:56vh;min-height:340px;border-radius:20px;background:linear-gradient(#101836,#0b1020);border:2px solid #232d57;overflow:hidden;touch-action:manipulation}
+.rainbox .floor{position:absolute;bottom:0;left:0;right:0;height:6px;background:var(--red);box-shadow:0 0 14px var(--red)}
+.drop{position:absolute;top:0;border:none;border-radius:14px;background:var(--blue);color:#fff;font:14px "Russo One";padding:10px 4px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.4);direction:ltr;line-height:1.2}
+.drop.bad{background:var(--red);animation:shake .3s}
+.drop.good{background:var(--neon);color:#062312}
+.target{text-align:center;font-size:24px;font-weight:900;margin-bottom:10px}
+.lives{letter-spacing:2px}
+/* millionaire */
+.ladder{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;direction:ltr;margin-bottom:10px}
+.ladder span{font:11px "Russo One";padding:4px 6px;border-radius:7px;background:var(--panel2);color:var(--muted)}
+.ladder span.done{background:#145c33;color:#bfffd9}.ladder span.now{background:var(--gold);color:#000}.ladder span.safe{outline:1px solid var(--gold)}
+.lifes{display:flex;gap:8px;justify-content:center;margin-top:12px}
+/* career */
+.stages{display:grid;gap:10px}
+.stage{display:flex;align-items:center;gap:12px;border:2px solid #2b3768;background:var(--panel);border-radius:16px;padding:12px;cursor:pointer;color:var(--ink);text-align:right;font:500 14px Rubik}
+.stage .n{flex:none;width:42px;height:42px;border-radius:12px;background:var(--panel2);display:flex;align-items:center;justify-content:center;font:18px "Russo One"}
+.stage.cur{border-color:var(--gold);box-shadow:0 0 0 3px #ffd23f33}
+.stage.cur .n{background:var(--gold);color:#000}
+.stage.lock{opacity:.4;cursor:default}
+.stage .t{flex:1}.stage .t b{display:block;font-size:16px;font-weight:900}
+.stage .s{font-size:18px;letter-spacing:1px}
+.trophy{font-size:76px;text-align:center}
 .confetti{position:fixed;top:-12px;width:9px;height:14px;z-index:99;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
-footer{text-align:center;color:var(--muted);font-size:12px;margin-top:10px}
-/* league header */
-.lg{border-radius:24px;padding:16px;margin-bottom:14px;box-shadow:var(--shadow);background:linear-gradient(135deg,#132a4a,#24124a);border:1px solid #2a4d75;position:relative;overflow:hidden}
-.lg:before{content:"🏀 🏎️ 🎾 🎳";position:absolute;left:-6px;bottom:-14px;font-size:46px;opacity:.12;letter-spacing:6px}
-.lg .t{font:24px "Russo One";color:var(--neon);text-shadow:0 0 14px rgba(61,255,162,.45);direction:ltr;text-align:right}
-.lg .t span{color:#fff}
-.lg .sub{color:#cfe9ff;font-size:13px;margin-top:2px}
-.rk{display:flex;align-items:center;gap:12px;margin-top:12px;background:rgba(0,0,0,.28);border-radius:16px;padding:10px 12px}
-.rk .ic{font-size:34px}.rk b{font:16px "Russo One";color:var(--gold);display:block}
-.rk .bar{height:8px;background:#2a3d63;border-radius:9px;overflow:hidden;margin-top:5px}.rk .bar div{height:100%;background:linear-gradient(90deg,var(--neon),var(--sky))}
-.rk small{color:var(--muted);font-size:12px;direction:ltr;display:block;text-align:right}
-.trophies{display:flex;gap:8px;margin-top:10px}
-.trophies div{flex:1;background:rgba(0,0,0,.25);border-radius:12px;padding:8px;text-align:center;font-size:12px;color:var(--muted)}
-.trophies b{display:block;font:20px "Russo One";color:#fff}
-/* arena */
-#arena{margin-bottom:10px}
-.ar{position:relative;height:132px;border-radius:20px;overflow:hidden;border:2px solid #2a4d75;box-shadow:var(--shadow);direction:ltr}
-.ar.bball{background:radial-gradient(ellipse at 50% 120%,#c9772f 0 40%,#a85a1f 41% 60%,#5a2f12 61%)}
-.ar.tennis{background:linear-gradient(#2f7a43,#25633a);}
-.ar.tennis:after{content:"";position:absolute;left:0;right:0;top:54%;height:4px;background:#fff;opacity:.8}
-.ar.bowl{background:repeating-linear-gradient(90deg,#d9a46a 0 22px,#cf9a5e 22px 44px)}
-.ar.race{background:#2b2f3a;height:132px}
-.sb{position:absolute;top:6px;left:50%;transform:translateX(-50%);display:flex;gap:6px;align-items:center;background:rgba(0,0,0,.65);padding:4px 10px;border-radius:12px;font:15px "Russo One";z-index:3;white-space:nowrap}
-.sb .y{color:var(--neon)}.sb .r{color:var(--red)}.sb .n{font-size:11px;color:#cfe9ff;font-family:Rubik}
-.hoop{position:absolute;top:38px;left:50%;transform:translateX(-50%);width:64px;height:12px;border:4px solid #ff5a1f;border-radius:50%;z-index:2}
-.board{position:absolute;top:30px;left:50%;transform:translateX(-50%);width:92px;height:52px;border:3px solid #fff;background:rgba(255,255,255,.15);border-radius:4px}
-.net{position:absolute;top:50px;left:50%;transform:translateX(-50%);width:48px;height:26px;background:repeating-linear-gradient(60deg,#fff 0 2px,transparent 2px 8px),repeating-linear-gradient(-60deg,#fff 0 2px,transparent 2px 8px);opacity:.75;clip-path:polygon(0 0,100% 0,82% 100%,18% 100%)}
-.tg{position:absolute;top:34px;left:50%;transform:translateX(-50%);font-size:40px;z-index:2;transition:.3s}
-.pins{position:absolute;top:36px;left:50%;transform:translateX(-50%);font-size:34px;letter-spacing:-8px;transition:.3s}
-.pins.fall{transform:translateX(-50%) rotate(80deg) translateY(-20px);opacity:.35}
-.ballx{position:absolute;bottom:8px;left:50%;transform:translate(-50%,0);font-size:32px;transition:all .55s cubic-bezier(.25,.8,.35,1);z-index:4}
-.fm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:38px "Russo One";text-shadow:0 4px 0 #000;opacity:0;transition:.2s;z-index:5;pointer-events:none}
-.fm.show{opacity:1}
-.lane{position:absolute;left:0;right:0;height:44px;border-bottom:2px dashed #ffffff55}
-.lane.l1{top:36px}.lane.l2{top:82px;border:none}
-.car{position:absolute;top:2px;font-size:32px;transition:left .6s cubic-bezier(.3,.8,.4,1);transform:scaleX(-1)}
-.flag{position:absolute;right:6px;top:34px;bottom:4px;width:18px;background:repeating-conic-gradient(#fff 0 25%,#000 0 50%) 0 0/9px 9px;opacity:.85}
-.clk{height:7px;background:rgba(0,0,0,.5);position:absolute;left:0;right:0;bottom:0;z-index:6}
-.clk div{height:100%;width:100%;background:var(--gold)}
-.fire{position:absolute;right:8px;top:8px;font:13px "Russo One";color:#ffb02e;z-index:3;text-shadow:0 0 8px #ff4d00}
-.result{font:34px "Russo One";margin:4px 0}
-.vs{display:flex;justify-content:center;align-items:center;gap:14px;font:30px "Russo One";direction:ltr;margin:6px 0}
-.vs small{display:block;font:12px Rubik;color:var(--muted)}
-.lvlup{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.78);z-index:120;flex-direction:column;font:30px "Russo One";color:var(--gold);text-align:center}
+.lvl{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.75);z-index:120;font:32px "Russo One";color:var(--gold);text-align:center;flex-direction:column}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:12px}
 </style>
 </head>
 <body>
 <div class="wrap">
- <section id="homeS">
-  <div class="lg">
-   <div class="t">UNIT 1 <span>LEAGUE</span></div>
-   <div class="sub">Think About It! · 4 ענפי ספורט + גמר הגביע</div>
-   <div class="rk"><span class="ic" id="rkIc">🥉</span><div style="flex:1"><b id="rkName"></b><div class="bar"><div id="rkBar"></div></div><small id="rkTxt"></small></div></div>
-   <div class="trophies"><div><b id="tW">0</b>ניצחונות</div><div><b id="tS">0</b>⭐ כוכבים</div><div><b id="tB">0</b>🔥 רצף שיא</div></div>
+ <header>
+  <div class="logo">ENGLISH <span>LEAGUE</span><div dir="ltr" style="font:12px Rubik;color:var(--muted);text-shadow:none;text-align:right">Unit 1 · Think About It!</div></div>
+  <div class="xp"><div class="r" id="rank"></div><div class="b"><div id="xpb"></div></div><small id="xpt"></small></div>
+ </header>
+
+ <section id="home">
+  <button class="career" onclick="openCareer()"><span class="ic">🏆</span><span>מצב קריירה<small>20 שלבים, מליגה שכונתית עד גמר המונדיאל</small></span><span class="pr" id="carP"></span></button>
+  <div class="panel">
+   <div class="lbl" style="margin-top:0">אילו מילים?</div><div class="filters" id="scopeF"></div>
+   <div class="lbl">רמת קושי (קשה = יותר XP)</div><div class="filters" id="diffF"></div>
   </div>
-  <button class="exam" id="examBtn"><span class="ic">🏆</span><span>גמר הגביע<small>מבחן דמה: 20 שאלות כמו במבחן, ציון מ-100</small></span><span class="pr" id="examBest"></span></button>
-  <div id="stations"></div>
-  <button class="tips" id="tipsBtn">📘 הסברי דקדוק מהדף</button>
-  <footer>תשובה נכונה = נקודות לך · טעות = נקודות ליריב · ניצחון = 70% ומעלה · 🔊 משמיע באנגלית</footer>
+  <div class="modes">
+   <button class="mode m2" onclick="go('pen')"><span class="ic">⚽</span>פנדלים<small>תשובה נכונה = גול</small><span class="hs" id="hs_pen"></span></button>
+   <button class="mode m9" onclick="go('gram')"><span class="ic">🏀</span>זריקות עונשין<small>דקדוק: am/is/are · has/have · הווה פשוט</small><span class="hs" id="hs_gram"></span></button>
+   <button class="mode m10" onclick="go('race')"><span class="ic">🏎️</span>מרוץ משפטים<small>בונים משפט לפי כרטיס המידע</small><span class="hs" id="hs_race"></span></button>
+   <button class="mode m3" onclick="go('speed')"><span class="ic">⏱️</span>60 שניות<small>נכון או לא? מהר!</small><span class="hs" id="hs_speed"></span></button>
+   <button class="mode m6" onclick="go('rain')"><span class="ic">🌧️</span>גשם מילים<small>תפוס את המילה לפני שהיא נופלת</small><span class="hs" id="hs_rain"></span></button>
+   <button class="mode m7" onclick="go('surv')"><span class="ic">💀</span>הישרדות<small>השעון מתקצר כל שאלה</small><span class="hs" id="hs_surv"></span></button>
+   <button class="mode m8" onclick="go('mill')"><span class="ic">💰</span>מי רוצה להיות מיליונר<small>12 שאלות, טעות אחת ובחוץ</small><span class="hs" id="hs_mill"></span></button>
+   <button class="mode m4" onclick="go('match')"><span class="ic">🔗</span>התאמה<small>זוגות נגד השעון</small><span class="hs" id="hs_match"></span></button>
+   <button class="mode m5" onclick="go('ear')"><span class="ic">🎧</span>אוזן של אלוף<small>שומעים ובוחרים</small><span class="hs" id="hs_ear"></span></button>
+   <button class="mode m1" onclick="go('flash')"><span class="ic">🏋️</span>אימון<small>הופכים כרטיס ולומדים</small></button>
+  </div>
+  <footer>לא צריך לכתוב כלום, רק ללחוץ. 🔊 משמיע את המילה</footer>
  </section>
 
- <section id="gameS" class="hidden">
-  <div class="top"><button class="back" id="backBtn">→</button><div class="hud" id="hud"></div></div>
+ <section id="careerS" class="hidden">
+  <div class="top"><button class="back" onclick="home()">→</button><div class="hud"><span>🏆 קריירה</span><span>⭐ <b id="carStars"></b></span></div></div>
+  <div class="stages" id="stages"></div>
+ </section>
+
+ <section id="game" class="hidden">
+  <div class="top"><button class="back" onclick="quit()">→</button><div class="hud" id="hud"></div></div>
   <div class="prog"><div id="pg"></div></div>
-  <div id="arena"></div>
-  <div id="stage"></div>
+  <div id="st"></div>
  </section>
 </div>
-<div class="tipbox" id="tipbox"></div>
-<div class="combo" id="combo"></div>
 
 <script>
-/* ================= DATA (from the revision sheet) ================= */
-const V=[["team","קבוצה"],["famous","מפורסם"],["tasty","טעים"],["comfortable","נוח"],["pocket","כיס"],["hit","להכות / לפגוע"],["mountain","הר"],
- ["nurse","אחות"],["million","מיליון"],["full","מלא"],["invite","להזמין"],["miss","להחמיץ / לפספס"],["arrive","להגיע"],["collect","לאסוף"],
- ["take the bus","לנסוע באוטובוס"],["take a picture","לצלם"],["order","להזמין (אוכל)"],["keep","לשמור"],["make a mistake","לטעות"],["come home","לחזור הביתה"],
- ["competition","תחרות"],["get off the bus","לרדת מהאוטובוס"],["message","הודעה"],["kiss","נשיקה"],["the cold","הקור"]].map(([en,he])=>({en,he}));
-const BANK=["team","famous","tasty","comfortable","pocket","hit","mountain","nurse","million","full"];
-// Section A — sheet sentences first, then extra practice
-const DEF=[["It is very high. You can climb it.","mountain"],["She works in a hospital and helps sick people.","nurse"],["The soup is yummy. It is ___.","tasty"],
- ["I put my phone in my ___.","pocket"],["The glass has water to the top. It is ___.","full"],["1,000,000 = one ___.","million"],
- ["Eleven players play football together. They are a ___.","team"],["Everybody knows the singer. She is ___.","famous"],["Yesterday, Tom ___ the ball very far.","hit"],
- ["This sofa is soft. It is ___.","comfortable"],
- ["We climb the ___ and see the view from the top.","mountain"],["The ___ gives medicine to the sick boy.","nurse"],["Mom's cake is very ___. I want more!","tasty"],
- ["The key is in my ___.","pocket"],["I can't eat more. I am ___.","full"],["A ___ people live in the big city.","million"],["Our ___ wins the game!","team"],
- ["Messi is a ___ football player.","famous"],["Don't ___ your brother!","hit"],["My new shoes are very ___.","comfortable"]];
-// Section B — [sentence, answer, wrong options]
-const VB=[["We want to ___ our friends to the party.","invite",["miss","keep"]],["The bus ___ at the station at 8:00.","arrives",["keeps","collects"]],
- ["Dan always ___ a pizza at the restaurant.","orders",["collects","arrives"]],["Tourists ___ of the old city.","take pictures",["make a mistake","come home"]],
- ["Dad usually ___ at 18:00, but he is late today.","comes home",["takes a picture","orders"]],
- ["I ___ stamps. I have 500 stamps!","collect",["arrive","miss"]],["Please ___ the secret. Don't tell anyone!","keep",["invite","order"]],
- ["Hurry! We don't want to ___ the bus.","miss",["keep","collect"]],["Every morning I ___ to school.","take the bus",["get off the bus","make a mistake"]],
- ["Oops! I often ___ in my spelling homework.","make a mistake",["take a picture","come home"]],["My brother ___ shells on the beach.","collects",["arrives","invites"]],
- ["Smile! I want to ___ of you.","take a picture",["make a mistake","come home"]]];
-// Section C — [situation, right sentence, wrong sentence]
-const SIT=[["Four children run in a race. They have numbers on their shirts.","There is a competition in the park.","There is a picnic in the park."],
- ["The bus stops. Your stop is here.","We need to get off the bus.","We need to take the bus."],
- ["Grandma hugs Dan and says goodbye.","Grandma gives Dan a kiss.","Grandma gives Dan a bus ticket."],
- ["Lea puts on a hat and plays in the snow.","Lea likes the cold.","Lea is hungry."],
- ["Ron's phone makes a sound. His friend writes to him.","Ron has a message.","Ron has a mistake."],
- ["Dan writes \"Hapy\" and not \"Happy\".","Dan makes a mistake.","Dan makes a competition."],
- ["The family is back from the trip in the evening.","They come home.","They take the bus to school."],
- ["Your school is far. You don't walk there.","I take the bus.","I get off the bus."]];
-// Grammar
+const W=[
+ ["team","קבוצה",1],["famous","מפורסם",1],["tasty","טעים",1],["comfortable","נוח",1],["pocket","כיס",1],["hit","להכות / לפגוע",1],["mountain","הר",1],["nurse","אחות",1],["million","מיליון",1],["full","מלא",1],["invite","להזמין",1],["miss","להחמיץ / לפספס",1],["arrive","להגיע",1],["collect","לאסוף",2],["take the bus","לנסוע באוטובוס",2],["take a picture","לצלם",2],["order","להזמין (אוכל)",2],["keep","לשמור",2],["make a mistake","לטעות",2],["come home","לחזור הביתה",2],["competition","תחרות",2],["get off the bus","לרדת מהאוטובוס",2],["message","הודעה",2],["kiss","נשיקה",2],["the cold","הקור",2]
+].map(([en,he,p])=>({en,he,p}));
+
+// harder ranks: XP needed grows each level
+const RANKS=[[0,"🥉 Rookie"],[80,"Amateur"],[200,"🥈 Semi-Pro"],[380,"Pro"],[620,"Starter"],[950,"🥇 Star"],[1400,"Captain"],[2000,"All-Star"],
+ [2800,"⭐ MVP"],[3800,"Champion"],[5000,"💎 Golden Boot"],[6500,"Ballon d'Or"],[8500,"Hall of Fame"],[11000,"👑 Legend"],[14000,"🐐 G.O.A.T"]];
 const TIP={
  be:"<b>am / is / are</b> – הפועל להיות. בשאלה הפועל עובר להתחלה.<div class='ex'>I am tired. She is happy. Is he at home?</div>",
  have:"<b>have / has</b> – פועל יש. עם I, you, we, they: have. עם he, she, it: has.<div class='ex'>I have a dog. The teacher has a book.</div>",
@@ -228,223 +208,257 @@ const PS=[["Maya ___ English at school.","study","studies","psy"],["Dan usually 
  ["My friends ___ stamps.","collect","collect","ps"],["She ___ in a hospital.","work","works","ps"],["He ___ football every day.","play","plays","psy"],
  ["Tali always ___ a big bag.","carry","carries","psy"],["I usually ___ home at 5:00.","come","come","adv"],["Mom ___ the map.","keep","keeps","ps"],
  ["The baby ___ a lot at night.","cry","cries","psy"],["Tom ___ his teeth every morning.","brush","brushes","pses"],["We ___ pizza every Friday.","order","order","adv"]];
-// Reading
-const STORY=["Every spring, Ben's family goes to the mountain near their town. They take the bus at 7:00 in the morning. The bus arrives at the mountain at 8:30.",
- "Ben's sister Tali always has a big bag with tasty sandwiches and fruit. Ben has a camera. He takes a picture of the view from the top. His dad usually makes a mistake with the map, so Ben's mom keeps the map. They walk for two hours. On the way they see a famous old tree. Many people take pictures of it.",
- "At the top, the family sits on comfortable rocks and eats. Ben has an idea: he wants to invite his friends next time. In the evening, they come home tired and happy."];
-const TF=[["Ben's family goes to the mountain every winter.",0,"every spring"],["The bus arrives at the mountain at 8:30.",1],["Ben's dad keeps the map.",0,"Ben's mom keeps the map"],
- ["Many people take pictures of the old tree.",1],["They take the bus at 7:00.",1],["Tali has a camera.",0,"Ben has a camera"],["They walk for three hours.",0,"two hours"],
- ["The family eats at the top.",1],["Ben wants to invite his friends next time.",1],["They come home sad.",0,"tired and happy"],["The rocks at the top are comfortable.",1],["Tali's sandwiches are tasty.",1]];
-const RMC=[["Ben's sister has ...","a bag with food",["a camera"]],["Ben's mom keeps the map because ...","Dad makes mistakes with it",["she likes to walk"]],
- ["Ben wants ...","to invite his friends next time",["to take the bus home"]],
- ["How does Ben's family get to the mountain?","They take the bus.",["They walk from home.","Dad drives the car."]],
- ["What does Ben do at the top?","He takes a picture of the view and eats with his family.",["He sleeps on the rocks.","He calls his friends."]],
- ["Why do they come home tired and happy?","They walk for two hours and have a great day.",["They miss the bus.","They are sick."]],
- ["When does the family go to the mountain?","Every spring.",["Every winter.","Every Friday."]],["What do many people take pictures of?","A famous old tree.",["Ben's camera.","The bus."]]];
-const FIND=[["הר","mountain"],["טעים","tasty"],["מפורסם","famous"],["נוח","comfortable"],["להזמין","invite"],["לשמור","keeps"],["להגיע","arrives"]];
-// Writing — fact files from the sheet
 const KIDS={Dina:{rows:[["Name","Dina"],["Boy / Girl","girl"],["City / Town","Blue City"],["Age","11"],["School","Sun School"],["Birthday","May 6"],["Brothers / Sisters","1 brother"],["Pets","a bird called Pip"],["Hobbies","swimming, music"]],
   s:["My name is Dina.","I am a girl.","I am 11 years old.","I live in Blue City.","I go to Sun School.","My birthday is on May 6.","I have one brother.","I have a bird called Pip.","I like swimming and music."]},
  Omer:{rows:[["Name","Omer"],["Boy / Girl","boy"],["City / Town","Red Town"],["Age","12"],["School","Moon School"],["Birthday","March 20"],["Brothers / Sisters","2 sisters"],["Pets","a dog called Max"],["Hobbies","football, chess"]],
   s:["My name is Omer.","I am a boy.","I am 12 years old.","I live in Red Town.","I go to Moon School.","My birthday is on March 20.","I have two sisters.","I have a dog called Max.","I like football and chess."]}};
+function psForms(b){const f=[b,b+"s",b+"es"];if(b.endsWith("y"))f.push(b.slice(0,-1)+"ies");return[...new Set(f)]}
+// every grammar item -> {s, a, o:[all options], r:rule}
+const GR=[...BE.map(([q,a,o])=>({s:q,a,o:o||(a[0]===a[0].toUpperCase()?["Am","Is","Are"]:["am","is","are"]),r:TIP.be})),
+ ...HV.map(([q,a])=>({s:q,a,o:["have","has"],r:TIP.have})),
+ ...MIX.map(([q,a])=>({s:q,a,o:["is","are","have","has"],r:["is","are"].includes(a)?TIP.be:TIP.have})),
+ ...PS.map(([q,b,a,r])=>({s:q,a,o:[...new Set([...psForms(b),a])],r:TIP[r]+(r!=="ps"?"<br>"+TIP.ps:""),verb:b}))];
+const DIFF=[{n:"קל",opts:3,mult:1,pen:0,mill:0,surv:[10,5,3],rain:[38,2.2,3],match:[3,5,0]},
+            {n:"בינוני",opts:4,mult:1.5,pen:12,mill:25,surv:[8,4,3],rain:[50,3,4],match:[3,6,3]},
+            {n:"קשה",opts:5,mult:2.2,pen:7,mill:15,surv:[6,2.5,2],rain:[62,4,4],match:[4,6,5]}];
+// career: game, difficulty, goal [1★,2★,3★], lowerBetter
+const STAGES=[
+ ["pen",0,[6,8,10],"ליגה שכונתית"],["gram",0,[7,9,10],"שכונה – מחזור 2"],["race",0,[150,100,75],"שכונה – מחזור 3",1],["speed",0,[18,28,38],"גביע בית הספר"],
+ ["rain",0,[8,12,16],"גמר בית הספר"],["pen",1,[7,9,10],"ליגה ג'"],["surv",1,[10,15,22],"ליגה ב'"],["mill",1,[6,9,12],"ליגה א'"],
+ ["match",1,[80,60,45],"ליגה לאומית",1],["speed",1,[26,36,46],"ליגת העל"],["rain",1,[12,16,22],"גביע המדינה"],["gram",2,[8,9,10],"אליפות ישראל"],
+ ["pen",2,[8,9,10],"שלב הבתים – ליגת האלופות"],["surv",2,[12,18,25],"שמינית הגמר"],["speed",2,[30,40,50],"רבע הגמר"],["rain",2,[15,20,26],"חצי הגמר"],
+ ["race",2,[130,90,65],"גמר ליגת האלופות",1],["mill",2,[9,11,12],"מוקדמות המונדיאל"],["surv",2,[20,28,35],"חצי גמר המונדיאל"],["mill",2,[12,12,12],"🏆 גמר המונדיאל"]];
+const GNAME={gram:"🏀 זריקות עונשין",race:"🏎️ מרוץ משפטים",pen:"⚽ פנדלים",ear:"🎧 אוזן",match:"🔗 התאמה",speed:"⏱️ 60 שניות",rain:"🌧️ גשם מילים",surv:"💀 הישרדות",mill:"💰 מיליונר"};
+const GUNIT={gram:"סלים",race:"שניות",pen:"גולים",ear:"נכונות",match:"שניות",speed:"נקודות",rain:"מילים",surv:"תשובות",mill:"שלבים"};
 
-/* ================= HELPERS ================= */
+const store={get(k,d){try{const v=localStorage.getItem(k);return v!=null?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let xp=store.get("u1Lxp",0),scope=store.get("u1Lpart",0),diff=store.get("u1Ldiff",0),hs=store.get("u1Lhs2",{}),car=store.get("u1Lcar",{});
 const $=id=>document.getElementById(id);
 const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const pick=a=>a[Math.random()*a.length|0];
-const store={get(k,d){try{const v=localStorage.getItem(k);return v!=null?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let prog=store.get("u1prog",{}),examBest=store.get("u1exam",null);
-function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/___/g," blank ").replace(/\.\.\./g," blank "));u.lang="en-US";u.rate=.88;speechSynthesis.speak(u)}catch(e){}}
-let AC;function sfx(ok){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const notes=ok?[660,880]:[220,170];notes.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=ok?"triangle":"sawtooth";o.frequency.value=f;g.gain.setValueAtTime(.12,AC.currentTime+i*.09);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+i*.09+.18);o.connect(g);g.connect(AC.destination);o.start(AC.currentTime+i*.09);o.stop(AC.currentTime+i*.09+.2)})}catch(e){}}
-function confetti(){const c=["#3dffa2","#4cc9ff","#ffcf3f","#ff5266","#ff8f3f"];for(let i=0;i<70;i++){const d=document.createElement("div");d.className="confetti";d.style.left=Math.random()*100+"vw";d.style.background=c[i%5];d.style.animationDuration=1.4+Math.random()*1.4+"s";d.style.animationDelay=Math.random()*.3+"s";document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}}
-function tip(t){const e=$("tipbox");e.textContent=t;e.classList.add("show");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("show"),1600)}
-function flashCombo(n){const e=$("combo");e.textContent=`🔥 x${n} ברצף!`;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),900)}
-const enHe=en=>(V.find(v=>v.en===en)||{}).he;
-const keyHe=h=>h.split(/[ (/]/)[0];
-function fill(s,w,cls="blank"){return s.replace(/___|\.\.\./,`<span class="${cls}">${w}</span>`)}
+const esc=s=>s.replace(/'/g,"\\'");
+const key=s=>s.split(/[;,(/]/)[0].trim();
+const D=()=>DIFF[G.d!=null?G.d:diff];
+const pool=()=>G.stage!=null||!scope?W:W.filter(w=>w.p===scope);
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\(something\)/g,"something").replace(/[()]/g,"").replace("...",""));u.lang="en-US";u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function rankOf(x){let i=0;RANKS.forEach((r,k)=>{if(x>=r[0])i=k});return{i,r:RANKS[i],n:RANKS[i+1]}}
+function drawXP(){const{i,r,n}=rankOf(xp);$("rank").textContent=`Lv ${i+1} · ${r[1]}`;$("xpb").style.width=n?((xp-r[0])/(n[0]-r[0])*100)+"%":"100%";$("xpt").textContent=n?`${xp} / ${n[0]} XP`:`${xp} XP · MAX`}
+function addXP(b){const n=Math.max(1,Math.round(b*D().mult));const before=rankOf(xp).i;xp+=n;store.set("u1Lxp",xp);drawXP();const a=rankOf(xp);
+ if(a.i>before){const d=document.createElement("div");d.className="lvl";d.innerHTML=`<div>LEVEL UP!</div><div style="font-size:42px;margin-top:10px">Lv ${a.i+1}<br>${a.r[1]}</div>`;document.body.appendChild(d);confetti();setTimeout(()=>d.remove(),1800)}}
+function confetti(){const c=["#39ff88","#3fa9ff","#ffd23f","#ff4d5e","#a46bff"];for(let i=0;i<70;i++){const d=document.createElement("div");d.className="confetti";d.style.left=Math.random()*100+"vw";d.style.background=c[i%5];d.style.animationDuration=1.4+Math.random()*1.4+"s";d.style.animationDelay=Math.random()*.3+"s";document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}}
+// distractors: on hard, prefer look-alike words (same first letter / similar length)
+function distract(w,n,hard){const k=key(w.he);let c=W.filter(x=>x!==w&&key(x.he)!==k);
+ if(hard)c=c.map(x=>({x,s:(x.en[0].toLowerCase()===w.en[0].toLowerCase()?3:0)+(Math.abs(x.en.length-w.en.length)<=2?2:0)+Math.random()*2})).sort((a,b)=>b.s-a.s).map(o=>o.x);
+ else c=mix(c);return c.slice(0,n)}
+function setScope(k){scope=k;store.set("u1Lpart",k);renderHome()}
+function setDiff(k){diff=k;store.set("u1Ldiff",k);renderHome()}
+function careerDone(){return STAGES.reduce((a,_,i)=>a+(car[i]?1:0),0)}
+function renderHome(){drawXP();
+ $("scopeF").innerHTML=[[0,"כל המילים"],[1,"חלק 1"],[2,"חלק 2"]].map(([k,l])=>`<button class="f ${k===scope?"on":""}" onclick="setScope(${k})">${l}</button>`).join("");
+ $("diffF").innerHTML=DIFF.map((d,k)=>`<button class="f d${k} ${k===diff?"on":""}" onclick="setDiff(${k})">${["🟢","🟡","🔴"][k]} ${d.n} ${k?`(x${d.mult})`:""}</button>`).join("");
+ const fmt={gram:v=>v+"/10",race:v=>v+"s",pen:v=>v+"/10",speed:v=>v,match:v=>v+"s",rain:v=>v,surv:v=>v,mill:v=>v+"/12",ear:v=>v+"/10"};
+ Object.keys(fmt).forEach(g=>{const v=hs[g+diff];$("hs_"+g).textContent=v!=null?`🏆 ${fmt[g](v)}`:""});
+ $("carP").textContent=`${careerDone()}/20`}
+function show(id){["home","careerS","game"].forEach(s=>$(s).classList.toggle("hidden",s!==id));scrollTo(0,0)}
+function home(){stopAll();G={};show("home");renderHome()}
+function quit(){const s=G.stage;stopAll();G={};if(s!=null)openCareer();else home()}
+function stopAll(){clearInterval(G.tm);clearInterval(G.ck);cancelAnimationFrame(G.raf);G.dead=1}
+const pg=(i,n)=>$("pg").style.width=Math.min(100,i/n*100)+"%";
+let G={},gid=0;
+function later(f,ms){const id=G.id;setTimeout(()=>{if(G.id===id&&!G.dead)f()},ms)}
+function go(m,stage){stopAll();G={m,stage,id:++gid,d:stage!=null?STAGES[stage][1]:diff};show("game");({flash,pen,speed,match,ear,rain,surv,mill,gram,race})[m]()}
 
-/* ================= QUESTION GENERATORS ================= */
-// question: {t:'mc'|'tiles'|'spell'|'find', kind, q, qEn(bool), opts, ans, sayT, rule, after, ...}
-function qTrans(v,n,rev){const k=keyHe(v.he);const wr=mix(V.filter(x=>x!==v&&keyHe(x.he)!==k)).slice(0,n-1);
- return rev?{t:"mc",kind:"תרגום",q:`<div class="bighe">${v.he}</div><div class="qhe" style="text-align:center">איך אומרים באנגלית?</div>`,opts:mix([v,...wr]).map(x=>x.en),ans:v.en,optEn:1,sayT:v.en}
-  :{t:"mc",kind:"תרגום",q:`<div class="big">${v.en}</div><div class="qhe" style="text-align:center">מה הפירוש?</div>`,opts:mix([v,...wr]).map(x=>x.he),ans:v.he,sayT:v.en,autoSay:1}}
-function qDef(d,n){const[s,a]=d;const opts=n>=10?BANK.slice():mix([a,...mix(BANK.filter(x=>x!==a)).slice(0,n-1)]);
- return{t:"mc",kind:"Write the correct word",q:`<div class="q en">${s.includes("___")?fill(s,"?"):s+" <span class='blank'>?</span>"}</div>`,opts,ans:a,optEn:1,two:n>4,sayT:s,after:`${a} = ${enHe(a)}`}}
-function qVB(b,n){const[s,a,w]=b;const extra=["invite","keep","miss","collect","order"].filter(x=>x!==a&&!w.includes(x));
- return{t:"mc",kind:"Circle the correct words",q:`<div class="q en">${fill(s,"?")}</div>`,opts:mix([a,...w.slice(0,Math.min(2,n-1)),...(n>3?extra.slice(0,n-3):[])]),ans:a,optEn:1,sayT:s.replace("___",a)}}
-function qSit(x){return{t:"mc",kind:"Circle the sentence that fits",q:`<div class="q en">${x[0]}</div>`,opts:mix([x[1],x[2]]),ans:x[1],optEn:1,sayT:x[0],sayA:1}}
-function qBe(x,n){const[s,a,o]=x;let opts=o||(a[0]===a[0].toUpperCase()?["Am","Is","Are"]:["am","is","are"]);
- if(n===2&&opts.length>2)opts=mix([a,pick(opts.filter(y=>y!==a))]);return{t:"mc",kind:"am / is / are",q:`<div class="q en">${fill(s,"?")}</div>`,opts,ans:a,optEn:1,two:1,sayT:s.replace("___",a),rule:TIP.be}}
-function qHv(x){return{t:"mc",kind:"have / has",q:`<div class="q en">${fill(x[0],"?")}</div>`,opts:["have","has"],ans:x[1],optEn:1,two:1,sayT:x[0].replace("___",x[1]),rule:TIP.have}}
-function qMix(x){return{t:"mc",kind:"is / are / have / has",q:`<div class="q en">${fill(x[0],"?")}</div>`,opts:["is","are","have","has"],ans:x[1],optEn:1,two:1,sayT:x[0].replace("___",x[1]),rule:["is","are"].includes(x[1])?TIP.be:TIP.have}}
-function psForms(b){const f=[b,b+"s",b+"es"];if(b.endsWith("y"))f.push(b.slice(0,-1)+"ies");return[...new Set(f)]}
-function qPS(x,n){const[s,b,a,r]=x;let opts=psForms(b);if(!opts.includes(a))opts.push(a);opts=mix(opts);
- if(n<opts.length)opts=mix([a,...mix(opts.filter(y=>y!==a)).slice(0,n-1)]);
- return{t:"mc",kind:`Present Simple (${b})`,q:`<div class="q en">${fill(s,"?")}</div>`,opts,ans:a,optEn:1,two:opts.length>2,sayT:s.replace("___",a),rule:TIP[r]+(r!=="ps"?"<br>"+TIP.ps:"")}}
-function qFixSent(){const src=pick([...BE.map(x=>["be",x]),...HV.map(x=>["hv",x]),...PS.map(x=>["ps",x])]);let s,a,wr,rule;
- if(src[0]==="be"){[s,a]=src[1];const o=src[1][2]||(a[0]===a[0].toUpperCase()?["Am","Is","Are"]:["am","is","are"]);wr=o.filter(y=>y!==a);rule=TIP.be}
- else if(src[0]==="hv"){[s,a]=src[1];wr=[a==="has"?"have":"has"];rule=TIP.have}
- else{s=src[1][0];a=src[1][2];wr=psForms(src[1][1]).filter(y=>y!==a);rule=TIP[src[1][3]]}
- const good=s.replace("___",a),bad=mix(wr).slice(0,2).map(w=>s.replace("___",w));
- return{t:"mc",kind:"איזה משפט נכון?",q:`<div class="q">בחר את המשפט הנכון</div>`,opts:mix([good,...bad]),ans:good,optEn:1,sayT:good,rule}}
-function qTF(x){return{t:"mc",kind:"True / False",story:1,q:`<div class="q en">${x[0]}</div>`,opts:["true","false"],ans:x[1]?"true":"false",optEn:1,two:1,sayT:x[0],noSay:1,after:x[2]?`בטקסט כתוב: <span class="en">${x[2]}</span>`:""}}
-function qRMC(x,n){return{t:"mc",kind:"Reading",story:1,q:`<div class="q en">${x[0]}</div>`,opts:mix([x[1],...x[2].slice(0,n-1)]),ans:x[1],optEn:1,sayT:x[0],sayA:1}}
-function qFind(f){return{t:"find",story:1,kind:"מצא בטקסט",q:`<div class="q">מצא בסיפור את המילה שפירושה: <span style="color:var(--gold)">${f[0]}</span></div><div class="qhe">לחץ על המילה בסיפור</div>`,ans:f[1]}}
-function mutate(s,other){const m=[];
- if(s.includes(" am "))m.push(s.replace(" am "," is "));if(s.includes(" have "))m.push(s.replace(" have "," has "));if(s.includes(" is "))m.push(s.replace(" is "," are "));
- if(s.startsWith("I "))m.push("i "+s.slice(2));else m.push(s[0].toLowerCase()+s.slice(1));
- m.push(s.replace(/\.$/,""));if(other&&other!==s)m.push(other);return mix([...new Set(m)].filter(x=>x!==s))}
-function qWriteChoose(name){const k=KIDS[name],o=KIDS[name==="Dina"?"Omer":"Dina"],i=Math.random()*k.s.length|0,s=k.s[i];
- return{t:"mc",kind:"Writing – fact file",ff:name,q:`<div class="q">${name==="Dina"?"את":"אתה"} ${name}. איזה משפט נכון ומתאים לכרטיס?</div>`,opts:mix([s,...mutate(s,o.s[i]).slice(0,2)]),ans:s,optEn:1,sayT:s,
-  rule:"בודקים: האם המידע מתאים לכרטיס? I am / I have / My name is / I like. אות גדולה בהתחלה ונקודה בסוף."}}
-function qWriteTiles(name,decoys){const k=KIDS[name],s=pick(k.s),t=s.split(" ");let d=[];
- if(decoys){const pool=["is","has","are","i","my","me"].filter(x=>!t.includes(x));d=mix(pool).slice(0,2);if(/\d/.test(s))d.push(s.includes("11")?"12":"11")}
- return{t:"tiles",kind:"Writing – בנה משפט",ff:name,q:`<div class="q">סדר את המילים למשפט נכון לפי הכרטיס של ${name}</div>`,tiles:mix([...t,...d]),ans:t,sayT:s}}
-function qSpell(d){const[s,a]=d;const ex="abcdefghiklmnoprstuy".split("").filter(c=>!a.includes(c));
- return{t:"spell",kind:"Write the correct word",q:`<div class="q en">${s.includes("___")?fill(s,"?"):s}</div><div class="qhe">בנה את המילה מהאותיות</div>`,ans:a,letters:mix([...a.split(""),...mix(ex).slice(0,3)]),sayT:s}}
+/* CAREER */
+function openCareer(){stopAll();G={};show("careerS");let tot=0;const firstOpen=STAGES.findIndex((_,i)=>!car[i]);
+ $("stages").innerHTML=STAGES.map((s,i)=>{const st=car[i]||0;tot+=st;const lock=i>0&&!car[i-1];const cur=i===firstOpen;
+  const goal=s[4]?`עד ${s[2][0]} ${GUNIT[s[0]]}`:`לפחות ${s[2][0]} ${GUNIT[s[0]]}`;
+  return `<button class="stage ${lock?"lock":""} ${cur?"cur":""}" ${lock?"disabled":`onclick="go('${s[0]}',${i})"`}><span class="n">${lock?"🔒":i+1}</span>
+   <span class="t"><b>${s[3]}</b>${GNAME[s[0]]} · ${["🟢","🟡","🔴"][s[1]]} · יעד: ${goal}</span><span class="s">${"⭐".repeat(st)}${"☆".repeat(3-st)}</span></button>`}).join("");
+ $("carStars").textContent=`${tot}/60`;
+ const c=document.querySelector(".stage.cur");if(c)c.scrollIntoView({block:"center"})}
+function starsFor(i,v){const s=STAGES[i],g=s[2],lb=s[4];let n=0;g.forEach(t=>{if(lb?v<=t:v>=t)n++});return n}
 
-const take=(a,n)=>mix(a).slice(0,n);
-const STATIONS=[
- {id:"voc",sp:"bball",rival:"🤖 Word Bots",name:"🏀 ליגת הסלים · אוצר מילים",sub:"פירושים, השלמת משפטים, מצבים",ic:"🏀",col:"#e0662a",lv:[
-  ["מילים",()=>take(V,10).map((v,i)=>qTrans(v,3,i%2))],
-  ["משפטים",()=>mix([...take(DEF.slice(0,10),4).map(d=>qDef(d,4)),...take(VB,4).map(b=>qVB(b,2)),...take(SIT,4).map(qSit)])],
-  ["כתיבה",()=>mix([...take(DEF,5).map(qSpell),...take(DEF,2).map(d=>qDef(d,10)),...take(VB,3).map(b=>qVB(b,4))])]]},
- {id:"gram",sp:"race",rival:"🚙 Grammar Gang",name:"🏎️ גרנד פרי הדקדוק",sub:"am/is/are · have/has · הווה פשוט",ic:"🏎️",col:"#d63345",lv:[
-  ["להיות / יש",()=>mix([...take(BE,5).map(x=>qBe(x,2)),...take(HV,5).map(qHv)])],
-  ["הווה פשוט",()=>mix([...take(BE,3).map(x=>qBe(x,3)),...take(MIX,3).map(qMix),...take(PS,4).map(x=>qPS(x,3))])],
-  ["אלוף דקדוק",()=>mix([...take(PS,5).map(x=>qPS(x,4)),...take(MIX,2).map(qMix),...Array.from({length:3},qFixSent)])]]},
- {id:"read",sp:"tennis",rival:"🦊 Text Foxes",name:"🎾 טורניר הקריאה",sub:"A Day on the Mountain",ic:"🎾",col:"#2f9e55",lv:[
-  ["נכון / לא נכון",()=>take(TF,8).map(qTF)],
-  ["בחירת תשובה",()=>mix([...take(TF,4).map(qTF),...take(RMC.slice(0,3),3).map(x=>qRMC(x,2)),...take(RMC.slice(3),2).map(x=>qRMC(x,3))])],
-  ["בלש טקסט",()=>mix([...take(FIND,4).map(qFind),...take(RMC.slice(3),4).map(x=>qRMC(x,3))])]]},
- {id:"write",sp:"bowl",rival:"🐻 Pen Bears",name:"🎳 אליפות הכתיבה",sub:"משפטים לפי כרטיס מידע",ic:"🎳",col:"#8a4fe8",lv:[
-  ["משפט נכון",()=>Array.from({length:8},(_,i)=>qWriteChoose(i%2?"Omer":"Dina"))],
-  ["בנה משפט",()=>Array.from({length:6},(_,i)=>qWriteTiles(i%2?"Omer":"Dina",0))],
-  ["מאסטר כתיבה",()=>Array.from({length:6},(_,i)=>qWriteTiles(i%2?"Omer":"Dina",1))]]}];
-function examQs(){return[
- ...take(DEF.slice(0,10),2).map(d=>qDef(d,10)),qSpell(pick(DEF)),...take(VB,2).map(b=>qVB(b,2)),...take(SIT,1).map(qSit),
- ...take(BE,2).map(x=>qBe(x,3)),...take(HV,1).map(qHv),...take(MIX,1).map(qMix),...take(PS,2).map(x=>qPS(x,4)),
- ...take(TF,2).map(qTF),...take(RMC,2).map(x=>qRMC(x,x[2].length+1)),
- qWriteChoose("Dina"),qWriteChoose("Omer"),qWriteTiles(pick(["Dina","Omer"]),0),qWriteTiles(pick(["Dina","Omer"]),1)].map((q,i)=>(q.sec=i<6?0:i<12?1:i<16?2:3,q))}
-const SECN=["📚 אוצר מילים","🧩 דקדוק","📖 הבנת הנקרא","✍️ כתיבה"];
+/* END SCREEN */
+function end(title,sub,val){stopAll();pg(1,1);let extra="",btns;
+ const hk=G.m+G.d,lb=G.m==="match"||G.m==="race";
+ if(val!=null&&G.stage==null){const best=hs[hk]==null||(lb?val<hs[hk]:val>hs[hk]);if(best){hs[hk]=val;store.set("u1Lhs2",hs);extra=`<p style="color:var(--gold);font-weight:900">🔥 שיא חדש ברמה ${DIFF[G.d].n}!</p>`}}
+ if(G.stage!=null){const i=G.stage,s=STAGES[i],n=starsFor(i,val),prev=car[i]||0;
+  if(n>prev){addXP((n-prev)*25/DIFF[G.d].mult);car[i]=n;store.set("u1Lcar",car)}
+  if(n){confetti();extra=`<div style="font-size:40px;margin:8px 0">${"⭐".repeat(n)}${"☆".repeat(3-n)}</div><p style="color:var(--neon);font-weight:900">השלב עבר!</p>`+(n<3?`<p class="muted">ל-3 כוכבים: ${s[4]?"עד":"לפחות"} ${s[2][2]} ${GUNIT[s[0]]}</p>`:"")}
+  else extra=`<div style="font-size:40px;margin:8px 0">❌</div><p style="color:var(--red);font-weight:900">לא עברת. צריך ${s[4]?"עד":"לפחות"} ${s[2][0]} ${GUNIT[s[0]]}</p>`;
+  btns=`<button class="btn b-d" onclick="openCareer()">שלבים</button><button class="btn b-b" onclick="go('${s[0]}',${i})">שוב</button>`+(n&&i<19?`<button class="btn b-g" onclick="go('${STAGES[i+1][0]}',${i+1})">הבא ←</button>`:"");
+  title=`${s[3]}: ${title}`;
+ }else{confetti();btns=`<button class="btn b-d" onclick="home()">לתפריט</button><button class="btn b-g" onclick="go('${G.m}')">שוב! 💪</button>`}
+ $("st").innerHTML=`<div class="panel big"><div class="trophy">🏆</div><h2 style="font-size:24px">${title}</h2><p class="muted" style="font-size:16px">${sub}</p>${extra}<div class="row" style="margin-top:14px">${btns}</div></div>`}
 
-/* ================= LEAGUE ================= */
-const RANKS=[[0,"🥉","Rookie"],[60,"🎽","Amateur"],[150,"🥈","Semi-Pro"],[300,"⚡","Pro"],[500,"🎯","Starter"],[800,"🥇","Star"],
- [1200,"🧢","Captain"],[1700,"🌟","All-Star"],[2400,"💎","MVP"],[3200,"🏆","Champion"],[4200,"👑","Legend"],[5500,"🐐","G.O.A.T"]];
-let xp=store.get("u1xp",0),wins=store.get("u1wins",0),bestStreak=store.get("u1best",0);
-function rankOf(x){let i=0;RANKS.forEach((r,k)=>{if(x>=r[0])i=k});return i}
-function drawRank(){const i=rankOf(xp),r=RANKS[i],n=RANKS[i+1];$("rkIc").textContent=r[1];$("rkName").textContent=`Lv ${i+1} · ${r[2]}`;
- $("rkBar").style.width=n?((xp-r[0])/(n[0]-r[0])*100)+"%":"100%";$("rkTxt").textContent=n?`${xp} / ${n[0]} XP`:`${xp} XP · MAX`;
- $("tW").textContent=wins;$("tS").textContent=starsTotal();$("tB").textContent=bestStreak}
-function addXP(n){const b=rankOf(xp);xp+=n;store.set("u1xp",xp);const a=rankOf(xp);
- if(a>b){const d=document.createElement("div");d.className="lvlup";d.innerHTML=`<div>LEVEL UP!</div><div style="font-size:60px;margin:10px 0">${RANKS[a][1]}</div><div>Lv ${a+1} · ${RANKS[a][2]}</div>`;document.body.appendChild(d);confetti();setTimeout(()=>d.remove(),1900)}}
-const SPORT={bball:{ball:"🏀",hit:"SWISH!",miss:"BLOCKED!",bonus:"🔥 ON FIRE"},tennis:{ball:"🎾",hit:"ACE!",miss:"OUT!",bonus:"🔥 IN THE ZONE"},
- bowl:{ball:"🎳",hit:"STRIKE!",miss:"GUTTER!",bonus:"🔥 TURKEY"},race:{hit:"BOOST!",miss:"SPIN OUT!",bonus:"🔥 NITRO"}};
-function arenaHTML(){const sp=G.sp,me=`<span class="n">YOU</span> <span class="y">${G.me}</span> : <span class="r">${G.rv}</span> <span class="n">${G.rival}</span>`;
- let h=`<div class="ar ${sp}"><div class="sb">${me}</div>${G.streak>=3?`<div class="fire">${SPORT[sp].bonus}</div>`:""}`;
- if(sp==="race"){const mx=Math.max(20,G.qs.length*2.4),p=v=>Math.min(86,4+v/mx*82);
-  h+=`<div class="flag"></div><div class="lane l1"><span class="car" id="carMe" style="left:${p(G.meP||0)}%">🏎️</span></div><div class="lane l2"><span class="car" id="carRv" style="left:${p(G.rvP||0)}%">🚙</span></div>`;G.pos=p}
- else if(sp==="bball")h+=`<div class="board"></div><div class="hoop"></div><div class="net"></div><div class="ballx" id="bx">🏀</div>`;
- else if(sp==="tennis")h+=`<div class="tg" id="tgt">🦊</div><div class="ballx" id="bx">🎾</div>`;
- else h+=`<div class="pins" id="pins" style="font-size:46px;letter-spacing:0">🎳</div><div class="ballx" id="bx" style="font-size:26px">🔵</div>`;
- return h+`<div class="fm" id="fm"></div><div class="clk"><div id="clkb" style="width:${G.clock?100:0}%"></div></div></div>`}
-function drawArena(){$("arena").innerHTML=arenaHTML()}
-function playArena(ok,pts){const sp=G.sp,f=$("fm"),bx=$("bx");if(!f)return;
- if(sp==="race"){if(ok){G.meP=(G.meP||0)+pts;$("carMe").style.left=G.pos(G.meP)+"%"}else{G.rvP=(G.rvP||0)+pts;$("carRv").style.left=G.pos(G.rvP)+"%"}}
- else if(bx){if(ok){bx.style.bottom=sp==="bball"?"74px":"70px";bx.style.fontSize="22px";if(sp==="bowl")setTimeout(()=>{const p=$("pins");if(p)p.classList.add("fall")},380)}
-  else{bx.style.left=(Math.random()<.5?"12%":"88%");bx.style.bottom="90px";bx.style.opacity=".5"}}
- setTimeout(()=>{if(!$("fm"))return;f.textContent=ok?SPORT[sp].hit:SPORT[sp].miss;f.style.color=ok?"var(--gold)":"var(--red)";f.classList.add("show");
-  const sb=document.querySelector(".sb");if(sb)sb.innerHTML=`<span class="n">YOU</span> <span class="y">${G.me}</span> : <span class="r">${G.rv}</span> <span class="n">${G.rival}</span>`},420)}
-function startClock(sec){clearInterval(G.ck);if(!sec)return;const t0=Date.now(),id=G.i;
+/* shot clock helper */
+function clock(sec,onOut){clearInterval(G.ck);if(!sec)return"";const t0=Date.now();
  G.ck=setInterval(()=>{const left=sec-(Date.now()-t0)/1000,el=$("clkb");if(el){el.style.width=Math.max(0,left/sec*100)+"%";el.style.background=left<sec*.3?"var(--red)":"var(--gold)"}
-  if(left<=0){clearInterval(G.ck);if(G.lock||G.i!==id)return;const q=G.qs[G.i];
-   if(q.t==="mc"){const e=document.querySelectorAll(".opt")[q.opts.indexOf(q.ans)];if(e)e.classList.add("right")}
-   if(q.t==="find")document.querySelectorAll(".wd").forEach(x=>{if(x.dataset.w===q.ans)x.classList.add("hit")});
-   G.timeout=1;done(false)}},100)}
+  if(left<=0){clearInterval(G.ck);onOut()}},100);return `<div class="clk"><div id="clkb"></div></div>`}
+// generic multiple-choice
+function ask(w,rev,n,hard,onDone,extraTop=""){
+ const opts=mix([w,...distract(w,n-1,hard)]);
+ return{opts,html:`${extraTop}<div class="panel big" style="padding:14px">${rev?`<div class="he">${w.he}</div><p class="muted">איך אומרים באנגלית?</p>`:`<div class="w" style="font-size:30px">${w.en}</div><p class="muted">מה התרגום? <button class="spk" style="width:38px;height:38px;font-size:17px;margin:0 4px" onclick="say('${esc(w.en)}')">🔊</button></p>`}
+  <div id="clkW"></div><div class="opts ${n>4?"two":""}">${opts.map((o,k)=>`<button class="opt ${rev?"en":""}" data-k="${k}">${rev?o.en:o.he}</button>`).join("")}</div></div>`,
+  bind(){document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(G.lock)return;G.lock=1;clearInterval(G.ck);const ok=opts[+b.dataset.k]===w;
+   b.classList.add(ok?"right":"wrong");if(!ok)reveal();onDone(ok)})},
+  timeout(){if(G.lock)return;G.lock=1;reveal();onDone(false)}};
+ function reveal(){const e=document.querySelectorAll(".opt")[opts.indexOf(w)];if(e)e.classList.add("right")}}
 
-/* ================= HOME ================= */
-function starsTotal(){let t=0;STATIONS.forEach(s=>s.lv.forEach((_,i)=>t+=(prog[s.id+i]||0)));return t}
-function renderHome(){drawRank();
- $("examBest").textContent=examBest!=null?`🏆 ${examBest}`:"";
- $("stations").innerHTML=STATIONS.map(s=>`<div class="station"><div class="st-h"><div class="st-ic" style="background:${s.col}">${s.ic}</div><div><b>${s.name}</b><small>${s.sub}</small></div></div>
-  <div class="lvls">${s.lv.map((l,i)=>{const st=prog[s.id+i]||0,lock=i>0&&!prog[s.id+(i-1)],nx=!lock&&!st;
-   return `<button class="lv ${lock?"lock":""} ${nx?"next":""}" data-s="${s.id}" data-l="${i}" ${lock?"disabled":""}>${lock?"🔒 ":""}משחק ${i+1}<br>${l[0]}<span class="s">${"⭐".repeat(st)}${"☆".repeat(3-st)}</span></button>`}).join("")}</div></div>`).join("");
- document.querySelectorAll(".lv").forEach(b=>b.onclick=()=>{if(!b.disabled)startLevel(b.dataset.s,+b.dataset.l)})}
-function showS(id){["homeS","gameS"].forEach(x=>$(x).classList.toggle("hidden",x!==id));scrollTo(0,0)}
-function goHome(){clearInterval(G.ck);G={};showS("homeS");$("arena").innerHTML="";renderHome()}
+/* TRAINING */
+function flash(){G.l=mix(pool());G.i=0;G.k=0;fShow()}
+function fShow(){if(G.i>=G.l.length)return end("סיימת אימון!",`ידעת ${G.k} מתוך ${G.l.length}`);
+ const w=G.l[G.i];pg(G.i,G.l.length);$("hud").innerHTML=`<span>🏋️ אימון</span><span><b>${G.i+1}</b>/${G.l.length}</span>`;
+ $("st").innerHTML=`<div class="flip" onclick="this.classList.toggle('t')"><div class="fi">
+  <div class="fc fc1"><span class="tag">Unit 1 · חלק ${w.p}</span><div class="w">${w.en}</div><button class="spk" onclick="event.stopPropagation();say('${esc(w.en)}')">🔊</button><p class="muted">לחץ כדי לראות תרגום</p></div>
+  <div class="fc fc2"><div class="he">${w.he}</div><div class="w" style="font-size:22px;opacity:.85">${w.en}</div></div></div></div>
+  <div class="row"><button class="btn b-r" onclick="fA(0)">עוד לא ❌</button><button class="btn b-g" onclick="fA(1)">ידעתי ✅</button></div>`;say(w.en)}
+function fA(ok){if(ok){G.k++;addXP(1)}G.i++;fShow()}
 
-/* ================= RUNNER ================= */
-let G={};
-function startLevel(sid,l){const s=STATIONS.find(x=>x.id===sid);G={sid,l,s,qs:s.lv[l][1](),i:0,ok:0,streak:0,me:0,rv:0,sp:s.sp,rival:s.rival,clock:[0,25,15][l],mult:l+1,title:`${s.ic} ${s.lv[l][0]}`};showS("gameS");nextQ()}
-function startExam(){G={exam:1,qs:examQs(),i:0,ok:0,streak:0,me:0,rv:0,sp:"bball",rival:"👑 Champions",clock:25,mult:3,secOk:[0,0,0,0],secN:[0,0,0,0],title:"🏆 גמר הגביע"};G.qs.forEach(q=>G.secN[q.sec]++);showS("gameS");nextQ()}
-function hud(){$("hud").innerHTML=`<span>${G.title}</span><span><b>${G.i+1}</b>/${G.qs.length}</span><span>${G.clock?"⏱️ "+G.clock+"s":"🟢 ללא שעון"}</span>`;$("pg").style.width=(G.i/G.qs.length*100)+"%"}
-function storyHTML(open,find){const words=new Set(V.flatMap(v=>v.en.split(" ")).filter(w=>w.length>3&&w!=="take"));
- const tok=STORY.map(p=>`<p>${p.split(" ").map(w=>{const c=w.replace(/[^A-Za-z']/g,"").toLowerCase(),base=c.replace(/(es|s)$/,"");
-  const v=words.has(c)||words.has(base)||words.has(c.replace(/s$/,""));return `<span class="wd ${v&&!find?"v":""}" data-w="${c}">${w}</span>`}).join(" ")}</p>`).join("");
- return `<details class="story" ${open?"open":""}><summary>📖 A Day on the Mountain</summary><div class="storytxt"><h4>A Day on the Mountain</h4>${tok}</div></details>`}
-function ffHTML(n){return `<div class="ff">${KIDS[n].rows.map(r=>`<span>${r[0]}</span><span>${r[1]}</span>`).join("")}</div>`}
-function nextQ(){clearInterval(G.ck);if(G.i>=G.qs.length)return finish();hud();const q=G.qs[G.i];G.lock=0;G.findMiss=0;G.timeout=0;drawArena();
- let h=`<div class="card"><span class="kind">${q.kind}</span>${q.ff?ffHTML(q.ff)+"<div style='height:10px'></div>":""}${q.q}`;
- if(q.sayT&&q.t!=="find")h+=`<div style="text-align:center;margin-top:6px"><button class="spk" id="spk">🔊</button></div>`;
- if(q.t==="mc")h+=`<div class="opts ${q.two?"two":""}">${q.opts.map((o,k)=>`<button class="opt ${q.optEn?"en":""}" data-k="${k}">${o}</button>`).join("")}</div>`;
- if(q.t==="tiles")h+=`<div class="answer" id="ans"></div><div class="pool" id="pool">${q.tiles.map((t,k)=>`<button class="tile" data-k="${k}">${t}</button>`).join("")}</div><div class="row" style="margin-top:14px"><button class="btn b-d" id="clr">🧹 נקה</button><button class="btn b-g" id="chk">בדיקה ✓</button></div>`;
- if(q.t==="spell")h+=`<div class="slots" id="slots">${q.ans.split("").map(()=>`<div class="slot"></div>`).join("")}</div><div class="pool letters" id="pool">${q.letters.map((t,k)=>`<button class="tile" data-k="${k}">${t}</button>`).join("")}</div>`;
- h+=`<div id="fbw"></div></div>`;if(q.story)h+=storyHTML(q.t==="find"||!G.s||G.l<2,q.t==="find");$("stage").innerHTML=h;
- if($("spk"))$("spk").onclick=()=>say(q.sayT);
- // tap story words for translation
- document.querySelectorAll(".wd").forEach(sp=>sp.onclick=()=>{const w=sp.dataset.w;
-  if(q.t==="find"){if(G.lock)return;const ok=w===q.ans||w.replace(/s$/,"")===q.ans.replace(/s$/,"");sp.classList.add(ok?"hit":"miss");
-   if(ok){say(sp.textContent.replace(/[^A-Za-z']/g,""));done(true)}else{setTimeout(()=>sp.classList.remove("miss"),500);G.findMiss=(G.findMiss||0)+1;sfx(false);if(G.findMiss>=2){G.findMiss=0;document.querySelectorAll(".wd").forEach(x=>{if(x.dataset.w===q.ans)x.classList.add("hit")});done(false)}}return}
-  const v=V.find(x=>x.en.split(" ").some(p=>p.length>3&&(w===p||w.replace(/(es|s)$/,"")===p||w.replace(/s$/,"")===p)));if(v)tip(`${v.en} = ${v.he}`)});
- startClock(G.clock?G.clock*(q.t==="mc"?1:2):0);
- if(q.t==="mc"){if(q.autoSay)say(q.sayT);document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(G.lock)return;const ok=q.opts[+b.dataset.k]===q.ans;
-  b.classList.add(ok?"right":"wrong");if(!ok)document.querySelectorAll(".opt")[q.opts.indexOf(q.ans)].classList.add("right");done(ok)})}
- if(q.t==="tiles"){const sel=[];const draw=()=>{$("ans").innerHTML=sel.map((k,j)=>`<button class="tile" data-j="${j}">${q.tiles[k]}</button>`).join("");
-   document.querySelectorAll("#pool .tile").forEach(b=>b.classList.toggle("used",sel.includes(+b.dataset.k)));
-   document.querySelectorAll("#ans .tile").forEach(b=>b.onclick=()=>{if(G.lock)return;sel.splice(+b.dataset.j,1);draw()})};
-  document.querySelectorAll("#pool .tile").forEach(b=>b.onclick=()=>{if(G.lock||sel.includes(+b.dataset.k))return;sel.push(+b.dataset.k);draw()});
-  $("clr").onclick=()=>{if(G.lock)return;sel.length=0;draw()};
-  $("chk").onclick=()=>{if(G.lock||!sel.length)return;const got=sel.map(k=>q.tiles[k]).join(" "),ok=got===q.ans.join(" ");$("ans").classList.add(ok?"ok":"no");
-   q.after=ok?"":`המשפט הנכון: <span class="en">${q.ans.join(" ")}</span>`;q.rule=ok?"":"זכור: אות גדולה בהתחלה (My / I), נקודה בסוף, ו-I am / I have.";done(ok)}}
- if(q.t==="spell"){const sel=[],slots=[...document.querySelectorAll("#slots .slot")];
-  const draw=()=>{slots.forEach((s,i)=>s.textContent=sel[i]!=null?q.letters[sel[i]]:"");document.querySelectorAll("#pool .tile").forEach(b=>b.classList.toggle("used",sel.includes(+b.dataset.k)))};
-  slots.forEach((s,i)=>s.onclick=()=>{if(G.lock||i>=sel.length)return;sel.splice(i,1);draw()});
-  document.querySelectorAll("#pool .tile").forEach(b=>b.onclick=()=>{if(G.lock||sel.includes(+b.dataset.k)||sel.length>=slots.length)return;sel.push(+b.dataset.k);draw();
-   if(sel.length===slots.length){const got=sel.map(k=>q.letters[k]).join(""),ok=got===q.ans;
-    if(!ok&&!q.tried){q.tried=1;slots.forEach(s=>s.style.borderColor="var(--red)");sfx(false);$("fbw").innerHTML=`<div class="fb no">כמעט! יש לך עוד ניסיון אחד. רמז: המילה מתחילה ב-<b class="en">${q.ans[0]}</b></div>`;
-     setTimeout(()=>{sel.length=0;draw();slots.forEach(s=>s.style.borderColor="")},900);return}
-    slots.forEach(s=>s.style.borderColor=ok?"var(--neon)":"var(--red)");q.after=`${q.ans} = ${enHe(q.ans)}`;if(!ok)q.after="המילה הנכונה: <b class='en'>"+q.ans+"</b> ("+enHe(q.ans)+")";done(ok&&!q.tried?true:ok?"half":false)}})}
-}
-function done(ok){G.lock=1;clearInterval(G.ck);const q=G.qs[G.i];const good=ok===true||ok==="half";let pts;
- if(good){G.ok+=ok==="half"?.5:1;G.streak++;if(G.exam)G.secOk[q.sec]+=ok==="half"?.5:1;sfx(true);if(G.streak>=3&&G.streak%3===0)flashCombo(G.streak);
-  pts=ok==="half"?1:(G.streak>=3?3:2);G.me+=pts;addXP(pts*G.mult);if(G.streak>bestStreak){bestStreak=G.streak;store.set("u1best",bestStreak)}}
- else{G.streak=0;sfx(false);pts=4;G.rv+=pts}
- playArena(good,pts);
- if(q.t==="mc"&&!q.noSay)say(q.sayA?q.ans:(q.sayT.includes("___")?q.ans:q.sayT));
- const fb=good?`<div class="fb ok">✅ ${pick(["Great!","Excellent!","Perfect!","Well done!","Super!"])} ${q.after?"<br>"+q.after:""}</div>`
-  :`<div class="fb no">${G.timeout?"⏰ נגמר הזמן!":"❌ לא נכון."}${q.t==="mc"?` התשובה: <b class="en">${q.ans}</b>`:""}${q.after?"<br>"+q.after:""}${q.rule?`<span class="rule">${q.rule}</span>`:""}</div>`;
- $("fbw").innerHTML=fb+(good?"":`<div class="row" style="margin-top:10px"><button class="btn b-s" id="nx">המשך ←</button></div>`);
- if(good)setTimeout(()=>{G.i++;nextQ()},q.after?1700:1000);else $("nx").onclick=()=>{G.i++;nextQ()};
- if(!good)$("fbw").scrollIntoView({behavior:"smooth",block:"nearest"})}
-function finish(){clearInterval(G.ck);$("pg").style.width="100%";const n=G.qs.length,pct=G.ok/n;
- const won=pct>=.7;if(won){wins++;store.set("u1wins",wins)}
- const vs=`<div class="vs"><div>${G.me}<small>YOU</small></div><div style="color:var(--muted)">:</div><div style="color:var(--red)">${G.rv}<small>${G.rival}</small></div></div>`;
- if(G.exam){const sc=Math.round(pct*100);if(examBest==null||sc>examBest){examBest=sc;store.set("u1exam",sc)}if(sc>=70)confetti();
-  $("stage").innerHTML=`<div class="card res"><div class="bigE">${sc>=90?"🏆":sc>=70?"🥈":"💪"}</div><h2>גמר הגביע</h2>${vs}<div class="grade">${sc}</div>
-   <p class="muted">${sc>=90?"זכית בגביע! מוכן למבחן":sc>=70?"משחק חזק! עוד קצת אימון והגביע שלך":"כדאי לחזור על הענפים ולנסות שוב"}</p>
-   <div class="brk">${SECN.map((s,i)=>`<div>${s}<br><b>${G.secOk[i]}/${G.secN[i]}</b></div>`).join("")}</div>
-   <div class="row"><button class="btn b-d" id="hm">לטבלת הליגה</button><button class="btn b-y" id="again">גמר חדש</button></div></div>`;
-  $("hm").onclick=goHome;$("again").onclick=startExam;return}
- const st=pct>=1?3:pct>=.85?2:pct>=.7?1:0,key=G.sid+G.l,prev=prog[key]||0;if(st>prev){prog[key]=st;store.set("u1prog",prog)}if(st)confetti();
- const nextL=G.l<2&&st?G.l+1:null;
- $("stage").innerHTML=`<div class="card res"><div class="result" style="color:${won?"var(--gold)":"var(--red)"}">${won?"🏆 VICTORY!":"💔 DEFEAT"}</div>${vs}<h2>${G.title}</h2><p style="font-size:18px">${G.ok} מתוך ${n} נכונות</p>
-  <div class="stars">${"⭐".repeat(st)}${"☆".repeat(3-st)}</div><p class="muted">${st?(st<3?"ל-3 כוכבים צריך את כל התשובות נכונות":"מושלם!"):"היריב ניצח הפעם. צריך 70% כדי לנצח, נסה שוב!"}</p>
-  <div class="row"><button class="btn b-d" id="hm">לליגה</button><button class="btn b-s" id="again">משחק חוזר</button>${nextL!=null?`<button class="btn b-g" id="nxl">משחק ${nextL+1} ←</button>`:""}</div></div>`;
- $("hm").onclick=goHome;$("again").onclick=()=>startLevel(G.sid,G.l);if(nextL!=null)$("nxl").onclick=()=>startLevel(G.sid,nextL)}
-function showTips(){clearInterval(G.ck);G={};$("arena").innerHTML="";showS("gameS");$("hud").innerHTML=`<span>📘 הסברי דקדוק</span>`;$("pg").style.width="0";
- $("stage").innerHTML=Object.values(TIP).map(t=>`<div class="rulecard">${t}</div>`).join("")+`<div class="row"><button class="btn b-s" id="hm">חזרה</button></div>`;$("hm").onclick=goHome}
+/* PENALTIES */
+function pen(){G.l=mix(pool()).slice(0,10);G.i=0;G.g=0;pShow()}
+function pShow(){if(G.dead)return;if(G.i>=10)return end(`${G.g} גולים מתוך 10!`,G.g>=8?"בעיטות של אלוף ⚽":G.g>=5?"משחק טוב, עוד אימון ואתה שם":"השוער חזק היום, נסה שוב",G.g);
+ const w=G.l[G.i],rev=Math.random()<(G.d===2?.6:.35);pg(G.i,10);G.lock=0;
+ $("hud").innerHTML=`<span>⚽ פנדל ${G.i+1}/10</span><span>גולים <b>${G.g}</b></span>`;
+ const q=ask(w,rev,D().opts,G.d===2,ok=>{
+  const side=Math.random()<.5?-1:1,bl=$("bl"),kp=$("kp");bl.style.bottom="74px";bl.style.left=`calc(50% + ${side*60}px)`;bl.style.fontSize="24px";
+  kp.style.left=ok?`calc(50% + ${-side*60}px)`:`calc(50% + ${side*55}px)`;
+  later(()=>{const f=$("fm");if(!f)return;f.textContent=ok?"GOAL!":"SAVED!";f.style.color=ok?"var(--gold)":"var(--red)";f.classList.add("show")},420);
+  if(ok){G.g++;addXP(3)}say(w.en);later(()=>{G.i++;pShow()},ok?1400:2200)},
+  `<div class="pitch"><div class="goal"></div><div class="keeper" id="kp">🧤</div><div class="ball" id="bl">⚽</div><div class="score">${G.g} - ${G.i-G.g}</div><div class="flash-msg" id="fm"></div></div>`);
+ $("st").innerHTML=q.html;q.bind();if(!rev)say(w.en);
+ $("clkW").innerHTML=clock(D().pen,()=>q.timeout())}
 
-$("examBtn").onclick=startExam;$("tipsBtn").onclick=showTips;$("backBtn").onclick=goHome;
+/* FREE THROWS — grammar */
+function gram(){G.l=mix(GR).slice(0,10);G.i=0;G.g=0;gShow()}
+function gShow(){if(G.dead)return;if(G.i>=10)return end(`${G.g} סלים מתוך 10!`,G.g>=8?"קלע של אלוף 🏀":G.g>=5?"יפה! עוד קצת אימון על הדקדוק":"נסה שוב, הסל מחכה",G.g);
+ const it=G.l[G.i],n=[2,3,4][G.d];let opts=it.o.length>n?mix([it.a,...mix(it.o.filter(x=>x!==it.a)).slice(0,n-1)]):mix(it.o.slice());
+ pg(G.i,10);G.lock=0;$("hud").innerHTML=`<span>🏀 זריקה ${G.i+1}/10</span><span>סלים <b>${G.g}</b></span>`;
+ $("st").innerHTML=`<div class="court"><div class="bboard"></div><div class="hoop"></div><div class="bnet"></div><div class="ball" id="bl">🏀</div><div class="score">${G.g} / ${G.i}</div><div class="flash-msg" id="fm"></div></div>
+ <div class="panel big" style="padding:14px"><p class="muted">${it.verb?`השלם בהווה פשוט (${it.verb})`:"איזו מילה מתאימה?"}</p>
+  <div class="w" style="font-size:24px;line-height:1.5">${it.s.replace("___",'<span id="bk" style="color:var(--gold);border-bottom:3px dashed var(--gold)">?</span>')}</div>
+  <div id="clkW"></div><div class="opts ${opts.length>2?"two":""}">${opts.map((o,k)=>`<button class="opt en" data-k="${k}">${o}</button>`).join("")}</div><div id="gfb"></div></div>`;
+ const fin=ok=>{if(G.lock)return;G.lock=1;clearInterval(G.ck);$("bk").textContent=it.a;say(it.s.replace("___",it.a));
+  const bl=$("bl");bl.style.bottom=ok?"78px":"96px";bl.style.left=ok?"50%":`calc(50% + ${(Math.random()<.5?-1:1)*90}px)`;bl.style.fontSize="22px";
+  later(()=>{const f=$("fm");if(!f)return;f.textContent=ok?"SWISH!":"MISS!";f.style.color=ok?"var(--gold)":"var(--red)";f.classList.add("show")},450);
+  if(ok){G.g++;addXP(3)}else $("gfb").innerHTML=`<div class="rule">${it.r}</div>`;
+  later(()=>{G.i++;gShow()},ok?1400:3400)};
+ document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(G.lock)return;const ok=opts[+b.dataset.k]===it.a;b.classList.add(ok?"right":"wrong");
+  if(!ok)document.querySelectorAll(".opt")[opts.indexOf(it.a)].classList.add("right");fin(ok)});
+ $("clkW").innerHTML=clock(D().pen,()=>{document.querySelectorAll(".opt")[opts.indexOf(it.a)].classList.add("right");fin(false)})}
+
+/* SENTENCE RACE — writing from the fact files */
+function race(){const names=["Dina","Omer"];G.list=Array.from({length:5},(_,i)=>{const nm=names[i%2],k=KIDS[nm];return{nm,s:pick(k.s)}});
+ G.i=0;G.start=Date.now();G.pen=0;G.err=0;G.rv=0;rcShow();
+ G.tm=setInterval(()=>{const t=Math.floor((Date.now()-G.start)/1000)+G.pen;G.rv=Math.min(100,t/[150,120,95][G.d]*100);const c=$("carRv");if(c)c.style.left=Math.min(84,4+G.rv*.8)+"%";
+  $("hud").innerHTML=`<span>🏎️ משפט <b>${Math.min(G.i+1,5)}</b>/5</span><span>⏱️ <b>${t}</b>s</span>`},300)}
+function rcShow(){if(G.dead)return;pg(G.i,5);if(G.i>=5){const t=Math.floor((Date.now()-G.start)/1000)+G.pen;return end(`סיימת את המרוץ ב-${t} שניות!`,`${G.err} טעויות${D().match[2]?` (כל טעות = +${D().match[2]} שניות)`:""}`,t)}
+ const it=G.list[G.i],t=it.s.split(" ");let dec=[];
+ if(G.d>0){dec=mix(["is","has","are","i","my","me"].filter(x=>!t.includes(x))).slice(0,G.d===2?3:1)}
+ const tiles=mix([...t,...dec]),sel=[];G.lock=0;
+ $("st").innerHTML=`<div class="track"><div class="fl"></div><div class="ln"></div><span class="car" style="top:4px;left:${4+G.i/5*80}%">🏎️</span><span class="car" id="carRv" style="top:50px;left:${Math.min(84,4+G.rv*.8)}%">🚙</span></div>
+  <div class="panel" style="padding:14px"><p class="muted" style="margin:0 0 8px">${it.nm==="Dina"?"את":"אתה"} ${it.nm}. סדר את המילים למשפט נכון לפי הכרטיס:</p>
+  <div class="ffc">${KIDS[it.nm].rows.map(r=>`<span>${r[0]}</span><span>${r[1]}</span>`).join("")}</div>
+  <div class="ansl" id="ans"></div><div class="wpool" id="wp">${tiles.map((w,k)=>`<button class="wt" data-k="${k}">${w}</button>`).join("")}</div>
+  <div class="row" style="margin-top:12px"><button class="btn b-d" id="clr">🧹 נקה</button><button class="btn b-g" id="chk">בדיקה ✓</button></div><div id="rfb"></div></div>`;
+ const draw=()=>{$("ans").innerHTML=sel.map((k,j)=>`<button class="wt" data-j="${j}">${tiles[k]}</button>`).join("");
+  document.querySelectorAll("#wp .wt").forEach(b=>b.classList.toggle("used",sel.includes(+b.dataset.k)));
+  document.querySelectorAll("#ans .wt").forEach(b=>b.onclick=()=>{if(G.lock)return;sel.splice(+b.dataset.j,1);draw()})};
+ document.querySelectorAll("#wp .wt").forEach(b=>b.onclick=()=>{if(G.lock||sel.includes(+b.dataset.k))return;sel.push(+b.dataset.k);draw()});
+ $("clr").onclick=()=>{if(G.lock)return;sel.length=0;draw()};
+ $("chk").onclick=()=>{if(G.lock||!sel.length)return;const ok=sel.map(k=>tiles[k]).join(" ")===it.s;
+  if(ok){G.lock=1;$("ans").classList.add("ok");say(it.s);addXP(4);later(()=>{G.i++;rcShow()},1000)}
+  else{G.err++;G.pen+=D().match[2];$("ans").classList.add("no");$("rfb").innerHTML=`<div class="rule">כמעט! בדוק: אות גדולה בהתחלה (My / I), נקודה בסוף, ו-I am / I have. והאם המידע מתאים לכרטיס?</div>`;
+   later(()=>{const a=$("ans");if(a)a.classList.remove("no")},600)}}}
+
+/* SPEED 60s */
+function speed(){G.t=60;G.s=0;G.c=0;G.t0=Date.now();sNext();G.tm=setInterval(()=>{G.t=Math.max(0,60-Math.floor((Date.now()-G.t0)/1000)-(G.pen||0));sHud();pg(60-G.t,60);
+ if(G.t<=0)end(`${G.s} נקודות!`,G.d===2?"ברמה קשה טעות מורידה 2 נקודות ו-3 שניות":"כמה מילים אתה יודע ב-60 שניות",G.s)},250)}
+function sHud(){$("hud").innerHTML=`<span>⏱️ <b>${G.t}</b>s</span><span>נקודות <b>${G.s}</b></span>`}
+function sNext(){if(G.dead)return;sHud();const p=pool(),w=p[Math.random()*p.length|0],truth=Math.random()<.5,shown=truth?w:distract(w,1,G.d>0)[0];G.cur={w,truth};
+ const flip=G.d===2&&Math.random()<.5;
+ $("st").innerHTML=`<div class="panel"><div class="pair">${flip?`<div class="he">${shown.he}</div><div class="eq">=</div><div class="w" style="font-size:30px">${w.en}</div>`:`<div class="w" style="font-size:30px">${w.en}</div><div class="eq">=</div><div class="he">${shown.he}</div>`}</div>
+ <div class="combo">${G.c>=3?`🔥 COMBO x${G.c}`:""}</div>
+ <div class="row" style="margin-top:8px"><button class="btn b-r" style="font-size:22px;padding:22px" onclick="sA(false)">✘ לא נכון</button><button class="btn b-g" style="font-size:22px;padding:22px" onclick="sA(true)">✔ נכון</button></div></div>`}
+function sA(a){if(G.t<=0||G.cur.done)return;G.cur.done=1;const ok=a===G.cur.truth,box=document.querySelector(".pair");
+ if(ok){G.c++;G.s+=G.c>=8?3:G.c>=4?2:1;addXP(1);box.style.background="#145c33"}
+ else{G.c=0;if(G.d===2){G.s=Math.max(0,G.s-2);G.pen=(G.pen||0)+3}box.style.background="#6b1a24";box.innerHTML+=`<p class="muted" style="color:#fff">${G.cur.w.en} = ${G.cur.w.he}</p>`}
+ later(sNext,ok?220:1100)}
+
+/* MATCH */
+function match(){const[r]=D().match;G.R=r;G.r=0;G.start=Date.now();G.err=0;G.pen=0;mRound();G.tm=setInterval(mHud,300)}
+function mT(){return Math.floor((Date.now()-G.start)/1000)+G.pen}
+function mHud(){$("hud").innerHTML=`<span>🔗 סבב <b>${Math.min(G.r+1,G.R)}</b>/${G.R}</span><span>⏱️ <b>${mT()}</b>s</span>`}
+function mRound(){if(G.dead)return;mHud();pg(G.r,G.R);if(G.r>=G.R){const t=mT();return end(`סיימת ב-${t} שניות!`,`${G.err} טעויות${D().match[2]?` (כל טעות = +${D().match[2]} שניות)`:""}`,t)}
+ const n=D().match[1],ws=[],seen=new Set();for(const w of mix(pool())){const k=key(w.he);if(!seen.has(k)){seen.add(k);ws.push(w)}if(ws.length===n)break}
+ const L=mix(ws),R=mix(ws);G.sel=null;G.left=n;
+ $("st").innerHTML=`<div class="panel" style="padding:12px"><p class="muted" style="text-align:center;margin:0 0 10px">חבר כל מילה לתרגום שלה, מהר ככל שאפשר</p><div class="grid">${L.map((w,k)=>`<button class="tile en" data-s="e" data-i="${W.indexOf(w)}">${w.en}</button><button class="tile" data-s="h" data-i="${W.indexOf(R[k])}">${R[k].he}</button>`).join("")}</div></div>`;
+ document.querySelectorAll(".tile").forEach(t=>t.onclick=()=>{
+  if(t.dataset.s==="e")say(W[+t.dataset.i].en);
+  if(!G.sel||G.sel.dataset.s===t.dataset.s){if(G.sel)G.sel.classList.remove("sel");G.sel=t;t.classList.add("sel");return}
+  const a=G.sel;G.sel=null;a.classList.remove("sel");
+  if(a.dataset.i===t.dataset.i){[a,t].forEach(x=>x.classList.add("ok"));later(()=>[a,t].forEach(x=>x.classList.add("gone")),300);addXP(1);if(--G.left===0){G.r++;later(mRound,500)}}
+  else{G.err++;G.pen+=D().match[2];[a,t].forEach(x=>x.classList.add("bad"));later(()=>[a,t].forEach(x=>x.classList.remove("bad")),450)}})}
+
+/* EAR */
+function ear(){G.l=mix(pool()).slice(0,10);G.i=0;G.ok=0;eShow()}
+function eShow(){if(G.dead)return;if(G.i>=10)return end(`${G.ok} מתוך 10!`,"אוזן של אלוף 🎧",G.ok);
+ const w=G.l[G.i],n=D().opts,opts=mix([w,...distract(w,n-1,G.d===2)]);pg(G.i,10);G.miss=false;G.plays=0;
+ $("hud").innerHTML=`<span>🎧 ${G.i+1}/10</span><span>נכונות <b>${G.ok}</b></span>`;
+ $("st").innerHTML=`<div class="panel big"><p class="muted">הקשב ובחר מה המילה אומרת${G.d===2?" (ברמה קשה: מקסימום 2 השמעות)":""}</p><button class="spk" id="ep" style="width:96px;height:96px;font-size:44px;background:linear-gradient(135deg,#f5a623,#b86b00)">🔊</button>
+ <div class="opts ${n>4?"two":""}">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${o.he}</button>`).join("")}</div><div id="rev" style="margin-top:12px;min-height:44px"></div></div>`;
+ const play=()=>{if(G.d===2&&G.plays>=2)return;G.plays++;say(w.en);if(G.d===2&&G.plays>=2)$("ep").disabled=true};$("ep").onclick=play;later(play,300);
+ document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+  const ok=opts[+b.dataset.k]===w;
+  if(!ok){b.classList.add("wrong");b.disabled=true;G.miss=true;if(G.d===2){document.querySelectorAll(".opt").forEach(x=>x.disabled=true);document.querySelectorAll(".opt")[opts.indexOf(w)].classList.add("right");$("rev").innerHTML=`<div class="w" style="font-size:26px;color:var(--red)">${w.en}</div>`;later(()=>{G.i++;eShow()},1800)}return}
+  document.querySelectorAll(".opt").forEach(x=>x.disabled=true);b.classList.add("right");$("rev").innerHTML=`<div class="w" style="font-size:26px;color:var(--neon)">${w.en}</div>`;
+  if(!G.miss){G.ok++;addXP(2)}later(()=>{G.i++;eShow()},1300)})}
+
+/* RAIN */
+function rain(){const[v0,inc,lanes]=D().rain;Object.assign(G,{v0,inc,lanes,score:0,lives:3,wave:0});
+ $("st").innerHTML=`<div class="target" id="tg"></div><div class="rainbox" id="rb"><div class="floor"></div></div>`;rWave()}
+function rHud(){$("hud").innerHTML=`<span>🌧️ <b>${G.score}</b></span><span class="lives">${"❤️".repeat(G.lives)}${"🖤".repeat(3-G.lives)}</span>`;pg(G.score,G.stage!=null?STAGES[G.stage][2][2]:30)}
+function rWave(){if(G.dead)return;rHud();if(G.lives<=0)return end(`תפסת ${G.score} מילים!`,`הגעת לגל ${G.wave+1}`,G.score);
+ const rb=$("rb");rb.querySelectorAll(".drop").forEach(d=>d.remove());
+ const p=pool(),w=p[Math.random()*p.length|0],ws=mix([w,...distract(w,G.lanes-1,G.d===2)]);G.w=w;
+ $("tg").innerHTML=`תפוס: <span style="color:var(--gold)">${w.he}</span>`;
+ const H=rb.clientHeight,lw=rb.clientWidth/G.lanes;G.drops=ws.map((x,k)=>{const b=document.createElement("button");b.className="drop";b.textContent=x.en;
+  b.style.left=(k*lw+4)+"px";b.style.width=(lw-8)+"px";const y=-60-Math.random()*90;b.style.transform=`translateY(${y}px)`;rb.appendChild(b);
+  const o={b,x,y,dead:0};b.onclick=()=>rTap(o);return o});
+ const v=G.v0+G.wave*G.inc;let last=performance.now();G.busy=0;
+ const step=t=>{if(G.dead||G.busy)return;const dt=(t-last)/1000;last=t;
+  for(const o of G.drops){if(o.dead)continue;o.y+=v*dt;o.b.style.transform=`translateY(${o.y}px)`;
+   if(o.y>H-44){o.dead=1;o.b.remove();if(o.x===G.w){G.busy=1;G.lives--;rFlash(false);return}}}
+  G.raf=requestAnimationFrame(step)};G.raf=requestAnimationFrame(step)}
+function rTap(o){if(G.busy||o.dead)return;
+ if(o.x===G.w){G.busy=1;o.b.classList.add("good");G.score++;G.wave++;addXP(2);say(G.w.en);later(rWave,350)}
+ else{o.b.classList.add("bad");o.dead=1;later(()=>o.b.remove(),300);G.lives--;rHud();if(G.lives<=0){G.busy=1;rFlash(false)}}}
+function rFlash(){cancelAnimationFrame(G.raf);rHud();$("tg").innerHTML=`<span style="color:var(--red)">${G.w.he} = <span class="en">${G.w.en}</span></span>`;say(G.w.en);G.wave++;later(rWave,1500)}
+
+/* SURVIVAL */
+function surv(){const[t0,tmin,lives]=D().surv;Object.assign(G,{t0,tmin,lives,L:lives,n:0,used:[]});vNext()}
+function vNext(){if(G.dead)return;if(G.lives<=0)return end(`שרדת ${G.n} שאלות!`,"השעון התקצר בכל שאלה 💀",G.n);
+ let p=pool().filter(w=>!G.used.includes(w));if(!p.length){G.used=[];p=pool()}const w=p[Math.random()*p.length|0];G.used.push(w);
+ const sec=Math.max(G.tmin,G.t0-G.n*.25);G.lock=0;
+ $("hud").innerHTML=`<span>💀 <b>${G.n}</b></span><span>${sec.toFixed(1)}s</span><span>${"❤️".repeat(G.lives)}${"🖤".repeat(G.L-G.lives)}</span>`;pg(G.n,G.stage!=null?STAGES[G.stage][2][2]:40);
+ const rev=Math.random()<(G.d===2?.6:.4),q=ask(w,rev,D().opts,G.d>0,ok=>{if(ok){G.n++;addXP(2)}else G.lives--;say(w.en);later(vNext,ok?600:1600)});
+ $("st").innerHTML=q.html;q.bind();if(!rev)say(w.en);$("clkW").innerHTML=clock(sec,()=>q.timeout())}
+
+/* MILLIONAIRE */
+const PRIZE=["100","200","500","1K","2K","5K","10K","25K","50K","100K","250K","1M"];
+function mill(){Object.assign(G,{lv:0,f50:1,skip:1,used:[]});lNext()}
+function lNext(){if(G.dead)return;if(G.lv>=12){return end("💰 מיליונר!","ענית נכון על כל 12 השאלות",12)}
+ let p=pool().filter(w=>!G.used.includes(w));const w=p[Math.random()*p.length|0];G.used.push(w);G.lock=0;
+ const rev=G.lv>=8||(G.lv>=4&&Math.random()<.5),hard=G.lv>=6||G.d===2;pg(G.lv,12);
+ $("hud").innerHTML=`<span>💰 שאלה <b>${G.lv+1}</b>/12</span><span>₪${PRIZE[G.lv]}</span>`;
+ const ladder=`<div class="ladder">${PRIZE.map((x,i)=>`<span class="${i<G.lv?"done":i===G.lv?"now":""} ${i===3||i===7?"safe":""}">${x}</span>`).join("")}</div>`;
+ const q=ask(w,rev,4,hard,ok=>{say(w.en);if(ok){G.lv++;addXP(G.lv);later(lNext,1200)}else{const safe=G.lv>=8?8:G.lv>=4?4:0;later(()=>end(`נעצרת בשאלה ${G.lv+1}`,`התשובה: ${w.en} = ${w.he}. נקודת ביטחון: ${safe} שלבים`,G.lv),1800)}},ladder);
+ $("st").innerHTML=q.html+`<div class="lifes"><button class="btn b-y" id="l50" ${G.f50?"":"disabled"}>50:50</button><button class="btn b-b" id="lsk" ${G.skip?"":"disabled"}>🔄 החלף שאלה</button></div>`;
+ q.bind();if(!rev)say(w.en);
+ $("l50").onclick=()=>{if(!G.f50||G.lock)return;G.f50=0;$("l50").disabled=true;const bs=[...document.querySelectorAll(".opt")];mix(bs.filter((b,k)=>q.opts[k]!==w)).slice(0,2).forEach(b=>b.classList.add("out"))};
+ $("lsk").onclick=()=>{if(!G.skip||G.lock)return;G.skip=0;clearInterval(G.ck);lNext()};
+ $("clkW").innerHTML=clock(D().mill,()=>q.timeout())}
+
 renderHome();
 </script>
 </body>
