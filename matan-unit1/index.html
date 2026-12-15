@@ -165,6 +165,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:12px}
    <button class="mode m5" onclick="go('ear')"><span class="ic">🎧</span>אוזן של אלוף<small>שומעים ובוחרים</small><span class="hs" id="hs_ear"></span></button>
    <button class="mode m1" onclick="go('flash')"><span class="ic">🏋️</span>אימון<small>הופכים כרטיס ולומדים</small></button>
   </div>
+  <button class="f" id="rulesBtn" style="width:100%;margin-top:12px;padding:13px;font-size:16px;border-style:dashed">📘 חוקי דקדוק מהדף</button>
   <footer>לא צריך לכתוב כלום, רק ללחוץ. 🔊 משמיע את המילה</footer>
  </section>
 
@@ -182,7 +183,22 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:12px}
 
 <script>
 const W=[
- ["team","קבוצה",1],["famous","מפורסם",1],["tasty","טעים",1],["comfortable","נוח",1],["pocket","כיס",1],["hit","להכות / לפגוע",1],["mountain","הר",1],["nurse","אחות",1],["million","מיליון",1],["full","מלא",1],["invite","להזמין",1],["miss","להחמיץ / לפספס",1],["arrive","להגיע",1],["collect","לאסוף",2],["take the bus","לנסוע באוטובוס",2],["take a picture","לצלם",2],["order","להזמין (אוכל)",2],["keep","לשמור",2],["make a mistake","לטעות",2],["come home","לחזור הביתה",2],["competition","תחרות",2],["get off the bus","לרדת מהאוטובוס",2],["message","הודעה",2],["kiss","נשיקה",2],["the cold","הקור",2]
+ ["about","בערך; על (נושא)",1],["afraid","מפחד",1],["anything","משהו / כלום",1],["arrive","להגיע",1],["catch (a train)","לתפוס (רכבת)",1],
+ ["clever","חכם",1],["comfortable","נוח",1],["cost","לעלות (כסף)",1],["Dear ...","... יקר (בפתיחת מכתב)",1],["decide","להחליט",1],
+ ["directly","ישירות",1],["famous","מפורסם",1],["get off","לרדת (מאוטובוס/רכבת)",1],["get on","לעלות (לאוטובוס/רכבת)",1],["glad","שמח",1],
+ ["hit","להכות / לפגוע",1],["island","אי",1],["leave","לעזוב, לצאת",1],["love","לאהוב; אהבה",1],["million","מיליון",1],
+ ["mountain","הר",1],["nature","טבע",1],["order","להזמין (אוכל)",1],["pick","לבחור; לקטוף",1],["popular","פופולרי, אהוב",1],
+ ["reason","סיבה",1],["return","לחזור; להחזיר",1],["saw","ראה (עבר של see)",1],["several","כמה, מספר",1],["still","עדיין",1],
+ ["take (something) away","לקחת (משהו) משם",1],["take (something) off","להוריד (בגד)",1],["take a picture","לצלם",1],["take a train","לנסוע ברכבת",1],
+ ["Take care!","שמור על עצמך!",1],["team","קבוצה",1],["the cold","הקור",1],["thousand","אלף",1],["visitor","מבקר, אורח",1],["welcome","ברוך הבא",1],
+ ["a while","זמן מה",2],["against","נגד",2],["all the time","כל הזמן",2],["almost","כמעט",2],["believe","להאמין",2],
+ ["both","שניהם",2],["collect","לאסוף",2],["come home","לחזור הביתה",2],["competition","תחרות",2],["could","יכול היה, יכולתי",2],
+ ["date","תאריך",2],["excellent","מצוין",2],["feel well","להרגיש טוב",2],["full","מלא",2],["get better","להבריא, להשתפר",2],
+ ["get the flu","לחלות בשפעת",2],["if","אם",2],["instead","במקום",2],["invite","להזמין",2],["keep","לשמור",2],
+ ["kiss","נשיקה",2],["make a mistake","לטעות",2],["mean","להתכוון; מרושע",2],["medical","רפואי",2],["message","הודעה",2],
+ ["miss","להחמיץ / לפספס",2],["much","הרבה",2],["nurse","אחות",2],["only","רק",2],["perfect","מושלם",2],
+ ["pocket","כיס",2],["really","באמת",2],["see","לראות",2],["should","כדאי, צריך",2],["so","אז; כל כך",2],
+ ["sorry","מצטער",2],["tasty","טעים",2],["tell a story","לספר סיפור",2]
 ].map(([en,he,p])=>({en,he,p}));
 
 // harder ranks: XP needed grows each level
@@ -190,11 +206,11 @@ const RANKS=[[0,"🥉 Rookie"],[80,"Amateur"],[200,"🥈 Semi-Pro"],[380,"Pro"],
  [2800,"⭐ MVP"],[3800,"Champion"],[5000,"💎 Golden Boot"],[6500,"Ballon d'Or"],[8500,"Hall of Fame"],[11000,"👑 Legend"],[14000,"🐐 G.O.A.T"]];
 const TIP={
  be:"<b>am / is / are</b> – הפועל להיות. בשאלה הפועל עובר להתחלה.<div class='ex'>I am tired. She is happy. Is he at home?</div>",
- have:"<b>have / has</b> – פועל יש. עם I, you, we, they: have. עם he, she, it: has.<div class='ex'>I have a dog. The teacher has a book.</div>",
- ps:"<b>הווה פשוט</b> – מדברים על הרגל. עם he / she / it מוסיפים s לפועל.<div class='ex'>Dan plays football. She walks to school.</div>",
- psy:"<b>פועל שנגמר ב-y</b>: אחרי עיצור מחליפים ל-ies. אחרי תנועה רק מוסיפים s.<div class='ex'>study → studies · play → plays</div>",
- pses:"<b>פועל שנגמר ב-sh, ch או o</b>: מוסיפים es בסוף.<div class='ex'>finish → finishes · go → goes</div>",
- adv:"<b>always, usually, every day</b> – מילים שמופיעות עם הווה פשוט.<div class='ex'>He usually comes home at 5:00.</div>"};
+ have:"<b>have / has</b> – פועל יש. עם אני, אתה, אנחנו, הם: צורה אחת. עם הוא, היא, זה: צורה אחרת.<div class='ex'>I / you / we / they have · he / she / it has<br>I have a dog. The teacher has a book.</div>",
+ ps:"<b>הווה פשוט</b> – מדברים על הרגל. עם הוא, היא, זה מוסיפים s לפועל.<div class='ex'>he / she / it + verb + s<br>Dan plays football. She walks to school.</div>",
+ psy:"<b>פועל שנגמר באות y</b> – אחרי עיצור: מחליפים את הסוף כמו בדוגמה הראשונה. אחרי תנועה: רק מוסיפים את האות s, כמו בדוגמה השנייה.<div class='ex'>study → studies · play → plays<br>Shir studies English. Dan plays football.</div>",
+ pses:"<b>פועל שנגמר ב-<span dir='ltr'>sh</span>, ב-<span dir='ltr'>ch</span> או ב-<span dir='ltr'>o</span></b> – מוסיפים es בסוף.<div class='ex'>finish → finishes · go → goes<br>She goes to school. He finishes at five.</div>",
+ adv:"<b>always, usually, every day</b> – מילים כמו תמיד, בדרך כלל וכל יום מופיעות עם הווה פשוט.<div class='ex'>He usually comes home at 5:00.</div>"};
 const BE=[["Noa ___ happy today.","is"],["The boys ___ in the park.","are"],["My brother ___ at home.","isn't",["isn't","aren't"]],["___ I late?","Am",["Am","Is"]],
  ["Where ___ my shoes?","are",["is","are"]],["I ___ eleven years old.","am"],["We ___ good friends.","are"],["It ___ cold today.","is"],["___ you hungry?","Are",["Am","Is","Are"]],
  ["The children ___ at school.","are"],["My aunt ___ a nurse.","is"],["___ she famous?","Is",["Am","Is","Are"]],["They ___ not at home.","are"],["I ___ not tired.","am"],["The soup ___ tasty.","is"]];
@@ -254,7 +270,7 @@ function setScope(k){scope=k;store.set("u1Lpart",k);renderHome()}
 function setDiff(k){diff=k;store.set("u1Ldiff",k);renderHome()}
 function careerDone(){return STAGES.reduce((a,_,i)=>a+(car[i]?1:0),0)}
 function renderHome(){drawXP();
- $("scopeF").innerHTML=[[0,"כל המילים"],[1,"חלק 1"],[2,"חלק 2"]].map(([k,l])=>`<button class="f ${k===scope?"on":""}" onclick="setScope(${k})">${l}</button>`).join("");
+ $("scopeF").innerHTML=[[0,"כל המילים"],[1,"Parts 1-3"],[2,"Parts 4-5"]].map(([k,l])=>`<button class="f ${k===scope?"on":""}" onclick="setScope(${k})">${l}</button>`).join("");
  $("diffF").innerHTML=DIFF.map((d,k)=>`<button class="f d${k} ${k===diff?"on":""}" onclick="setDiff(${k})">${["🟢","🟡","🔴"][k]} ${d.n} ${k?`(x${d.mult})`:""}</button>`).join("");
  const fmt={gram:v=>v+"/10",race:v=>v+"s",pen:v=>v+"/10",speed:v=>v,match:v=>v+"s",rain:v=>v,surv:v=>v,mill:v=>v+"/12",ear:v=>v+"/10"};
  Object.keys(fmt).forEach(g=>{const v=hs[g+diff];$("hs_"+g).textContent=v!=null?`🏆 ${fmt[g](v)}`:""});
@@ -310,7 +326,7 @@ function flash(){G.l=mix(pool());G.i=0;G.k=0;fShow()}
 function fShow(){if(G.i>=G.l.length)return end("סיימת אימון!",`ידעת ${G.k} מתוך ${G.l.length}`);
  const w=G.l[G.i];pg(G.i,G.l.length);$("hud").innerHTML=`<span>🏋️ אימון</span><span><b>${G.i+1}</b>/${G.l.length}</span>`;
  $("st").innerHTML=`<div class="flip" onclick="this.classList.toggle('t')"><div class="fi">
-  <div class="fc fc1"><span class="tag">Unit 1 · חלק ${w.p}</span><div class="w">${w.en}</div><button class="spk" onclick="event.stopPropagation();say('${esc(w.en)}')">🔊</button><p class="muted">לחץ כדי לראות תרגום</p></div>
+  <div class="fc fc1"><span class="tag">Part ${w.p===1?"1-3":"4-5"}</span><div class="w">${w.en}</div><button class="spk" onclick="event.stopPropagation();say('${esc(w.en)}')">🔊</button><p class="muted">לחץ כדי לראות תרגום</p></div>
   <div class="fc fc2"><div class="he">${w.he}</div><div class="w" style="font-size:22px;opacity:.85">${w.en}</div></div></div></div>
   <div class="row"><button class="btn b-r" onclick="fA(0)">עוד לא ❌</button><button class="btn b-g" onclick="fA(1)">ידעתי ✅</button></div>`;say(w.en)}
 function fA(ok){if(ok){G.k++;addXP(1)}G.i++;fShow()}
@@ -459,6 +475,11 @@ function lNext(){if(G.dead)return;if(G.lv>=12){return end("💰 מיליונר!"
  $("lsk").onclick=()=>{if(!G.skip||G.lock)return;G.skip=0;clearInterval(G.ck);lNext()};
  $("clkW").innerHTML=clock(D().mill,()=>q.timeout())}
 
+function showRules(){stopAll();G={m:"rules"};show("game");$("pg").style.width="0";$("hud").innerHTML=`<span>📘 הסברי דקדוק</span><span>Unit 1</span>`;
+ $("st").innerHTML=Object.values(TIP).map(t=>`<div class="rule" style="margin:0 0 10px;font-size:15px">${t}</div>`).join("")+
+  `<div class="rule" style="margin:0 0 12px;font-size:15px"><b>✍️ טיפ לכתיבה</b> – כתבו לפחות 5 משפטים לפי כרטיס המידע. השתמשו ב: <span dir='ltr'>I am / I have / My name is / I like</span>. בדקו אות גדולה ונקודה בסוף.<div class='ex'>My name is Dina. I am a girl. I am 11 years old.</div></div>
+  <div class="row"><button class="btn b-d" onclick="home()">חזרה</button><button class="btn b-g" onclick="go('gram')">🏀 לתרגל בזריקות עונשין</button></div>`}
+$("rulesBtn").onclick=showRules;
 renderHome();
 </script>
 </body>
