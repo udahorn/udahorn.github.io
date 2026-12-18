@@ -182,6 +182,12 @@ mark{background:#f3d27a;color:#22180f;border-radius:2px}
 .bq{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:var(--bg);font-size:16px}
 .chip.x{cursor:pointer;min-height:32px;background:var(--ink);color:var(--bg)}
 .fapply{display:none}
+.tvctl{display:grid;gap:6px;margin:0 0 8px}
+.tvrow{display:flex;gap:12px;flex-wrap:wrap}
+.tvrow .sortsel{flex:1 1 150px}.tvrow select{flex:1;min-width:0}
+.trav .n .meta{display:inline-block}
+details.tours{border-top:1px solid var(--line);margin-top:16px;padding-top:4px}
+details.tours summary{min-height:56px;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:2px;font-size:17px}
 #more{position:absolute;z-index:5;left:12px;bottom:16px;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--panel);color:var(--ink);font-size:20px;line-height:1;box-shadow:0 2px 8px #0003;cursor:pointer;opacity:.92;display:grid;place-items:center;padding:0}
 #more[hidden]{display:none}
 #side{position:relative}
@@ -361,7 +367,8 @@ const initials=n=>{let w=String(n).replace(/\(.*?\)/g,'').split(/[\s.]+/).filter
 const avatar=(b,sm)=>`<span class="av${sm?' sm':''}" style="background:${TYC[B[b].type_he]||'#555'}" aria-hidden="true">${initials(B[b].author)}</span>`;
 const rng=(a,b)=>a===b?`${a}`:`<bdi dir="ltr">${a}–${b}</bdi>`;
 const life=a=>a&&(a.by||a.dy)?rng(a.by||'?',a.dy||'?'):'';
-const usedBooks=[...new Set(D.quotes.map(q=>q.book))];
+const CANON={surveyofwesternp0002unse:'surveyofwesternp02conduoft'};const cb=b=>CANON[b]||b;
+const usedBooks=[...new Set(D.quotes.map(q=>cb(q.book)))];
 const usedPlaces=new Set(D.quotes.flatMap(q=>q.places));
 $('stat').textContent=`${usedBooks.length} ספרים · ${D.quotes.length} ציטוטים · ${usedPlaces.size} מקומות`;
 function toast(html,ms=5000){const t=$('toast');t.innerHTML=html;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',ms)}
@@ -379,7 +386,7 @@ $('f-ptypes').insertAdjacentHTML('beforeend',Object.entries(PG0).map(([k,v])=>bo
 $('f-langs').insertAdjacentHTML('beforeend',langs.map(l=>box('langs',l,LANG[l]||l,1)).join(''));
 $('f-types').insertAdjacentHTML('beforeend',types.map(t=>box('types',t,t,1)).join(''));
 $('f-topics').insertAdjacentHTML('beforeend',Object.entries(TOP).map(([k,v])=>box('topics',k,v,1)).join(''));
-const passBase=q=>(F.hist||q.kind==='current')&&(F.flag||!q.flag)&&F.types.has(B[q.book].type_he)&&F.langs.has(B[q.book].lang)&&(!F.bsel.size||F.bsel.has(q.book))&&q.topics.some(t=>F.topics.has(t));
+const passBase=q=>(F.hist||q.kind==='current')&&(F.flag||!q.flag)&&F.types.has(B[q.book].type_he)&&F.langs.has(B[q.book].lang)&&(!F.bsel.size||F.bsel.has(cb(q.book)))&&q.topics.some(t=>F.topics.has(t));
 const pass=q=>passBase(q)&&(F.dec==null||Math.floor(yr[q.book]/10)*10===F.dec);
 const isSurv=q=>SURV.has(q.book);
 const fActive=()=>!!(F.bsel.size||F.dec!=null||F.hist||!F.flag||['types','langs','topics','ptypes'].some(g=>F[g].size<ALL[g].length));
@@ -455,7 +462,7 @@ let routeBook=null;
 const focusBook=()=>travOnly?routeBook:null;
 function drawMarkers(){
  const t=tier();tierNow=t;const allLbl=$('b-lbl').checked;const fb=focusBook();
- const fset=fb?new Set(D.quotes.filter(q=>q.book===fb&&pass(q)).flatMap(q=>q.places)):null;
+ const fset=fb?new Set(D.quotes.filter(q=>cb(q.book)===fb&&pass(q)).flatMap(q=>q.places)):null;
  const vis=D.places.filter(p=>count(p.id)&&F.ptypes.has(pg(p)));const few=fActive()&&vis.length<=SMALL;
  for(const p of D.places){
   const n=count(p.id),tn=travCount(p.id),sel=selIds.includes(p.id);
@@ -667,22 +674,38 @@ function drawRoute(seq,onStep){
  seq.forEach((id,i)=>L.marker([P[id].lat,P[id].lon],{icon:L.divIcon({className:'',html:`<div class="stepnum">${i+1}</div>`,iconSize:[24,24],iconAnchor:[12,12]}),zIndexOffset:1000}).bindTooltip(`${i+1}. ${P[id].name_he}`,{direction:'top'}).on('click',e=>{L.DomEvent.stop(e);onStep(i,id)}).addTo(routeLayer));
  return ll;
 }
+let tvSort='old',tvType='',tvQ='',toursOpen=false;
 function travList(){
  const act=fActive();
  const tours=(D.tours||[]).map((t,i)=>{const n=t.q.filter(id=>Q[id]&&pass(Q[id])).length;return n?`<button class="tour" data-tour="${i}"><b>${esc(t.title)}</b><span>${esc(t.sub)} · ${act?`${n} מתוך ${t.q.length}`:n} תחנות</span></button>`:''}).join('');
- let lastDec=null;
- const bk=usedBooks.filter(b=>D.quotes.some(q=>q.book===b&&pass(q)));
- const items=bk.sort((a,b)=>yr[a]-yr[b]).map(b=>{
-  const qs=D.quotes.filter(q=>q.book===b&&pass(q)),np=new Set(qs.flatMap(q=>q.places)).size,a=auth(b),dec=Math.floor(yr[b]/10)*10;
-  const h=dec!==lastDec?`<div class="dech">שנות ה־${String(dec).slice(2)} של המאה ה־${dec<1900?'19':'20'}</div>`:'';lastDec=dec;
-  return h+`<button class="trav" data-b="${b}">${avatar(b)}<span class="n">${esc(B[b].author)}${a&&life(a)?` <span class="meta">(${life(a)})</span>`:''}</span><span class="c">${yr[b]} · ${np} מקומות</span><span class="t">${a&&a.bio?esc(a.bio.length>110?a.bio.slice(0,110)+'…':a.bio):esc(B[b].title)+' · '+esc(B[b].type_he)}</span></button>`;
+ const st={};
+ for(const b of usedBooks){const qs=D.quotes.filter(q=>cb(q.book)===b&&pass(q));if(qs.length)st[b]={nq:qs.length,np:new Set(qs.flatMap(q=>q.places)).size}}
+ const types=[...new Set(Object.keys(st).map(b=>B[b].type_he))].sort();
+ const nq=norm(tvQ);
+ let bk=Object.keys(st).filter(b=>(!tvType||B[b].type_he===tvType)&&(!nq||norm(B[b].author+' '+B[b].title).includes(nq)));
+ const S={old:(a,b)=>yr[a]-yr[b],new:(a,b)=>yr[b]-yr[a],nq:(a,b)=>st[b].nq-st[a].nq||yr[a]-yr[b],np:(a,b)=>st[b].np-st[a].np||yr[a]-yr[b],az:(a,b)=>B[a].author.localeCompare(B[b].author)};
+ bk.sort(S[tvSort]);
+ const byDec=tvSort==='old'||tvSort==='new';let lastDec=null;
+ const items=bk.map(b=>{
+  const a=auth(b),dec=Math.floor(yr[b]/10)*10;
+  const h=byDec&&dec!==lastDec?`<div class="dech">שנות ה־${String(dec).slice(2)} של המאה ה־${dec<1900?'19':'20'}</div>`:'';lastDec=dec;
+  return h+`<button class="trav" data-b="${b}">${avatar(b)}<span class="n">${esc(B[b].author)}${a&&life(a)?` <span class="meta">(${life(a)})</span>`:''}</span><span class="c">${yr[b]} · ${st[b].nq} ציטוטים · ${st[b].np} מקומות</span><span class="t">${a&&a.bio?esc(a.bio.length>110?a.bio.slice(0,110)+'…':a.bio):esc(B[b].title)+' · '+esc(B[b].type_he)}</span></button>`;
  }).join('');
- $('p-trav').innerHTML=(act?`<p class="hint">מוצגים ${bk.length} מתוך ${usedBooks.length} נוסעים, לפי הסינון.</p>`:'')+(tours?`<h3 class="sec" style="margin-top:4px">סיורים מודרכים</h3>${tours}`:'')+`<h3 class="sec">מסלולי הנוסעים</h3>${bk.length?'<p class="hint">בחרו נוסע כדי לראות את המקומות שתיאר, לפי סדר התיאור בספר.</p>':'<p class="hint">אין נוסעים שעוברים את הסינון.</p>'}${items}`;
+ const ctl=`<div class="tvctl"><input id="tvq" type="search" class="bq" placeholder="חיפוש נוסע או ספר" value="${esc(tvQ)}" aria-label="חיפוש נוסע">
+ <div class="tvrow"><label class="sortsel">מיון <select id="tvsort">${[['old','מהמוקדם למאוחר'],['new','מהמאוחר למוקדם'],['nq','הכי הרבה ציטוטים'],['np','הכי הרבה מקומות'],['az','לפי שם']].map(([k,l])=>`<option value="${k}" ${tvSort===k?'selected':''}>${l}</option>`).join('')}</select></label>
+ <label class="sortsel">סוג <select id="tvtype"><option value="">כל הסוגים</option>${types.map(t=>`<option ${t===tvType?'selected':''}>${esc(t)}</option>`).join('')}</select></label></div></div>`;
+ $('p-trav').innerHTML=(act?`<p class="hint">לפי הסינון הכללי מוצגים ${Object.keys(st).length} מתוך ${usedBooks.length} נוסעים.</p>`:'')
+ +`<h3 class="sec" style="margin-top:4px">נוסעים (${bk.length})</h3>${ctl}`
+ +(bk.length?'':'<p class="hint">אין נוסעים שמתאימים.</p>')+items
+ +(tours?`<details class="tours" ${toursOpen?'open':''}><summary><b>סיורים מודרכים</b><span class="meta">רצפים קצרים של ציטוטים לפי נושא, תחנה אחרי תחנה על המפה</span></summary>${tours}</details>`:'');
+ const q=$('tvq');q.oninput=()=>{tvQ=q.value;const pos=q.selectionStart;travList();const n=$('tvq');n.focus();n.setSelectionRange(pos,pos)};
+ $('tvsort').onchange=e=>{tvSort=e.target.value;travList()};$('tvtype').onchange=e=>{tvType=e.target.value;travList()};
+ const td=$('p-trav').querySelector('details.tours');if(td)td.ontoggle=()=>{toursOpen=td.open};
 }
 const pad=()=>mobile()?{paddingBottomRight:[0,Math.round(innerHeight*.5)]}:{};
 function travel(b,keepView){
  last={k:'trav',b};tab('trav');markSel([]);
- const qs=D.quotes.filter(q=>q.book===b&&pass(q)).sort((x,y)=>(x.leaf-y.leaf)||x.id.localeCompare(y.id));
+ const qs=D.quotes.filter(q=>cb(q.book)===b&&pass(q)).sort((x,y)=>(x.leaf-y.leaf)||x.id.localeCompare(y.id));
  const seq=[];for(const q of qs){const p=q.places[0];if(seq[seq.length-1]!==p)seq.push(p)}
  const ll=drawRoute(seq,(i,id)=>{const q=qs.find(q=>q.places[0]===id);show([id],null,null,q&&q.id)});
  if(!keepView&&ll.length)map.flyToBounds(L.latLngBounds(ll).pad(.35),{maxZoom:13,duration:.8,...pad()});
@@ -759,7 +782,7 @@ $('q').oninput=()=>{
  const t=norm($('q').value.trim());
  if(t.length<2){if(!$('p-search').hidden)tab(prevTab);return}
  const ps0=D.places.filter(p=>usedPlaces.has(p.id)&&[p.name_he,p.name_pef,...p.aliases].some(a=>norm(a).includes(t))),ps=ps0.filter(p=>count(p.id)&&F.ptypes.has(pg(p)));
- const bs0=usedBooks.filter(b=>norm(B[b].author+' '+B[b].title).includes(t)),bs=bs0.filter(b=>D.quotes.some(q=>q.book===b&&pass(q)));
+ const bs0=usedBooks.filter(b=>norm(B[b].author+' '+B[b].title).includes(t)),bs=bs0.filter(b=>D.quotes.some(q=>cb(q.book)===b&&pass(q)));
  const qs0=D.quotes.filter(q=>norm(q.he||'').includes(t)||norm(q.text).includes(t)),qs=qs0.filter(pass);
  const hid=(ps0.length-ps.length)+(bs0.length-bs.length)+(qs0.length-qs.length);
  $('p-search').innerHTML=(ps.length?`<h3 class="sec">מקומות</h3>`+ps.map(p=>`<button class="res" data-place="${p.id}"><b>${esc(p.name_he)}</b><span>${esc(p.name_pef)} · ${TYPEHE[p.type]||''} · ${count(p.id)} טקסטים</span></button>`).join(''):'')+
