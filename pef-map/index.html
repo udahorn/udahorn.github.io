@@ -347,7 +347,7 @@ const TYPEHE={town:'עיר',village:'כפר',spring:'מעיין',well:'באר',p
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=i=>document.getElementById(i);
 const setVH=()=>{const h=(window.visualViewport&&visualViewport.height)||innerHeight;document.documentElement.style.setProperty('--vh',Math.round(h)+'px')};setVH();
-(window.visualViewport||window).addEventListener('resize',()=>{setVH();setTimeout(()=>map&&map.invalidateSize(),50)});
+(window.visualViewport||window).addEventListener('resize',()=>{setVH();setTimeout(()=>map&&map.invalidateSize({pan:false}),50)});
 const MQ=matchMedia('(max-width:900px)');
 const mobile=()=>MQ.matches;
 const P=Object.fromEntries(D.places.map(p=>[p.id,p]));
@@ -390,7 +390,7 @@ const travCount=id=>qsOf(id).filter(q=>!isSurv(q)).length;
 
 /* ---------- map and layers ---------- */
 const bounds=L.latLngBounds([[32.02,34.90],[32.47,35.62]]);
-const map=L.map('map',{zoomControl:true,attributionControl:true,minZoom:10,maxZoom:17,zoomSnap:.5,maxBounds:bounds.pad(.25),maxBoundsViscosity:.3,tapTolerance:12}).setView(mobile()?[32.25,35.28]:[32.23,35.32],mobile()?10.5:11);
+const map=L.map('map',{zoomControl:true,attributionControl:true,minZoom:10,maxZoom:17,zoomSnap:.5,maxBounds:bounds.pad(.8),maxBoundsViscosity:.6,tapTolerance:12}).setView(mobile()?[32.25,35.28]:[32.23,35.32],mobile()?10.5:11);
 map.zoomControl.setPosition('topright');
 map.attributionControl.setPrefix(false);
 map.createPane('pef');map.getPane('pef').style.zIndex=250;
@@ -450,14 +450,19 @@ const tier=()=>map.getZoom()<11?0:map.getZoom()<13?1:2;
 const rad=n=>n>=10?9:n>=3?7:5;
 const ST={base:{color:'#fff',weight:2,fillColor:MCOL,fillOpacity:.88},sel:{color:'#22180f',weight:3,fillColor:'#e9a23b',fillOpacity:1},hov:{color:'#e9a23b',weight:4,fillColor:MCOL,fillOpacity:.95}};
 const TOPN=new Set();for(const [id] of D.places.map(p=>[p.id,travCount(p.id)]).sort((a,b)=>b[1]-a[1])){if(TOPN.size>=5)break;if([...TOPN].every(t=>dist(P[t].lat,P[t].lon,P[id].lat,P[id].lon)>6000))TOPN.add(id)}
+let travOnly=true;
+let routeBook=null;
+const focusBook=()=>travOnly?routeBook:null;
 function drawMarkers(){
- const t=tier();tierNow=t;const allLbl=$('b-lbl').checked;
+ const t=tier();tierNow=t;const allLbl=$('b-lbl').checked;const fb=focusBook();
+ const fset=fb?new Set(D.quotes.filter(q=>q.book===fb&&pass(q)).flatMap(q=>q.places)):null;
  const vis=D.places.filter(p=>count(p.id)&&F.ptypes.has(pg(p)));const few=fActive()&&vis.length<=SMALL;
  for(const p of D.places){
   const n=count(p.id),tn=travCount(p.id),sel=selIds.includes(p.id);
   if(mk[p.id]){mk[p.id].remove();delete mk[p.id]}
   if(!n||!F.ptypes.has(pg(p)))continue;
-  if(!sel&&!few&&((t===0&&tn<3)||(t===1&&tn<1)))continue;
+  if(fset&&!fset.has(p.id))continue;
+  if(!sel&&!few&&!fset&&((t===0&&tn<3)||(t===1&&tn<1)))continue;
   const m=L.circleMarker([p.lat,p.lon],{radius:rad(n),...(sel?ST.sel:ST.base),dashArray:p.precision==='region'?'3 3':null});
   const big=t===0&&TOPN.has(p.id);
   if(allLbl||big||!mobile())m.bindTooltip(big?p.name_he:`${p.name_he} · ${n}`,{direction:'top',permanent:allLbl||big,className:big&&!allLbl?'big':''});
@@ -654,7 +659,7 @@ function near(pos,keepView){
 
 /* ---------- routes and tours ---------- */
 let routeLayer=null;
-function clearRoute(){if(routeLayer){routeLayer.remove();routeLayer=null}}
+function clearRoute(){if(routeLayer){routeLayer.remove();routeLayer=null}if(routeBook){routeBook=null;setTimeout(drawMarkers,0)}}
 function drawRoute(seq,onStep){
  clearRoute();routeLayer=L.layerGroup().addTo(map);
  const ll=seq.map(id=>[P[id].lat,P[id].lon]);
@@ -683,7 +688,9 @@ function travel(b,keepView){
  if(!keepView&&ll.length)map.flyToBounds(L.latLngBounds(ll).pad(.35),{maxZoom:13,duration:.8,...pad()});
  const bk=B[b],a=auth(b),others=usedBooks.filter(x=>x!==b&&B[x].aid&&B[x].aid===bk.aid);
  const links=[a&&a.wiki?`<a href="${esc(a.wiki)}" target="_blank" rel="noopener">${a.wiki.includes('he.wikipedia')?'ויקיפדיה':'Wikipedia'}</a>`:'',a&&a.wd?`<a href="https://www.wikidata.org/wiki/${a.wd}" target="_blank" rel="noopener">Wikidata</a>`:'',`<a href="https://archive.org/details/${b}" target="_blank" rel="noopener">הספר ב־Internet Archive</a>`].join('');
+ routeBook=b;drawMarkers();
  $('p-trav').innerHTML=`<div class="routehead"><button class="btn ghost" id="tr-back">→ כל המסעות</button>
+ <label class="opt" style="min-height:40px"><input type="checkbox" id="tr-only" ${travOnly?'checked':''}> במפה רק המקומות של הנוסע הזה</label>
  <div class="prof">${avatar(b)}<div style="flex:1"><h2 style="margin:0">${esc(bk.author)}</h2><div class="meta">${a&&life(a)?life(a)+' · ':''}${esc(bk.type_he)}</div></div></div>
  ${a&&a.bio?`<p class="bio">${esc(a.bio)}</p>`:''}
  <div class="meta"><i>${esc(bk.title)}</i> · יצא לאור ${bk.pub} · ביקור ${esc(bk.visit)}</div>
@@ -692,6 +699,7 @@ function travel(b,keepView){
  ${others.length?`<div class="meta" style="margin-top:6px">עוד מאותו כותב: ${others.map(x=>`<button class="lnk" data-trav="${x}">${esc(B[x].title)}</button>`).join(' · ')}</div>`:''}
  <div class="meta" style="margin-top:6px">המסלול לפי סדר התיאור: ${seq.map((id,i)=>`${i+1}. ${esc(P[id].name_he)}`).join(' · ')}</div></div>${qs.map(q=>card(q,{places:1,noTrav:1})).join('')}`;
  $('tr-back').onclick=()=>{clearRoute();last=null;travList();setHead('מסעות');commit()};
+ $('tr-only').onchange=e=>{travOnly=e.target.checked;drawMarkers()};
  $('p-trav').scrollTop=0;setHead(bk.author,String(yr[b]));
  if(mobile())sheet('half');
  commit();
