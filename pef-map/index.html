@@ -51,6 +51,11 @@ header .logo{width:30px;height:30px;flex:none}
 .lrow .btn{flex:1}
 #toast{position:absolute;z-index:900;left:50%;top:64px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:10px;font-size:14px;display:none;max-width:90%}
 #toast a{color:#f3d27a}
+#fbar{position:absolute;z-index:640;top:62px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px;background:var(--ink);color:var(--bg);border-radius:999px;padding:2px 4px 2px 14px;font-size:14px;font-weight:600;box-shadow:0 2px 8px #0004;white-space:nowrap;max-width:calc(100% - 20px)}
+#fbar[hidden]{display:none}
+#fbar span{overflow:hidden;text-overflow:ellipsis}
+#fbar button{min-height:40px;min-width:40px;border:0;background:none;color:inherit;font-weight:800;cursor:pointer;border-radius:999px;padding:0 10px}
+#fbar #fbedit{text-decoration:underline}
 #swipe{position:absolute;z-index:550;top:0;bottom:0;width:0;border-left:3px solid #fff;box-shadow:0 0 0 1px #0004;display:none;cursor:ew-resize}
 #swipe b,#lens b{position:absolute;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:16px;box-shadow:0 2px 8px #0005;touch-action:none;cursor:grab}
 #swipe b{top:50%;left:-23px;margin-top:-22px}
@@ -206,6 +211,9 @@ mark{background:#f3d27a;color:#22180f;border-radius:2px}
  .place h2.dup{display:none}
  .hbar{grid-template-columns:96px 1fr 30px}
  .cmpgrid{grid-template-columns:1fr}
+ .ib,.share,.chip.pl,.chip.x,details.orig summary,.lnk{min-height:44px}
+ .lnk{display:inline-flex;align-items:center}
+ #fbar{top:60px}
  .fapply{display:block;position:sticky;bottom:-28px;margin:16px -16px -28px;padding:10px 16px 14px;background:var(--panel);border-top:1px solid var(--line)}
  .fapply .btn{width:100%}
 }
@@ -236,6 +244,7 @@ mark{background:#f3d27a;color:#22180f;border-radius:2px}
 <div class="lrow"><button class="btn ghost" id="rand">ציטוט אקראי</button><button class="btn ghost" id="b-home2">סקירת כל האזור</button></div>
 </div>
 <div id="toast" role="status"></div>
+<div id="fbar" role="status" hidden><span id="fbtxt"></span><button id="fbedit">שינוי</button><button id="fbclr" aria-label="ביטול הסינון">✕</button></div>
 <div id="timeline">
 <div class="tl-head"><span>ציטוטים לפי עשור הביקור. לחיצה על עשור מסננת את המפה</span><b id="tl-sel">כל המאה</b></div>
 <div id="bars"></div>
@@ -335,6 +344,8 @@ $('f-topics').insertAdjacentHTML('beforeend',Object.entries(TOP).map(([k,v])=>bo
 const passBase=q=>(F.hist||q.kind==='current')&&(F.flag||!q.flag)&&F.types.has(B[q.book].type_he)&&F.langs.has(B[q.book].lang)&&(!F.bsel.size||F.bsel.has(q.book))&&q.topics.some(t=>F.topics.has(t));
 const pass=q=>passBase(q)&&(F.dec==null||Math.floor(yr[q.book]/10)*10===F.dec);
 const isSurv=q=>SURV.has(q.book);
+const fActive=()=>!!(F.bsel.size||F.dec!=null||F.hist||!F.flag||['types','langs','topics','ptypes'].some(g=>F[g].size<ALL[g].length));
+const SMALL=80;
 const qsOf=(id,f=pass)=>D.quotes.filter(q=>q.places.includes(id)&&f(q));
 const count=id=>qsOf(id).length;
 const travCount=id=>qsOf(id).filter(q=>!isSurv(q)).length;
@@ -403,21 +414,23 @@ const ST={base:{color:'#fff',weight:2,fillColor:MCOL,fillOpacity:.88},sel:{color
 const TOPN=new Set();for(const [id] of D.places.map(p=>[p.id,travCount(p.id)]).sort((a,b)=>b[1]-a[1])){if(TOPN.size>=5)break;if([...TOPN].every(t=>dist(P[t].lat,P[t].lon,P[id].lat,P[id].lon)>6000))TOPN.add(id)}
 function drawMarkers(){
  const t=tier();tierNow=t;const allLbl=$('b-lbl').checked;
+ const vis=D.places.filter(p=>count(p.id)&&F.ptypes.has(pg(p)));const few=fActive()&&vis.length<=SMALL;
  for(const p of D.places){
   const n=count(p.id),tn=travCount(p.id),sel=selIds.includes(p.id);
   if(mk[p.id]){mk[p.id].remove();delete mk[p.id]}
   if(!n||!F.ptypes.has(pg(p)))continue;
-  if(!sel&&((t===0&&tn<3)||(t===1&&tn<1)))continue;
+  if(!sel&&!few&&((t===0&&tn<3)||(t===1&&tn<1)))continue;
   const m=L.circleMarker([p.lat,p.lon],{radius:rad(n),...(sel?ST.sel:ST.base),dashArray:p.precision==='region'?'3 3':null});
   const big=t===0&&TOPN.has(p.id);
   if(allLbl||big||!mobile())m.bindTooltip(big?p.name_he:`${p.name_he} · ${n}`,{direction:'top',permanent:allLbl||big,className:big&&!allLbl?'big':''});
   m.on('click',e=>{L.DomEvent.stop(e);pick(p.id)});
   m.on('mouseover',()=>hov(p.id,true));m.on('mouseout',()=>hov(p.id,false));
   m.addTo(map);mk[p.id]=m;if(sel)m.bringToFront();
+  const el=m.getElement();if(el){el.setAttribute('tabindex','0');el.setAttribute('role','button');el.setAttribute('aria-label',`${p.name_he}, ${n} טקסטים`);el.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();pick(p.id)}})}
  }
  drawBars();
 }
-map.on('zoomend',()=>{if(tier()!==tierNow)drawMarkers()});
+map.on('zoomend',()=>{if(tier()!==tierNow&&!(fActive()&&Object.keys(mk).length<=SMALL))drawMarkers()});
 $('b-lbl').onchange=drawMarkers;
 function markSel(ids){
  for(const id of selIds)if(mk[id]&&!ids.includes(id))mk[id].setStyle(ST.base);
@@ -537,7 +550,7 @@ function show(ids,lat,lng,hlq){
  if(h)setTimeout(()=>h.scrollIntoView({block:'center'}),60);else $('p-place').scrollTop=0;
  const p=P[ids[0]];setHead(ids.length===1?p.name_he:`${ids.length} מקומות סמוכים`,ids.length===1?`${count(p.id)} טקסטים`:'');
  markSel(ids);
- if(mobile()&&sheetState!=='full')sheet('half');
+ if(mobile()&&!restoring&&sheetState!=='full')sheet('half');
  commit();
 }
 function compare(a,b){
@@ -552,7 +565,8 @@ $('p-place').addEventListener('click',e=>{
  const s=e.target.closest('[data-sort]');if(s){sortMode=s.dataset.sort;refresh();return}
  const c=e.target.closest('[data-cmp]');if(c){cmpPick=c.dataset.cmp;toast('בחרו מקום שני במפה או בחיפוש. Esc לביטול',4000)}
 });
-function refresh(){if(!last)return;restoring=true;try{if(last.k==='place')show(last.ids,last.lat,last.lng);else if(last.k==='cmp')compare(...last.ids);else if(last.k==='trav')travel(last.b,true);else if(last.k==='near')near(nearPos,true)}finally{restoring=false}}
+function refresh(){if(!last)return;const cur=curTab(),ss=sheetState,sc=$('p-'+cur).scrollTop;restoring=true;try{if(last.k==='place')show(last.ids,last.lat,last.lng);else if(last.k==='cmp')compare(...last.ids);else if(last.k==='trav')travel(last.b,true);else if(last.k==='near')near(nearPos,true);else if(last.k==='tour')tour(last.i,last.step,true)}finally{restoring=false;tab(cur);sheet(ss);$('p-'+cur).scrollTop=sc}}
+const curTab=()=>['place','trav','filter','about','search'].find(x=>!$('p-'+x).hidden)||'place';
 
 /* ---------- near me ---------- */
 let meLayer=null,nearPos=null,nearOn=false;
@@ -574,7 +588,7 @@ function near(pos,keepView){
  $('p-place').innerHTML=`${inside?'':`<p class="hint">אתם מחוץ לאזור הפיילוט (שכם עד הירדן). אלה המקומות הקרובים ביותר אליכם בתוכו.</p>`}${list.map(({p,d,b})=>`<button class="res near" data-place="${p.id}"><span><b>${esc(p.name_he)}</b><span>${TYPEHE[p.type]||''} · ${travCount(p.id)?travCount(p.id)+' ציטוטי נוסעים':'תיאור סקר'}</span></span><span class="d">${fmtD(d)}<small>${DIRS[Math.round(b/45)%8]}</small></span></button>`).join('')}`;
  $('p-place').scrollTop=0;setHead('סביבי',`${list.length} מקומות לפי מרחק`);
  if(!keepView){if(inside)map.flyTo([pos.lat,pos.lng],13,{duration:.8,...pad()});else map.flyToBounds(bounds,{duration:.8,...pad()})}
- if(mobile())sheet('half');
+ if(mobile()&&!restoring)sheet('half');
  commit();
 }
 
@@ -589,19 +603,21 @@ function drawRoute(seq,onStep){
  return ll;
 }
 function travList(){
- const tours=(D.tours||[]).map((t,i)=>`<button class="tour" data-tour="${i}"><b>${esc(t.title)}</b><span>${esc(t.sub)} · ${t.q.length} תחנות</span></button>`).join('');
+ const act=fActive();
+ const tours=(D.tours||[]).map((t,i)=>{const n=t.q.filter(id=>Q[id]&&pass(Q[id])).length;return n?`<button class="tour" data-tour="${i}"><b>${esc(t.title)}</b><span>${esc(t.sub)} · ${act?`${n} מתוך ${t.q.length}`:n} תחנות</span></button>`:''}).join('');
  let lastDec=null;
- const items=usedBooks.slice().sort((a,b)=>yr[a]-yr[b]).map(b=>{
-  const np=new Set(D.quotes.filter(q=>q.book===b).flatMap(q=>q.places)).size,a=auth(b),dec=Math.floor(yr[b]/10)*10;
+ const bk=usedBooks.filter(b=>D.quotes.some(q=>q.book===b&&pass(q)));
+ const items=bk.sort((a,b)=>yr[a]-yr[b]).map(b=>{
+  const qs=D.quotes.filter(q=>q.book===b&&pass(q)),np=new Set(qs.flatMap(q=>q.places)).size,a=auth(b),dec=Math.floor(yr[b]/10)*10;
   const h=dec!==lastDec?`<div class="dech">שנות ה־${String(dec).slice(2)} של המאה ה־${dec<1900?'19':'20'}</div>`:'';lastDec=dec;
   return h+`<button class="trav" data-b="${b}">${avatar(b)}<span class="n">${esc(B[b].author)}${a&&life(a)?` <span class="meta">(${life(a)})</span>`:''}</span><span class="c">${yr[b]} · ${np} מקומות</span><span class="t">${a&&a.bio?esc(a.bio.length>110?a.bio.slice(0,110)+'…':a.bio):esc(B[b].title)+' · '+esc(B[b].type_he)}</span></button>`;
  }).join('');
- $('p-trav').innerHTML=(tours?`<h3 class="sec" style="margin-top:4px">סיורים מודרכים</h3>${tours}`:'')+`<h3 class="sec">מסלולי הנוסעים</h3><p class="hint">בחרו נוסע כדי לראות את המקומות שתיאר, לפי סדר התיאור בספר.</p>${items}`;
+ $('p-trav').innerHTML=(act?`<p class="hint">מוצגים ${bk.length} מתוך ${usedBooks.length} נוסעים, לפי הסינון.</p>`:'')+(tours?`<h3 class="sec" style="margin-top:4px">סיורים מודרכים</h3>${tours}`:'')+`<h3 class="sec">מסלולי הנוסעים</h3>${bk.length?'<p class="hint">בחרו נוסע כדי לראות את המקומות שתיאר, לפי סדר התיאור בספר.</p>':'<p class="hint">אין נוסעים שעוברים את הסינון.</p>'}${items}`;
 }
 const pad=()=>mobile()?{paddingBottomRight:[0,Math.round(innerHeight*.5)]}:{};
 function travel(b,keepView){
  last={k:'trav',b};tab('trav');markSel([]);
- const qs=D.quotes.filter(q=>q.book===b&&(F.hist||q.kind==='current')).sort((x,y)=>(x.leaf-y.leaf)||x.id.localeCompare(y.id));
+ const qs=D.quotes.filter(q=>q.book===b&&pass(q)).sort((x,y)=>(x.leaf-y.leaf)||x.id.localeCompare(y.id));
  const seq=[];for(const q of qs){const p=q.places[0];if(seq[seq.length-1]!==p)seq.push(p)}
  const ll=drawRoute(seq,(i,id)=>{const q=qs.find(q=>q.places[0]===id);show([id],null,null,q&&q.id)});
  if(!keepView&&ll.length)map.flyToBounds(L.latLngBounds(ll).pad(.35),{maxZoom:13,duration:.8,...pad()});
@@ -622,7 +638,7 @@ function travel(b,keepView){
 }
 function tour(i,step=0,keepView){
  const t=D.tours[i];const first=!(last&&last.k==='tour'&&last.i===i);last={k:'tour',i,step};tab('trav');
- const qs=t.q.map(id=>Q[id]).filter(Boolean),seq=qs.map(q=>q.places[0]);
+ const qs=t.q.map(id=>Q[id]).filter(q=>q&&pass(q));if(!qs.length){last=null;travList();return}step=Math.min(step,qs.length-1);const seq=qs.map(q=>q.places[0]);
  drawRoute(seq,k=>tour(i,k));
  const q=qs[step],p=P[q.places[0]];markSel([p.id]);
  if(!keepView){if(mobile()){const pt=map.project([p.lat,p.lon],13).add([0,innerHeight*.24]);map.flyTo(map.unproject(pt,13),13,{duration:.8})}else map.flyTo([p.lat,p.lon],13,{duration:.8})}
@@ -633,7 +649,7 @@ function tour(i,step=0,keepView){
  $('tr-back').onclick=()=>{clearRoute();last=null;travList();setHead('מסעות');commit()};
  $('tp-prev').onclick=()=>tour(i,step-1);$('tp-next').onclick=()=>tour(i,step+1);
  $('p-trav').scrollTop=0;setHead(t.title,`${step+1} / ${qs.length}`);
- if(mobile())sheet('half');
+ if(mobile()&&!restoring)sheet('half');
  commit(first?'push':'replace');
 }
 $('p-trav').addEventListener('click',e=>{const t=e.target.closest('.trav');if(t){travel(t.dataset.b);return}const r=e.target.closest('[data-tour]');if(r)tour(+r.dataset.tour)});
@@ -674,12 +690,14 @@ $('q').addEventListener('focus',()=>{layersOpen(false);sheet('full')});
 $('q').oninput=()=>{
  const t=norm($('q').value.trim());
  if(t.length<2){if(!$('p-search').hidden)tab(prevTab);return}
- const ps=D.places.filter(p=>usedPlaces.has(p.id)&&[p.name_he,p.name_pef,...p.aliases].some(a=>norm(a).includes(t)));
- const bs=usedBooks.filter(b=>norm(B[b].author+' '+B[b].title).includes(t));
- const qs=D.quotes.filter(q=>norm(q.he||'').includes(t)||norm(q.text).includes(t));
+ const ps0=D.places.filter(p=>usedPlaces.has(p.id)&&[p.name_he,p.name_pef,...p.aliases].some(a=>norm(a).includes(t))),ps=ps0.filter(p=>count(p.id)&&F.ptypes.has(pg(p)));
+ const bs0=usedBooks.filter(b=>norm(B[b].author+' '+B[b].title).includes(t)),bs=bs0.filter(b=>D.quotes.some(q=>q.book===b&&pass(q)));
+ const qs0=D.quotes.filter(q=>norm(q.he||'').includes(t)||norm(q.text).includes(t)),qs=qs0.filter(pass);
+ const hid=(ps0.length-ps.length)+(bs0.length-bs.length)+(qs0.length-qs.length);
  $('p-search').innerHTML=(ps.length?`<h3 class="sec">מקומות</h3>`+ps.map(p=>`<button class="res" data-place="${p.id}"><b>${esc(p.name_he)}</b><span>${esc(p.name_pef)} · ${TYPEHE[p.type]||''} · ${count(p.id)} טקסטים</span></button>`).join(''):'')+
  (bs.length?`<h3 class="sec">נוסעים</h3>`+bs.slice(0,30).map(b=>`<button class="res" data-trav="${b}"><b>${esc(B[b].author)}, ${yr[b]}</b><span>${esc(B[b].title)}</span></button>`).join(''):'')+
  (qs.length?`<h3 class="sec">ציטוטים (${qs.length})</h3>`+qs.slice(0,60).map(q=>`<button class="res" data-q="${q.id}"><b>${esc(P[q.places[0]].name_he)} · ${esc(B[q.book].author)}</b><span>${norm(q.he||'').includes(t)?hlt(q.he,t):hlt(q.text,t)}</span></button>`).join(''):'')||'<p class="hint">לא נמצא.</p>';
+ if(hid)$('p-search').insertAdjacentHTML('afterbegin',`<p class="hint">${hid} תוצאות מוסתרות בגלל הסינון. <button class="lnk" data-freset="1">ביטול הסינון</button></p>`);
  if($('p-search').hidden){prevTab=['place','trav','filter','about'].find(x=>!$('p-'+x).hidden)||'place'}
  for(const x of ['place','trav','filter','about']){$('p-'+x).hidden=true;$('t-'+x).setAttribute('aria-selected',false)}
  $('p-search').hidden=false;$('p-search').scrollTop=0;
@@ -703,7 +721,14 @@ function bookPicker(){
  const hits=usedBooks.filter(b=>!F.bsel.has(b)&&norm(B[b].author+' '+B[b].title+' '+yr[b]).includes(t)).sort((a,b)=>yr[a]-yr[b]).slice(0,8);
  $('bres').innerHTML=hits.length?hits.map(b=>`<button class="res" data-addb="${b}"><b>${esc(B[b].author)}, ${yr[b]}</b><span>${esc(B[b].title)}</span></button>`).join(''):'<p class="hint">לא נמצא נוסע כזה.</p>';
 }
-function filtersChanged(){drawMarkers();refresh();fsums();bookPicker();commit('replace')}
+function filtersChanged(){
+ drawMarkers();refresh();fsums();bookPicker();const pls=about();
+ if(!(last&&(last.k==='trav'||last.k==='tour')))travList();
+ if(fActive()&&pls.size&&pls.size<=SMALL&&!mobile()){const v=map.getBounds();if(![...pls].some(id=>v.contains([P[id].lat,P[id].lon])))fitTo(pls)}
+ if(fActive()&&!pls.size)toast('אין תוצאות לסינון הזה. <a href="#" data-freset="1">ביטול הסינון</a>',6000);
+ commit('replace');
+}
+function fitTo(ids){const ll=[...ids].map(id=>[P[id].lat,P[id].lon]);if(ll.length)map.flyToBounds(L.latLngBounds(ll).pad(.25),{maxZoom:13,duration:.6,...pad()})}
 $('bq').oninput=bookPicker;
 $('p-filter').addEventListener('click',e=>{
  const a=e.target.closest('[data-addb]');if(a){F.bsel.add(a.dataset.addb);$('bq').value='';filtersChanged();return}
@@ -719,17 +744,27 @@ $('p-filter').addEventListener('change',e=>{
 });
 $('freset').onclick=()=>{for(const g in ALL)F[g]=new Set(ALL[g]);F.bsel.clear();F.dec=null;F.hist=false;F.flag=true;
  document.querySelectorAll('#p-filter input[data-g]').forEach(i=>i.checked=true);$('f-hist').checked=false;$('f-flag').checked=true;filtersChanged()};
-$('fapply').onclick=()=>{sheet('');tab(last&&(last.k==='trav'||last.k==='tour')?'trav':'place')};
+$('fapply').onclick=()=>{const pls=about();sheet('');tab(last&&(last.k==='trav'||last.k==='tour')?'trav':'place');if(fActive()&&pls.size&&pls.size<=SMALL)fitTo(pls)};
+const resetAll=()=>$('freset').click();
+$('fbclr').onclick=resetAll;
+$('fbedit').onclick=()=>{tab('filter');if(mobile())sheet('full')};
+document.addEventListener('click',e=>{const r=e.target.closest('[data-freset]');if(r){e.preventDefault();resetAll();$('toast').style.display='none'}},true);
+L.DomEvent.disableClickPropagation($('fbar'));
 
-/* ---------- about ---------- */
-{
- $('s-b').textContent=usedBooks.length;$('s-q').textContent=D.quotes.length;$('s-p').textContent=usedPlaces.size;
- const pc={};for(const q of D.quotes)if(!isSurv(q))for(const p of q.places)pc[p]=(pc[p]||0)+1;
- const top=Object.entries(pc).sort((a,b)=>b[1]-a[1]).slice(0,10),m1=top[0][1];
- $('s-top').innerHTML=top.map(([id,n])=>`<div class="hbar"><button class="lnk" data-place="${id}">${esc(P[id].name_he)}</button><i style="width:${n/m1*100}%"></i><span>${n}</span></div>`).join('');
- const tc={};for(const b of usedBooks)tc[B[b].type_he]=(tc[B[b].type_he]||0)+1;
- const tt=Object.entries(tc).sort((a,b)=>b[1]-a[1]),m2=tt[0][1];
+/* ---------- about follows the filter ---------- */
+function about(){
+ const qs=D.quotes.filter(pass),bks=new Set(qs.map(q=>q.book)),pls=new Set(qs.flatMap(q=>q.places).filter(id=>F.ptypes.has(pg(P[id]))));
+ $('s-b').textContent=bks.size;$('s-q').textContent=qs.length;$('s-p').textContent=pls.size;
+ const pc={};for(const q of qs)if(!isSurv(q))for(const p of q.places)pc[p]=(pc[p]||0)+1;
+ const top=Object.entries(pc).sort((a,b)=>b[1]-a[1]).slice(0,10),m1=top.length?top[0][1]:1;
+ $('s-top').innerHTML=top.map(([id,n])=>`<div class="hbar"><button class="lnk" data-place="${id}">${esc(P[id].name_he)}</button><i style="width:${n/m1*100}%"></i><span>${n}</span></div>`).join('')||'<p class="hint">אין.</p>';
+ const tc={};for(const b of bks)tc[B[b].type_he]=(tc[B[b].type_he]||0)+1;
+ const tt=Object.entries(tc).sort((a,b)=>b[1]-a[1]),m2=tt.length?tt[0][1]:1;
  $('s-types').innerHTML=tt.map(([t,n])=>`<div class="hbar"><span>${esc(t)}</span><i style="width:${n/m2*100}%;background:var(--route)"></i><span>${n}</span></div>`).join('');
+ const act=fActive();
+ $('stat').textContent=act?`מסונן: ${qs.length} מתוך ${D.quotes.length} ציטוטים · ${pls.size} מקומות`:`${usedBooks.length} ספרים · ${D.quotes.length} ציטוטים · ${usedPlaces.size} מקומות`;
+ $('fbar').hidden=!act;$('fbtxt').textContent=`מסונן: ${qs.length} ציטוטים · ${pls.size} מקומות`;
+ return pls;
 }
 
 /* ---------- state in the URL: every view is an address, Back works ---------- */
@@ -761,7 +796,7 @@ function applyState(h){
   const bk=s.get('base');setBase(BASES[bk]?bk:'none');const md=s.get('mode');setMode(['swipe','lens'].includes(md)?md:'none');
   const z=+s.get('z'),ll=(s.get('ll')||'').split(',').map(Number),view=z&&ll.length===2&&!ll.some(isNaN);
   if(view)map.setView(ll,z,{animate:false});
-  drawMarkers();
+  drawMarkers();fsums();about();
   let k=null;
   if(s.get('q')&&Q[s.get('q')]){const q=Q[s.get('q')],p=P[q.places[0]];if(!view)map.setView([p.lat,p.lon],13);show([p.id],p.lat,p.lon,q.id);k=1}
   else if(s.get('p')&&P[s.get('p')]){const p=P[s.get('p')];if(!view)map.setView([p.lat,p.lon],13);show([p.id],p.lat,p.lon);k=1}
@@ -776,7 +811,7 @@ function applyState(h){
 addEventListener('popstate',()=>applyState(location.hash));
 
 /* ---------- start ---------- */
-place();travList();fsums();
+place();travList();fsums();about();
 $('p-place').innerHTML=defaultPlaceHTML();setHead('משכם עד הירדן',`${usedPlaces.size} מקומות`);
 applyState(location.hash);
 try{history.replaceState({sel:0},'',stateHash())}catch(e){}
