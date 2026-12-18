@@ -81,10 +81,27 @@ header .logo{width:30px;height:30px;flex:none}
 .pane[hidden]{display:none}
 .hint{color:var(--mute);font-size:15px}
 .place{margin:0 0 14px}
-.place h2{font:700 26px/1.1 "Frank Ruhl Libre",serif;margin:6px 0 2px}
+.place h2{font:700 26px/1.1 "Frank Ruhl Libre",serif;margin:2px 0 6px}
 .place.hov h2{color:var(--acc)}
 .phead{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
 .meta{font-size:13px;color:var(--mute)}
+.ptop{position:sticky;top:-12px;z-index:3;background:var(--panel);margin:0 -16px;padding:8px 16px 8px;border-bottom:1px solid var(--line)}
+.pstats .none{align-self:center;font-size:14px}
+.pstats .sp{margin-inline-start:auto}
+.pmeta{font-size:13px;color:var(--mute);margin:8px 0 10px;line-height:1.5}
+.segp{margin:0 0 8px}
+.segp button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.place[data-seg=trav] .g-svy,.place[data-seg=svy] .g-trav{display:none}
+.sortsel{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin:4px 0}
+.sortsel select{min-height:36px;border:1px solid var(--line);border-radius:9px;background:var(--bg);padding:0 8px;font-size:14px;font-weight:600;color:var(--ink)}
+.back{width:100%;margin-bottom:8px}
+.optrow{display:flex;align-items:center;gap:8px}
+.optrow .opt{flex:1}
+.only{border:1px solid var(--line);background:var(--bg);border-radius:999px;min-height:32px;padding:0 12px;font-size:13px;font-weight:600;color:var(--route);cursor:pointer;flex:none}
+.allg{display:block;margin:2px 0 4px;min-height:32px}
+.allg[hidden]{display:none}
+#freset:disabled{opacity:.4;cursor:default}
+.tabs button.on::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);margin-inline-start:6px;vertical-align:middle}
 .idc{background:var(--chip);border-radius:14px;padding:10px 14px;margin:8px 0 10px}
 .idc dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:0;font-size:14px}
 .idc dt{color:var(--mute)}
@@ -92,7 +109,7 @@ header .logo{width:30px;height:30px;flex:none}
 .idc .svy{margin-top:8px;border-top:1px solid var(--line);padding-top:8px}
 .idc .svy p{margin:0 0 6px;font:500 16px/1.6 "Frank Ruhl Libre",serif}
 .idc .svy h4{margin:0 0 4px;font-size:13px;color:var(--mute);font-weight:800}
-.pstats{display:flex;gap:16px;flex-wrap:wrap;margin:8px 0 4px;font-size:13px;color:var(--mute);align-items:flex-end}
+.pstats{display:flex;gap:16px;flex-wrap:nowrap;margin:2px 0 0;font-size:13px;color:var(--mute);align-items:flex-end}
 .pstats b{display:block;font-size:20px;color:var(--ink);line-height:1.1}
 .spark{display:flex;gap:2px;align-items:end;height:26px}
 .spark i{width:7px;background:var(--sup);border-radius:2px 2px 0 0;min-height:1px}
@@ -211,8 +228,8 @@ mark{background:#f3d27a;color:#22180f;border-radius:2px}
  .place h2.dup{display:none}
  .hbar{grid-template-columns:96px 1fr 30px}
  .cmpgrid{grid-template-columns:1fr}
- .ib,.share,.chip.pl,.chip.x,details.orig summary,.lnk{min-height:44px}
- .lnk{display:inline-flex;align-items:center}
+ .ib,.share,.chip.pl,.chip.x,details.orig summary,.only,.sortsel select,.allg{min-height:44px}
+ .ptop{top:-12px}
  #fbar{top:60px}
  .fapply{display:block;position:sticky;bottom:-28px;margin:16px -16px -28px;padding:10px 16px 14px;background:var(--panel);border-top:1px solid var(--line)}
  .fapply .btn{width:100%}
@@ -264,7 +281,7 @@ mark{background:#f3d27a;color:#22180f;border-radius:2px}
 <div class="pane" id="p-trav" hidden></div>
 <div class="pane" id="p-search" hidden></div>
 <div class="pane" id="p-filter" hidden>
-<div class="fhead"><span><b id="fcount"></b> ציטוטים מוצגים</span><button class="ib" id="freset">איפוס</button></div>
+<div class="fhead"><span><b id="fcount"></b> ציטוטים מוצגים</span><button class="ib" id="freset">ביטול כל הסינונים</button></div>
 <div id="tlslot"></div>
 <div class="fg"><h4>נוסעים וספרים</h4>
 <input id="bq" type="search" class="bq" placeholder="הקלידו שם נוסע או ספר" aria-label="חיפוש נוסע או ספר לסינון">
@@ -336,7 +353,7 @@ const pg=p=>PG[p.type]||'settle';
 const types=[...new Set(usedBooks.map(b=>B[b].type_he))];
 const langs=[...new Set(usedBooks.map(b=>B[b].lang))];
 const F={ptypes:new Set(Object.keys(PG0)),hist:false,flag:true,dec:null,types:new Set(types),langs:new Set(langs),topics:new Set(Object.keys(TOP)),bsel:new Set()};
-const box=(name,val,label,on)=>`<label class="opt"><input type="checkbox" data-g="${name}" value="${esc(val)}" ${on?"checked":""}> ${esc(label)}</label>`;
+const box=(name,val,label,on)=>`<div class="optrow"><label class="opt"><input type="checkbox" data-g="${name}" value="${esc(val)}" ${on?"checked":""}> ${esc(label)}</label><button class="only" data-only="${name}" data-val="${esc(val)}" aria-label="רק ${esc(label)}">רק זה</button></div>`;
 $('f-ptypes').insertAdjacentHTML('beforeend',Object.entries(PG0).map(([k,v])=>box('ptypes',k,v,1)).join(''));
 $('f-langs').insertAdjacentHTML('beforeend',langs.map(l=>box('langs',l,LANG[l]||l,1)).join(''));
 $('f-types').insertAdjacentHTML('beforeend',types.map(t=>box('types',t,t,1)).join(''));
@@ -352,7 +369,7 @@ const travCount=id=>qsOf(id).filter(q=>!isSurv(q)).length;
 
 /* ---------- map and layers ---------- */
 const bounds=L.latLngBounds([[32.02,34.90],[32.47,35.62]]);
-const map=L.map('map',{zoomControl:true,attributionControl:true,minZoom:10,maxZoom:18,zoomSnap:.5,maxBounds:bounds.pad(.25),maxBoundsViscosity:.3,tapTolerance:12}).setView(mobile()?[32.25,35.28]:[32.23,35.32],mobile()?10.5:11);
+const map=L.map('map',{zoomControl:true,attributionControl:true,minZoom:10,maxZoom:17,zoomSnap:.5,maxBounds:bounds.pad(.25),maxBoundsViscosity:.3,tapTolerance:12}).setView(mobile()?[32.25,35.28]:[32.23,35.32],mobile()?10.5:11);
 map.zoomControl.setPosition('topright');
 map.attributionControl.setPrefix(false);
 map.createPane('pef');map.getPane('pef').style.zIndex=250;
@@ -423,19 +440,28 @@ function drawMarkers(){
   const m=L.circleMarker([p.lat,p.lon],{radius:rad(n),...(sel?ST.sel:ST.base),dashArray:p.precision==='region'?'3 3':null});
   const big=t===0&&TOPN.has(p.id);
   if(allLbl||big||!mobile())m.bindTooltip(big?p.name_he:`${p.name_he} · ${n}`,{direction:'top',permanent:allLbl||big,className:big&&!allLbl?'big':''});
+  m._big=big;m._perm=allLbl||big;
   m.on('click',e=>{L.DomEvent.stop(e);pick(p.id)});
   m.on('mouseover',()=>hov(p.id,true));m.on('mouseout',()=>hov(p.id,false));
   m.addTo(map);mk[p.id]=m;if(sel)m.bringToFront();
   const el=m.getElement();if(el){el.setAttribute('tabindex','0');el.setAttribute('role','button');el.setAttribute('aria-label',`${p.name_he}, ${n} טקסטים`);el.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();pick(p.id)}})}
  }
- drawBars();
+ drawBars();autoLabels();
 }
+function autoLabels(){
+ if($('b-lbl').checked)return;const v=map.getBounds(),inv=new Set(),on=map.getZoom()>=13;
+ if(on){const acc=[];const cand=Object.keys(mk).filter(id=>v.contains(mk[id].getLatLng())).sort((a,b)=>(selIds.includes(b)-selIds.includes(a))||(travCount(b)-travCount(a))||(count(b)-count(a)));
+  for(const id of cand){const pt=map.latLngToContainerPoint(mk[id].getLatLng()),w=P[id].name_he.length*8+24;if(acc.every(q=>Math.abs(q.x-pt.x)>(q.w+w)/2||Math.abs(q.y-pt.y)>30)){acc.push({x:pt.x,y:pt.y,w});inv.add(id)}}}
+ for(const id in mk){const m=mk[id],want=!!((on&&inv.has(id))||selIds.includes(id)||m._big);if(want===!!m._perm)continue;m.unbindTooltip();m._perm=want;
+  if(want)m.bindTooltip(P[id].name_he,{direction:'top',permanent:true,className:'big'});else if(!mobile())m.bindTooltip(`${P[id].name_he} · ${count(id)}`,{direction:'top'})}
+}
+map.on('moveend',autoLabels);
 map.on('zoomend',()=>{if(tier()!==tierNow&&!(fActive()&&Object.keys(mk).length<=SMALL))drawMarkers()});
 $('b-lbl').onchange=drawMarkers;
 function markSel(ids){
  for(const id of selIds)if(mk[id]&&!ids.includes(id))mk[id].setStyle(ST.base);
  const missing=ids.some(id=>!mk[id]);selIds=ids.slice();
- if(missing)drawMarkers();else for(const id of ids){mk[id].setStyle(ST.sel);mk[id].bringToFront()}
+ if(missing)drawMarkers();else{for(const id of ids){mk[id].setStyle(ST.sel);mk[id].bringToFront()}autoLabels()}
 }
 function hov(id,on){
  if(mk[id]&&!selIds.includes(id))mk[id].setStyle(on?ST.hov:ST.base);
@@ -458,7 +484,11 @@ map.on('click',e=>{
  if(ring)ring.remove();ring=L.circle(e.latlng,{radius:r,color:'#1d3557',weight:1,fill:false,dashArray:'4 4',interactive:false}).addTo(map);
  show(hit.map(x=>x.id),lat,lng);
 });
-const pick=id=>{if(ring){ring.remove();ring=null}const p=P[id];show([id],p.lat,p.lon)};
+const pick=id=>{fromNear=false;if(ring){ring.remove();ring=null}const p=P[id];show([id],p.lat,p.lon);reveal(p.lat,p.lon)};
+function reveal(lat,lon){if(mobile()&&sheetState==='full')return;const pt=map.latLngToContainerPoint([lat,lon]),sz=map.getSize();
+ const top=mobile()?76:24,bot=mobile()?sz.y-innerHeight*.52-24:sz.y-120;let dx=0,dy=0;
+ if(pt.y>bot||pt.y<top)dy=pt.y-(top+bot)/2;if(pt.x<24||pt.x>sz.x-24)dx=pt.x-sz.x/2;
+ if(dx||dy)map.panBy([dx,dy],{duration:.35})}
 
 /* ---------- decade timeline, right to left ---------- */
 const DECS=[1800,1810,1820,1830,1840,1850,1860,1870,1880,1890];
@@ -488,7 +518,7 @@ document.querySelector('.tabs').addEventListener('click',()=>{if(mobile()&&!shee
 function setHead(title,sub){$('stitle').textContent=title;$('ssub').textContent=sub||'';$('sclose').hidden=!last}
 $('sclose').onclick=()=>clearSel();
 function clearSel(){
- last=null;cmpPick=null;clearRoute();if(ring){ring.remove();ring=null}
+ last=null;cmpPick=null;fromNear=false;clearRoute();if(ring){ring.remove();ring=null}
  markSel([]);$('app').classList.remove('cmp');setTimeout(()=>map.invalidateSize(),50);
  nearOn=false;$('b-near').classList.remove('on');if(meLayer){meLayer.remove();meLayer=null}
  tab('place');$('p-place').innerHTML=defaultPlaceHTML();setHead('משכם עד הירדן',`${usedPlaces.size} מקומות`);sheet('');
@@ -518,37 +548,39 @@ function card(q,opt={}){
  <details class="orig"${document.body.classList.contains('openorig')?' open':''}><summary>טקסט המקור (${LANG[b.lang]||b.lang}), נושאים ופרטי הספר · <span class="badge">תרגום מכונה</span></summary><blockquote lang="${b.lang}">${esc(q.text)}</blockquote><div class="meta" style="margin-top:6px">${esc(b.title)} · יצא לאור ${b.pub} · ${esc(b.type_he)}</div><div class="chips">${q.topics.map(t=>`<span class="chip">${TOP[t]||t}</span>`).join('')}</div></details>
  </div>`;
 }
-function idCard(p,svy){
- const alias=[...new Set(p.aliases||[])].filter(a=>a!==p.name_pef).slice(0,3);
- return `<div class="idc"><dl>
- <dt>סוג</dt><dd>${TYPEHE[p.type]||p.type}</dd>
- <dt>בסקר</dt><dd><span dir="ltr">${esc(p.name_pef)}</span>${alias.length?` <span class="meta" dir="ltr">(${alias.map(esc).join(', ')})</span>`:''}</dd>
- <dt>מיקום</dt><dd>${PREC[p.precision]||''}</dd>
- </dl>${svy.map((q,i)=>`${i===1?`<details class="orig"><summary>עוד ${svy.length-1} קטעים מזיכרונות הסקר</summary>`:''}<div class="svy"><h4>תיאור הסקר, Conder & Kitchener, 1882</h4><p>${esc(q.he||'')}</p><div class="meta"><a href="${esc(q.url)}" target="_blank" rel="noopener">עמוד סרוק${q.page?' '+esc(q.page):''}</a> · <button class="lnk" data-cite="${q.id}">צטט</button></div><details class="orig"><summary>טקסט המקור · <span class="badge">תרגום מכונה</span></summary><blockquote lang="en">${esc(q.text)}</blockquote></details></div>${i>0&&i===svy.length-1?'</details>':''}`).join('')}</div>`;
-}
-function placeStats(qs){
- if(!qs.length)return '';
+function placeStats(qs,nsv){
+ if(!qs.length)return `<div class="pstats"><div><b>${nsv}</b>${nsv===1?'תיאור סקר':'תיאורי סקר'}</div><div class="none">אין ציטוטי נוסעים${fActive()?' בסינון הזה':''}</div></div>`;
  const ys=qs.map(q=>yr[q.book]),c=DECS.map(d=>ys.filter(y=>Math.floor(y/10)*10===d).length),mx=Math.max(1,...c),au=new Set(qs.map(q=>q.book)).size;
- return `<div class="pstats"><div><b>${qs.length}</b>ציטוטי נוסעים</div><div><b>${au}</b>נוסעים</div><div><b>${rng(Math.min(...ys),Math.max(...ys))}</b>שנות ביקור</div><div><div class="spark" aria-label="ציטוטים לפי עשור">${c.map(v=>`<i style="height:${Math.round(v/mx*24)+1}px"></i>`).join('')}</div><div class="sparkax"><span>1800</span><span>1899</span></div></div></div>`;
+ return `<div class="pstats"><div><b>${qs.length}</b>ציטוטים</div><div><b>${au}</b>נוסעים</div><div><b>${rng(Math.min(...ys),Math.max(...ys))}</b>שנות ביקור</div><div class="sp"><div class="spark" aria-label="ציטוטים לפי עשור">${c.map(v=>`<i style="height:${Math.round(v/mx*22)+1}px"></i>`).join('')}</div><div class="sparkax"><span>1800</span><span>1899</span></div></div></div>`;
 }
 function nearestWith(p,k=3){return D.places.filter(x=>x.id!==p.id&&travCount(x.id)).map(x=>({x,d:dist(p.lat,p.lon,x.lat,x.lon)})).sort((a,b)=>a.d-b.d).slice(0,k)}
 const fmtD=d=>d<1000?`${Math.round(d/10)*10} מ'`:`${(d/1000).toFixed(d<10000?1:0)} ק"מ`;
+let segMode='trav';
 function placeSection(id,o={}){
  const p=P[id],all=qsOf(id),svy=all.filter(isSurv),qs=all.filter(q=>!isSurv(q)).sort(cmp[sortMode]);
  const d=o.lat!=null?Math.round(dist(o.lat,o.lng,p.lat,p.lon)):0;
- const empty=!qs.length?`<p class="hint">אין עדיין ציטוטי נוסעים על המקום הזה${F.dec!=null?' בעשור שנבחר':''}. מקומות קרובים שנוסעים תיארו:</p><div>${nearestWith(p).map(({x,d})=>`<button class="res near" data-place="${x.id}"><span><b>${esc(x.name_he)}</b><span>${travCount(x.id)} ציטוטי נוסעים</span></span><span class="d">${fmtD(d)}</span></button>`).join('')}</div>`:'';
- return `<section class="place" data-pid="${id}"><div class="phead"><h2 class="${o.single?'dup':''}">${esc(p.name_he)}</h2>${o.cmpBtn?`<button class="ib dsk-only" data-cmp="${id}" title="השוואה זה לצד זה עם מקום נוסף">השוואה</button>`:''}</div>${d>150?`<div class="meta">${fmtD(d)} מהנקודה שנלחצה</div>`:''}${idCard(p,svy)}${placeStats(qs)}${qs.map(q=>card(q,{hl:q.id===o.hlq})).join('')}${empty}</section>`;
+ const alias=[...new Set(p.aliases||[])].filter(a=>a!==p.name_pef).slice(0,2);
+ const seg=!qs.length?'svy':!svy.length?'trav':(o.hlq&&Q[o.hlq]&&isSurv(Q[o.hlq]))?'svy':o.hlq?'trav':segMode;
+ const near3=!qs.length?`<p class="hint" style="margin-top:14px">מקומות קרובים שנוסעים תיארו:</p><div>${nearestWith(p).map(({x,d})=>`<button class="res near" data-place="${x.id}"><span><b>${esc(x.name_he)}</b><span>${travCount(x.id)} ציטוטי נוסעים</span></span><span class="d">${fmtD(d)}</span></button>`).join('')}</div>`:'';
+ return `<section class="place" data-pid="${id}" data-seg="${seg}">
+ <div class="ptop"><div class="phead"><h2 class="${o.single?'dup':''}">${esc(p.name_he)}</h2>${o.cmpBtn?`<button class="ib dsk-only" data-cmp="${id}" title="השוואה זה לצד זה עם מקום נוסף">השוואה</button>`:''}</div>${placeStats(qs,svy.length)}</div>
+ <div class="pmeta">${TYPEHE[p.type]||p.type} · בסקר: <bdi dir="ltr">${esc(p.name_pef)}${alias.length?` (${alias.map(esc).join(', ')})`:''}</bdi> · מיקום: ${PREC[p.precision]||''}${d>150?` · ${fmtD(d)} מהנקודה שנלחצה`:''}</div>
+ ${qs.length&&svy.length?`<div class="seg segp" role="tablist"><button role="tab" data-seg="trav" aria-selected="${seg==='trav'}">נוסעים · ${qs.length}</button><button role="tab" data-seg="svy" aria-selected="${seg==='svy'}">סקר ה־PEF · ${svy.length}</button></div>`:''}
+ <div class="g-trav">${qs.length>1?sortRow():''}${qs.map(q=>card(q,{hl:q.id===o.hlq})).join('')}</div>
+ <div class="g-svy">${svy.length&&!qs.length?'<h3 class="sec">מזיכרונות סקר ה־PEF</h3>':''}${svy.map(q=>card(q,{hl:q.id===o.hlq})).join('')}${near3}</div>
+ </section>`;
 }
-const sortRow=()=>`<div class="sortrow">${[['year','מהמוקדם'],['new','מהמאוחר'],['len','הארוכים קודם']].map(([k,l])=>`<button class="ib" data-sort="${k}" aria-pressed="${sortMode===k}">${l}</button>`).join('')}</div>`;
-let cmpPick=null;
+const sortRow=()=>`<label class="sortsel">מיון <select data-sortsel>${[['year','מהמוקדם למאוחר'],['new','מהמאוחר למוקדם'],['len','הארוכים קודם']].map(([k,l])=>`<option value="${k}" ${sortMode===k?'selected':''}>${l}</option>`).join('')}</select></label>`;
+let cmpPick=null,fromNear=false;
 function show(ids,lat,lng,hlq){
  if(cmpPick&&ids.length===1&&ids[0]!==cmpPick){const a=cmpPick;cmpPick=null;return compare(a,ids[0])}
  last={k:'place',ids,lat,lng,hl:hlq};tab('place');$('app').classList.remove('cmp');
  const html=ids.map(id=>placeSection(id,{lat,lng,hlq,single:ids.length===1,cmpBtn:ids.length===1})).join('');
- $('p-place').innerHTML=html?sortRow()+html:'<p class="hint">אין כאן ציטוטים שעוברים את הסינון.</p>';
+ $('p-place').innerHTML=(fromNear&&nearPos?'<button class="btn ghost back" id="backnear">→ חזרה לרשימת "סביבי"</button>':'')+(html||'<p class="hint">אין כאן ציטוטים שעוברים את הסינון.</p>');
+ const bn=$('backnear');if(bn)bn.onclick=()=>near(nearPos,true);
  const h=hlq&&$('p-place').querySelector('.card.hl');
  if(h)setTimeout(()=>h.scrollIntoView({block:'center'}),60);else $('p-place').scrollTop=0;
- const p=P[ids[0]];setHead(ids.length===1?p.name_he:`${ids.length} מקומות סמוכים`,ids.length===1?`${count(p.id)} טקסטים`:'');
+ const p=P[ids[0]];setHead(ids.length===1?p.name_he:`${ids.length} מקומות סמוכים`,ids.length===1?(TYPEHE[p.type]||''):'');
  markSel(ids);
  if(mobile()&&!restoring&&sheetState!=='full')sheet('half');
  commit();
@@ -556,15 +588,16 @@ function show(ids,lat,lng,hlq){
 function compare(a,b){
  last={k:'cmp',ids:[a,b]};tab('place');markSel([a,b]);
  $('app').classList.add('cmp');setTimeout(()=>{map.invalidateSize();map.flyToBounds(L.latLngBounds([[P[a].lat,P[a].lon],[P[b].lat,P[b].lon]]).pad(.6),{maxZoom:13,duration:.6})},60);
- $('p-place').innerHTML=`<div class="cmpbar"><b>השוואה: ${esc(P[a].name_he)} מול ${esc(P[b].name_he)}</b><button class="btn ghost" id="cmpx">סיום ההשוואה</button></div>${sortRow()}<div class="cmpgrid">${placeSection(a)}${placeSection(b)}</div>`;
+ $('p-place').innerHTML=`<div class="cmpbar"><b>השוואה: ${esc(P[a].name_he)} מול ${esc(P[b].name_he)}</b><button class="btn ghost" id="cmpx">סיום ההשוואה</button></div><div class="cmpgrid">${placeSection(a)}${placeSection(b)}</div>`;
  $('cmpx').onclick=()=>show([b],P[b].lat,P[b].lon);
  $('p-place').scrollTop=0;$('toast').style.display='none';
  setHead(`${P[a].name_he} מול ${P[b].name_he}`);commit();
 }
 $('p-place').addEventListener('click',e=>{
- const s=e.target.closest('[data-sort]');if(s){sortMode=s.dataset.sort;refresh();return}
+ const sg=e.target.closest('.segp [data-seg]');if(sg){segMode=sg.dataset.seg;const sec=sg.closest('.place');sec.dataset.seg=segMode;sec.querySelectorAll('.segp button').forEach(b=>b.setAttribute('aria-selected',b===sg));return}
  const c=e.target.closest('[data-cmp]');if(c){cmpPick=c.dataset.cmp;toast('בחרו מקום שני במפה או בחיפוש. Esc לביטול',4000)}
 });
+$('p-place').addEventListener('change',e=>{if(e.target.matches('[data-sortsel]')){sortMode=e.target.value;refresh()}});
 function refresh(){if(!last)return;const cur=curTab(),ss=sheetState,sc=$('p-'+cur).scrollTop;restoring=true;try{if(last.k==='place')show(last.ids,last.lat,last.lng);else if(last.k==='cmp')compare(...last.ids);else if(last.k==='trav')travel(last.b,true);else if(last.k==='near')near(nearPos,true);else if(last.k==='tour')tour(last.i,last.step,true)}finally{restoring=false;tab(cur);sheet(ss);$('p-'+cur).scrollTop=sc}}
 const curTab=()=>['place','trav','filter','about','search'].find(x=>!$('p-'+x).hidden)||'place';
 
@@ -660,7 +693,7 @@ function citeText(q){const b=B[q.book];return `${b.author}, ${b.title} (${b.pub}
 async function copy(txt,msg){try{await navigator.clipboard.writeText(txt);toast(msg,2500)}catch(e){toast(`<span style="user-select:all">${esc(txt)}</span>`,10000)}}
 document.addEventListener('click',async e=>{
  const tb=e.target.closest('[data-trav]');if(tb&&!tb.closest('#p-trav .trav')){travel(tb.dataset.trav);return}
- const pl=e.target.closest('[data-place]');if(pl){const p=P[pl.dataset.place];map.flyTo([p.lat,p.lon],Math.max(map.getZoom(),13),{duration:.6,...pad()});show([p.id],p.lat,p.lon);return}
+ const pl=e.target.closest('[data-place]');if(pl){fromNear=!!pl.closest('#p-place')&&last&&last.k==='near';const p=P[pl.dataset.place];map.flyTo([p.lat,p.lon],Math.max(map.getZoom(),13),{duration:.6,...pad()});show([p.id],p.lat,p.lon);return}
  const ct=e.target.closest('[data-cite]');if(ct){copy(citeText(Q[ct.dataset.cite]),'ההפניה המלאה הועתקה');return}
  const sh=e.target.closest('[data-share]');if(sh){
   const q=Q[sh.dataset.share],u=pageUrl()+'#q='+q.id,txt=`"${q.he}" (${B[q.book].author}, ${yr[q.book]})`;
@@ -711,7 +744,8 @@ function fsums(){
   if(g==='misc'){on=F.hist||!F.flag;t=on?'שונה':'ברירת מחדל'}else{const n=F[g].size,m=ALL[g].length;on=n<m;t=n===m?'הכל':n?`${n} מתוך ${m}`:'כלום'}
   el.textContent=t;el.classList.toggle('on',on)}
  const n=D.quotes.filter(pass).length;$('fcount').textContent=n;$('fapply').textContent=`הצג במפה (${n})`;
- $('freset').hidden=!(F.bsel.size||F.dec!=null||F.hist||!F.flag||['types','langs','topics','ptypes'].some(g=>F[g].size<ALL[g].length));
+ $('freset').disabled=!fActive();$('t-filter').classList.toggle('on',fActive());
+ for(const g in ALL){const b=document.querySelector(`[data-allg="${g}"]`);if(b)b.hidden=F[g].size===ALL[g].length}
 }
 function bookPicker(){
  $('bsel').innerHTML=[...F.bsel].map(b=>`<button class="chip x" data-unb="${b}" aria-label="הסרת ${esc(B[b].author)}">${esc(B[b].author)}, ${yr[b]} ✕</button>`).join('');
@@ -730,7 +764,11 @@ function filtersChanged(){
 }
 function fitTo(ids){const ll=[...ids].map(id=>[P[id].lat,P[id].lon]);if(ll.length)map.flyToBounds(L.latLngBounds(ll).pad(.25),{maxZoom:13,duration:.6,...pad()})}
 $('bq').oninput=bookPicker;
+for(const g of ['types','ptypes','topics','langs'])$('f-'+g).insertAdjacentHTML('afterbegin',`<button class="lnk allg" data-allg="${g}" hidden>סמן הכל</button>`);
+const setGroup=(g,vals)=>{F[g]=new Set(vals);document.querySelectorAll(`#p-filter input[data-g="${g}"]`).forEach(i=>i.checked=F[g].has(i.value));filtersChanged()};
 $('p-filter').addEventListener('click',e=>{
+ const o=e.target.closest('[data-only]');if(o){setGroup(o.dataset.only,[o.dataset.val]);return}
+ const ag=e.target.closest('[data-allg]');if(ag){setGroup(ag.dataset.allg,ALL[ag.dataset.allg]);return}
  const a=e.target.closest('[data-addb]');if(a){F.bsel.add(a.dataset.addb);$('bq').value='';filtersChanged();return}
  const u=e.target.closest('[data-unb]');if(u){F.bsel.delete(u.dataset.unb);filtersChanged();return}
 });
