@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Weather ⛅ הכתבה באנגלית</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#22314f;--muted:#6f7ea3;--blue:#3d8bff;--sky:#7cc8ff;--pink:#ff6b9d;--yellow:#ffc93c;--green:#2fcf86;--orange:#ff9f43;--purple:#8f6bff;--red:#ff5c5c;--shadow:0 8px 24px rgba(40,80,160,.16)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;font-family:Rubik,system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,#bfe6ff 0%,#e6f5ff 45%,#fff7e0 100%);background-attachment:fixed;overflow-x:hidden}
+.en{font-family:Fredoka,Rubik,sans-serif;direction:ltr;unicode-bidi:isolate}
+.cloudbg{position:fixed;font-size:70px;opacity:.55;pointer-events:none;z-index:0;animation:drift linear infinite}
+@keyframes drift{from{transform:translateX(-30vw)}to{transform:translateX(130vw)}}
+.wrap{position:relative;z-index:1;max-width:540px;margin:0 auto;padding:14px 14px 40px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.logo{font:700 26px Fredoka;color:var(--blue);direction:ltr}.logo b{color:var(--orange)}
+.stars{background:#fff;border-radius:99px;padding:7px 14px;font-weight:800;font-size:18px;box-shadow:var(--shadow)}
+.hello{background:#fff;border-radius:26px;padding:16px 18px;box-shadow:var(--shadow);margin-bottom:14px}
+.hello .top{display:flex;gap:12px;align-items:center}
+.hello .sun{font-size:52px;animation:spin 12s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hello h2{margin:0;font-size:21px}.hello p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.test{background:#fff4d6;border:2px dashed var(--yellow);border-radius:16px;padding:10px 12px;margin-top:12px;font-size:14px;line-height:1.6}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mode{border:none;border-radius:24px;padding:16px 8px 14px;color:#fff;font:800 18px Rubik;cursor:pointer;box-shadow:var(--shadow);border-bottom:6px solid rgba(0,0,0,.15);transition:transform .12s}
+.mode:active{transform:translateY(3px)}
+.mode .ic{font-size:40px;display:block;margin-bottom:4px}
+.mode small{display:block;font-weight:400;font-size:12px;margin-top:2px;opacity:.95}
+.c1{background:var(--blue)}.c2{background:var(--pink)}.c3{background:var(--green)}.c4{background:var(--orange)}.c5{background:var(--purple)}.c6{background:#21b8c9}
+.c7{grid-column:span 2;background:linear-gradient(135deg,#ffb020,#ff6b3d)}
+.hidden{display:none!important}
+.topbar{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.back{border:none;background:#fff;border-radius:16px;width:46px;height:46px;font-size:22px;cursor:pointer;box-shadow:var(--shadow)}
+.bar{flex:1;height:14px;background:#fff;border-radius:99px;overflow:hidden}
+.bar div{height:100%;width:0;background:linear-gradient(90deg,var(--sky),var(--blue));border-radius:99px;transition:width .3s}
+.card{background:#fff;border-radius:28px;padding:20px;box-shadow:var(--shadow);margin-bottom:14px;text-align:center}
+.pic{font-size:88px;line-height:1.1;margin:4px 0}
+.word{font:700 46px Fredoka;direction:ltr}
+.he{font-size:26px;font-weight:700;color:var(--muted);margin-top:4px}
+.ask{font-size:18px;font-weight:700;margin-bottom:6px}
+.star{display:inline-block;background:#fff4d6;color:#b07800;border-radius:99px;padding:3px 10px;font-size:13px;font-weight:800;margin-bottom:6px}
+.speak{border:none;background:#e3f0ff;border-radius:99px;width:56px;height:56px;font-size:26px;cursor:pointer;margin:8px 4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px}
+.chip{border:2px solid #d5e5ff;background:#fff;border-radius:99px;padding:7px 12px;font:500 14px Rubik;cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.row{display:flex;gap:10px}
+.btn{flex:1;border:none;border-radius:20px;padding:16px;font:800 18px Rubik;cursor:pointer;color:#fff;box-shadow:var(--shadow);border-bottom:5px solid rgba(0,0,0,.15)}
+.btn:active{transform:translateY(2px)}
+.b-blue{background:var(--blue)}.b-green{background:var(--green)}.b-gray{background:#a9b5cf}.b-orange{background:var(--orange)}
+.opts{display:grid;gap:10px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{border:3px solid #e1ebff;background:#fff;border-radius:20px;padding:15px 10px;font:700 21px Rubik;cursor:pointer;color:var(--ink);transition:.15s}
+.opt.en{font:600 24px Fredoka}
+.opt.right{background:var(--green);border-color:var(--green);color:#fff;animation:pop .35s}
+.opt.wrong{background:var(--red);border-color:var(--red);color:#fff;animation:shake .35s}
+.picopts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.picopts .opt{font-size:52px;padding:12px 0}
+@keyframes pop{50%{transform:scale(1.07)}}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.mem{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mc{aspect-ratio:1/1.1;perspective:600px;cursor:pointer}
+.mc-in{position:relative;width:100%;height:100%;transition:transform .4s;transform-style:preserve-3d}
+.mc.open .mc-in,.mc.got .mc-in{transform:rotateY(180deg)}
+.mc-f,.mc-b{position:absolute;inset:0;border-radius:18px;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:var(--shadow)}
+.mc-f{background:linear-gradient(135deg,var(--sky),var(--blue));font-size:34px;color:#fff}
+.mc-b{background:#fff;transform:rotateY(180deg);font:700 18px Rubik;padding:4px}
+.mc-b.en{font:700 22px Fredoka}
+.mc.got .mc-b{background:#e4fff1;outline:3px solid var(--green)}
+.slots{display:flex;gap:6px;justify-content:center;direction:ltr;margin:14px 0}
+.slot{width:42px;height:54px;border-bottom:5px solid var(--blue);font:700 32px Fredoka;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.slot.ok{border-color:var(--green);color:var(--green)}.slot.no{border-color:var(--red);color:var(--red)}
+.letters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;direction:ltr}
+.lt{width:52px;height:56px;border:none;border-radius:16px;background:var(--yellow);color:var(--ink);font:700 28px Fredoka;cursor:pointer;box-shadow:0 5px 0 #d9a21a}
+.lt.used{visibility:hidden}
+.input{width:100%;font:700 34px Fredoka;text-align:center;border:3px solid #dbe7ff;border-radius:20px;padding:12px;outline:none;direction:ltr;margin:10px 0}
+.input:focus{border-color:var(--blue)}.input.ok{border-color:var(--green);background:#eafff4}.input.no{border-color:var(--red);background:#fff0f1}
+.fb{font-weight:800;font-size:19px;min-height:28px;margin-top:8px}
+.ymake{display:flex;align-items:center;justify-content:center;gap:8px;direction:ltr;font:700 40px Fredoka;margin:10px 0 14px;flex-wrap:wrap}
+.ymake .plus{color:var(--muted);font-size:30px}
+.ybtn{border:none;border-radius:16px;padding:10px 16px;font:700 30px Fredoka;cursor:pointer;background:#ffe9a8;color:var(--ink);box-shadow:0 5px 0 #e1b94a}
+.rule{background:#eef6ff;border-radius:16px;padding:12px;font-size:15px;line-height:1.6;margin-top:10px}
+.grade{font:700 72px Fredoka;color:var(--orange)}
+.sec{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 0}
+.sec div{background:#f3f7ff;border-radius:14px;padding:8px;font-size:13px}
+.sec b{display:block;font-size:20px}
+.big{font-size:80px}
+.confetti{position:fixed;top:-12px;width:11px;height:15px;border-radius:3px;z-index:99;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%) scale(.8);background:#fff;color:var(--green);padding:12px 22px;border-radius:99px;font-weight:800;font-size:22px;opacity:0;transition:.25s;z-index:100;box-shadow:var(--shadow)}
+.toast.show{opacity:1;transform:translateX(-50%) scale(1)}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="cloudbg" style="top:8%;animation-duration:70s">☁️</div>
+<div class="cloudbg" style="top:55%;animation-duration:95s;animation-delay:-40s">☁️</div>
+<div class="wrap">
+ <header><div class="logo">Weather <b>⛅</b></div><div class="stars">⭐ <span id="sc">0</span></div></header>
+
+ <section id="home">
+  <div class="hello">
+   <div class="top"><div class="sun">🌞</div><div><h2>מתאמנים להכתבה: Weather</h2><p>על כל תשובה נכונה מקבלים כוכב ⭐</p></div></div>
+   <div class="test">📝 <b>בהכתבה ביום חמישי:</b><br>• לכתוב את הפירוש בעברית של כל המילים<br>• לכתוב באנגלית את המילים עם ⭐<br><span class="en" style="display:block;text-align:center;font-size:17px;margin:2px 0">hot · warm · cold · sun · snow</span>• בונוס: לכתוב באנגלית גם את שאר המילים</div>
+  </div>
+  <div class="modes">
+   <button class="mode c1" onclick="go('flash')"><span class="ic">🃏</span>כרטיסיות<small>מכירים את 16 המילים</small></button>
+   <button class="mode c2" onclick="go('pic')"><span class="ic">🖼️</span>מה הפירוש?<small>בוחרים את התרגום</small></button>
+   <button class="mode c3" onclick="go('mem')"><span class="ic">🧠</span>משחק זיכרון<small>אנגלית + עברית</small></button>
+   <button class="mode c6" onclick="go('ymode')"><span class="ic" dir="ltr">☁️+y</span>מוסיפים y<small>cloud → cloudy</small></button>
+   <button class="mode c4" onclick="go('spell')"><span class="ic">🔤</span>בונים מילה<small>מאותיות, בלי מקלדת</small></button>
+   <button class="mode c5" onclick="go('type')"><span class="ic">⌨️</span>כותבים באנגלית<small>שומעים וכותבים</small></button>
+   <button class="mode c7" onclick="go('exam')"><span class="ic">📝</span>הכתבה לדוגמה<small>כמו במבחן: פירושים + מילים עם ⭐ + בונוס · ציון בסוף</small><span id="best" style="display:block;font-size:13px;margin-top:4px"></span></button>
+  </div>
+  <footer>🔊 לחצו כדי לשמוע איך אומרים · מומלץ לתרגל קצת כל יום</footer>
+ </section>
+
+ <section id="game" class="hidden">
+  <div class="topbar"><button class="back" onclick="home()">→</button><div class="bar"><div id="bar"></div></div></div>
+  <div id="st"></div>
+ </section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// [english, hebrew (as on the teacher's list), emoji, starred, base noun for the y-rule]
+const V=[["hot","חם","🥵",1],["warm","חמים","🌤️",1],["cool","קריר","🍃",0],["cold","קר","🥶",1],
+ ["sun","שמש","☀️",1],["sunny","שמשי, בהיר","😎",0,"sun"],["snow","שלג","❄️",1],["snowy","מושלג","☃️",0,"snow"],
+ ["rain","גשם","💧",0],["rainy","גשום","🌧️",0,"rain"],["wind","רוח","💨",0],["windy","מלא רוחות","🌬️",0,"wind"],
+ ["cloud","ענן","☁️",0],["cloudy","מעונן","🌥️",0,"cloud"],["storm","סערה","⚡",0],["stormy","סוער","⛈️",0,"storm"]]
+ .map(([en,he,e,s,base])=>({en,he,e,s:!!s,base}));
+const STAR=V.filter(w=>w.s),REST=V.filter(w=>!w.s),YW=V.filter(w=>w.base);
+
+const store={get(k,d){try{const v=localStorage.getItem(k);return v!=null?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let stars=store.get("cwStars",0),set=store.get("cwSet","all");
+const $=id=>document.getElementById(id);
+const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function star(n=1){stars+=n;store.set("cwStars",stars);$("sc").textContent=stars}
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.75;speechSynthesis.speak(u)}catch(e){}}
+const yay=["Great! 🎉","Super! 🌟","Wow! 🌈","Yes! ☀️","Good job! 👏","Excellent! 🏆"];
+function toast(t){const e=$("toast");e.textContent=t||yay[Math.random()*yay.length|0];e.classList.add("show");setTimeout(()=>e.classList.remove("show"),900)}
+function confetti(){const c=["#3d8bff","#ff6b9d","#ffc93c","#2fcf86","#8f6bff"];for(let i=0;i<70;i++){const d=document.createElement("div");d.className="confetti";d.style.left=Math.random()*100+"vw";d.style.background=c[i%5];d.style.animationDuration=1.5+Math.random()*1.5+"s";d.style.animationDelay=Math.random()*.4+"s";document.body.appendChild(d);setTimeout(()=>d.remove(),3500)}}
+const bar=(i,n)=>$("bar").style.width=Math.min(100,i/n*100)+"%";
+const starTag=w=>w.s?`<span class="star">⭐ צריך לדעת לכתוב</span><br>`:"";
+let G={},gid=0;
+function later(f,ms){const id=G.id;setTimeout(()=>{if(G.id===id)f()},ms)}
+function home(){G={id:++gid};$("game").classList.add("hidden");$("home").classList.remove("hidden");$("sc").textContent=stars;
+ const b=store.get("cwBest",null);$("best").textContent=b!=null?`🏆 הציון הכי גבוה: ${b}`:"";scrollTo(0,0)}
+function go(m){$("home").classList.add("hidden");$("game").classList.remove("hidden");scrollTo(0,0);G={m,id:++gid,i:0,ok:0};({flash,pic,mem,ymode,spell,type:typeM,exam})[m]()}
+function end(title,sub){bar(1,1);confetti();$("st").innerHTML=`<div class="card"><div class="big">🌈</div><h2>${title}</h2><p style="color:var(--muted)">${sub||""}</p><p style="font-size:20px">יש לכם ⭐ ${stars} כוכבים</p>
+ <div class="row"><button class="btn b-gray" onclick="home()">לתפריט</button><button class="btn b-blue" onclick="go('${G.m}')">עוד פעם!</button></div></div>`}
+function chooser(cb){const S=[["all","כל 16 המילים"],["star","רק ⭐ (5 מילים)"],["rest","שאר המילים (בונוס)"]];
+ return `<div class="chips">${S.map(([k,l])=>`<button class="chip ${k===set?"on":""}" onclick="set='${k}';store.set('cwSet','${k}');${cb}">${l}</button>`).join("")}</div>`}
+const pool=()=>set==="star"?STAR:set==="rest"?REST:V;
+
+/* 1. FLASHCARDS */
+function flash(){G.l=mix(pool());G.i=0;fShow()}
+function fShow(){const w=G.l[G.i];bar(G.i,G.l.length);
+ $("st").innerHTML=chooser("flash()")+`<div class="card">${starTag(w)}<div class="pic">${w.e}</div><div class="word">${w.en}</div><div class="he">${w.he}</div>
+ ${w.base?`<div class="rule"><span class="en">${w.base}</span> + y = <b class="en">${w.en}</b></div>`:""}
+ <button class="speak" onclick="say('${w.en}')">🔊</button></div>
+ <div class="row"><button class="btn b-gray" onclick="fl(-1)">→ הקודם</button><button class="btn b-blue" onclick="fl(1)">הבא ←</button></div>
+ <p style="text-align:center;color:var(--muted)">${G.i+1} / ${G.l.length}</p>`;say(w.en)}
+function fl(d){G.i+=d;if(G.i<0)G.i=0;if(G.i>=G.l.length)return end("עברתם על כל הכרטיסיות! 👏");fShow()}
+
+/* 2. MEANING QUIZ — like writing the Hebrew meaning */
+function pic(){G.l=mix(V).slice(0,12);G.i=0;G.ok=0;pShow()}
+function pShow(){if(G.i>=G.l.length)return end(`${G.ok} תשובות נכונות מתוך ${G.l.length}!`);
+ bar(G.i,G.l.length);const w=G.l[G.i];G.miss=0;
+ // wrong answers: prefer the "partner" word (rain/rainy) so the difference is practised
+ const partner=V.filter(x=>x!==w&&(x.base===w.en||w.base===x.en||(w.base&&x.base===w.base)));
+ const others=mix(V.filter(x=>x!==w&&!partner.includes(x))).slice(0,3-partner.length);
+ const opts=mix([w,...partner,...others].slice(0,4));
+ const listen=Math.random()<.35;
+ $("st").innerHTML=`<div class="card"><div class="ask">${listen?"👂 הקשיבו: מה הפירוש?":"מה הפירוש בעברית?"}</div>
+  ${listen?`<button class="speak" style="width:84px;height:84px;font-size:40px" onclick="say('${w.en}')">🔊</button>`:`<div class="word">${w.en}</div><button class="speak" onclick="say('${w.en}')">🔊</button>`}
+  <div class="opts" style="margin-top:10px">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${o.he}</button>`).join("")}</div></div>`;
+ say(w.en);
+ document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const ok=opts[+b.dataset.k]===w;
+  if(!ok){b.classList.add("wrong");b.disabled=true;G.miss=1;say(w.en);return}
+  document.querySelectorAll(".opt").forEach(x=>x.disabled=true);b.classList.add("right");b.innerHTML=`${w.e} ${w.he}`;
+  if(!G.miss){G.ok++;star()}toast();later(()=>{G.i++;pShow()},1100)})}
+
+/* 3. MEMORY */
+function mem(){const ws=mix(pool()).slice(0,6);G.left=ws.length;G.open=[];G.lock=0;G.tries=0;G.ws=ws;bar(0,ws.length);
+ const cards=mix(ws.flatMap((w,k)=>[{k,h:w.en,en:1},{k,h:`${w.e}<br>${w.he}`}]));
+ $("st").innerHTML=chooser("mem()")+`<div class="card" style="padding:14px"><div class="ask">מצאו זוגות: מילה באנגלית + הפירוש</div>
+  <div class="mem">${cards.map(c=>`<div class="mc" data-k="${c.k}"><div class="mc-in"><div class="mc-f">⛅</div><div class="mc-b ${c.en?"en":""}">${c.h}</div></div></div>`).join("")}</div></div>`;
+ document.querySelectorAll(".mc").forEach(c=>c.onclick=()=>{if(G.lock||c.classList.contains("open")||c.classList.contains("got"))return;
+  c.classList.add("open");G.open.push(c);if(G.open.length<2)return;const[a,b]=G.open;G.open=[];G.tries++;
+  if(a.dataset.k===b.dataset.k){say(G.ws[+a.dataset.k].en);later(()=>{a.classList.add("got");b.classList.add("got");star();toast()},400);G.left--;bar(G.ws.length-G.left,G.ws.length);
+   if(!G.left)later(()=>end(`מצאתם את כל הזוגות ב-${G.tries} ניסיונות!`),1200)}
+  else{G.lock=1;later(()=>{a.classList.remove("open");b.classList.remove("open");G.lock=0},900)}})}
+
+/* 4. + y */
+function ymode(){G.l=mix(YW);G.i=0;G.ok=0;yShow()}
+function yShow(){if(G.i>=G.l.length)return end(`${G.ok} מתוך ${G.l.length}!`,"זוכרים: sun + y = sunny (עם שתי n!)");
+ bar(G.i,G.l.length);const w=G.l[G.i],base=V.find(x=>x.en===w.base);
+ // choices: right adjective + two lookalike mistakes
+ const wrong=w.en==="sunny"?["suny","sunney"]:[w.base+"ey",w.base+"ie"];
+ const opts=mix([w.en,...wrong]);G.miss=0;
+ $("st").innerHTML=`<div class="card"><div class="ask">מוסיפים y והופכים את המילה לתיאור</div>
+  <div class="ymake"><span>${base.e}</span><span>${base.en}</span><span class="plus">+</span><span style="color:var(--orange)">y</span><span class="plus">=</span><span id="yr">?</span></div>
+  <div class="he" style="margin-bottom:12px">${base.he} ← <b style="color:var(--ink)">${w.he}</b></div>
+  <div class="opts">${opts.map((o,k)=>`<button class="opt en" data-k="${k}">${o}</button>`).join("")}</div>
+  <div id="yfb"></div></div>`;
+ say(base.en);
+ document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const ok=opts[+b.dataset.k]===w.en;
+  if(!ok){b.classList.add("wrong");b.disabled=true;G.miss=1;return}
+  document.querySelectorAll(".opt").forEach(x=>x.disabled=true);b.classList.add("right");$("yr").textContent=w.en+" "+w.e;say(w.en);
+  if(w.en==="sunny")$("yfb").innerHTML=`<div class="rule">שימו לב! ב-<b class="en">sunny</b> יש <b>שתי n</b></div>`;
+  if(!G.miss){G.ok++;star()}toast();later(()=>{G.i++;yShow()},w.en==="sunny"?2200:1300)})}
+
+/* 5. SPELL WITH LETTERS */
+function spell(){G.l=mix(pool());G.i=0;G.ok=0;spShow()}
+function spShow(){if(G.i>=G.l.length)return end(`כתבתם נכון ${G.ok} מתוך ${G.l.length}!`);
+ bar(G.i,G.l.length);const w=G.l[G.i],extra=mix("abdeghiklmnoprstuwy".split("").filter(c=>!w.en.includes(c))).slice(0,3);
+ const L=mix([...w.en.split(""),...extra]);G.sel=[];G.tried=0;
+ $("st").innerHTML=chooser("spell()")+`<div class="card">${starTag(w)}<div class="pic">${w.e}</div><div class="he" style="color:var(--ink)">${w.he}</div>
+  <button class="speak" onclick="say('${w.en}')">🔊</button>
+  <div class="slots" id="sl">${w.en.split("").map(()=>`<div class="slot"></div>`).join("")}</div>
+  <div class="letters" id="lt">${L.map((c,k)=>`<button class="lt" data-k="${k}">${c}</button>`).join("")}</div><div class="fb" id="fb"></div></div>`;
+ say(w.en);const slots=[...document.querySelectorAll(".slot")];
+ const draw=()=>{slots.forEach((s,i)=>{s.textContent=G.sel[i]!=null?L[G.sel[i]]:"";s.className="slot"});document.querySelectorAll(".lt").forEach(b=>b.classList.toggle("used",G.sel.includes(+b.dataset.k)))};
+ slots.forEach((s,i)=>s.onclick=()=>{if(i<G.sel.length&&!G.done){G.sel.splice(i,1);draw()}});
+ G.done=0;
+ document.querySelectorAll(".lt").forEach(b=>b.onclick=()=>{if(G.done||G.sel.includes(+b.dataset.k)||G.sel.length>=slots.length)return;G.sel.push(+b.dataset.k);draw();
+  if(G.sel.length===slots.length){const got=G.sel.map(k=>L[k]).join(""),ok=got===w.en;
+   slots.forEach(s=>s.classList.add(ok?"ok":"no"));
+   if(ok){G.done=1;if(!G.tried){G.ok++;star(w.s?2:1)}say(w.en);toast();later(()=>{G.i++;spShow()},1200)}
+   else if(!G.tried){G.tried=1;$("fb").innerHTML=`<span style="color:var(--red)">כמעט! נסו שוב 💪</span>`;later(()=>{G.sel=[];draw();$("fb").textContent=""},900)}
+   else{G.done=1;$("fb").innerHTML=`המילה: <b class="en" style="font-size:26px">${w.en}</b>`;say(w.en);later(()=>{G.i++;spShow()},2200)}}})}
+
+/* 6. TYPE — real dictation practice */
+function typeM(){G.l=mix(pool());G.i=0;G.ok=0;tShow()}
+function hint(w,n){return w.en.split("").map((c,i)=>i<n?c:"_").join(" ")}
+function tShow(){if(G.i>=G.l.length)return end(`כתבתם נכון ${G.ok} מתוך ${G.l.length}!`);
+ bar(G.i,G.l.length);const w=G.l[G.i];G.tries=0;G.h=0;
+ $("st").innerHTML=chooser("typeM()")+`<div class="card">${starTag(w)}<div class="ask">שמעו וכתבו באנגלית</div><div class="pic" style="font-size:64px">${w.e}</div><div class="he" style="color:var(--ink)">${w.he}</div>
+  <button class="speak" onclick="say('${w.en}')">🔊</button>
+  <div class="en" id="hn" style="font-size:24px;letter-spacing:4px;color:var(--purple);min-height:30px">${hint(w,0)}</div>
+  <input class="input" id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="type here">
+  <div class="fb" id="fb"></div>
+  <div class="row"><button class="btn b-gray" id="hb">💡 רמז</button><button class="btn b-green" id="ck">בדיקה ✓</button></div></div>`;
+ say(w.en);const inp=$("inp");setTimeout(()=>inp.focus(),100);
+ $("hb").onclick=()=>{G.h=Math.min(G.h+1,w.en.length-1);$("hn").textContent=hint(w,G.h)};
+ const check=()=>{const v=inp.value.trim().toLowerCase();if(!v)return;
+  if(v===w.en){inp.className="input ok";$("fb").innerHTML=`<span style="color:var(--green)">${yay[Math.random()*6|0]}</span>`;if(!G.tries&&!G.h){G.ok++;star(w.s?3:2)}else star();say(w.en);later(()=>{G.i++;tShow()},1100)}
+  else{G.tries++;inp.className="input no";if(G.tries>=3){$("fb").innerHTML=`התשובה: <b class="en" style="font-size:26px">${w.en}</b>`;say(w.en);later(()=>{G.i++;tShow()},2300)}
+   else{$("fb").innerHTML=`<span style="color:var(--red)">כמעט! נסו שוב (${3-G.tries} ניסיונות)</span>`;later(()=>{inp.className="input";inp.select()},600)}}};
+ $("ck").onclick=check;inp.onkeydown=e=>{if(e.key==="Enter")check()}}
+
+/* 7. SAMPLE DICTATION — like the real test */
+function exam(){G.parts=[...mix(V).map(w=>({p:0,w})),...mix(STAR).map(w=>({p:1,w})),...mix(REST).slice(0,5).map(w=>({p:2,w}))];
+ G.i=0;G.sc=[0,0,0];eShow()}
+function eShow(){if(G.i>=G.parts.length)return examEnd();bar(G.i,G.parts.length);const{p,w}=G.parts[G.i];
+ const titles=["חלק א׳ · כתבו את הפירוש בעברית","חלק ב׳ · כתבו באנגלית (מילים עם ⭐)","בונוס · כתבו באנגלית"];
+ if(p===0){const opts=mix([w,...mix(V.filter(x=>x!==w)).slice(0,3)]);
+  $("st").innerHTML=`<div class="card"><div class="star">${titles[0]} · ${G.i+1}/16</div><div class="ask">המורה אומרת:</div>
+   <button class="speak" style="width:84px;height:84px;font-size:40px" onclick="say('${w.en}')">🔊</button><div class="word" style="font-size:34px">${w.en}</div>
+   <div class="opts two" style="margin-top:10px">${opts.map((o,k)=>`<button class="opt" style="font-size:18px" data-k="${k}">${o.he}</button>`).join("")}</div></div>`;
+  say(w.en);
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{document.querySelectorAll(".opt").forEach(x=>x.disabled=true);const ok=opts[+b.dataset.k]===w;
+   b.classList.add(ok?"right":"wrong");if(!ok)document.querySelectorAll(".opt")[opts.indexOf(w)].classList.add("right");if(ok){G.sc[0]++;star()}
+   later(()=>{G.i++;eShow()},ok?800:1700)})}
+ else{const n=p===1?STAR.length:5,k=G.parts.filter((x,j)=>x.p===p&&j<=G.i).length;
+  $("st").innerHTML=`<div class="card"><div class="star">${titles[p]} · ${k}/${n}</div><div class="ask">המורה אומרת:</div>
+   <button class="speak" style="width:84px;height:84px;font-size:40px" onclick="say('${w.en}')">🔊</button><div class="he" style="color:var(--ink)">${w.he}</div>
+   <input class="input" id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="type here">
+   <div class="fb" id="fb"></div><div class="row"><button class="btn b-gray" id="sk">${p===2?"דילוג":"לא יודעים"}</button><button class="btn b-green" id="ck">הבא ←</button></div></div>`;
+  say(w.en);const inp=$("inp");setTimeout(()=>inp.focus(),100);G.lock=0;
+  const fin=v=>{if(G.lock)return;G.lock=1;const ok=v===w.en;inp.className="input "+(ok?"ok":"no");
+   $("fb").innerHTML=ok?`<span style="color:var(--green)">✔ נכון</span>`:`התשובה: <b class="en" style="font-size:24px">${w.en}</b>`;if(ok){G.sc[p]++;star(2)}
+   later(()=>{G.i++;eShow()},ok?900:2000)};
+  $("ck").onclick=()=>{const v=inp.value.trim().toLowerCase();if(v)fin(v)};$("sk").onclick=()=>fin("");inp.onkeydown=e=>{if(e.key==="Enter"&&inp.value.trim())fin(inp.value.trim().toLowerCase())}}}
+function examEnd(){bar(1,1);const[a,b,c]=G.sc;
+ // main grade: meanings (16) + starred spelling (5); bonus adds up to 10 points
+ const base=Math.round((a+b)/(16+STAR.length)*100),bonus=c*2,score=Math.min(110,base+bonus);
+ const best=store.get("cwBest",null);if(best==null||score>best)store.set("cwBest",score);if(score>=80)confetti();
+ $("st").innerHTML=`<div class="card"><div class="big">${score>=90?"🌈":score>=70?"⛅":"🌧️"}</div><h2>ההכתבה לדוגמה הסתיימה!</h2><div class="grade">${score}</div>
+  <div class="sec"><div>פירושים<b>${a}/16</b></div><div>מילים עם ⭐<b>${b}/${STAR.length}</b></div><div>בונוס<b>${c}/5</b></div></div>
+  <p style="color:var(--muted)">${score>=90?"מוכנים להכתבה! 🎉":score>=70?"יפה מאוד! עוד קצת תרגול":"כדאי לתרגל עוד בכרטיסיות ובכתיבה"}</p>
+  <div class="row"><button class="btn b-gray" onclick="home()">לתפריט</button><button class="btn b-orange" onclick="go('exam')">הכתבה חדשה</button></div></div>`}
+
+home();
+</script>
+</body>
+</html>
