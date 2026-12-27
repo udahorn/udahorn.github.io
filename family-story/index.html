@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>הדרך לשיקגו</title>
+<meta name="claude:search" content="A Hebrew family story site about the Horn, Wilder, Gross and Jonap families. Readers scroll a written story by year, press names to open a person's card, follow journeys on a map, and explore an interactive family tree that can run down or across. Wine-red dawn sea with a steamship and oval enamel portraits. A genealogy or family history site.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600&family=Suez+One&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c1016);--ink:light-dark(#24121a,#f6ecee);--soft:light-dark(#6d5660,#c9b3ba);--stone:light-dark(#f3e6e6,#2a1820);--wine:#4b1a2b;--line:light-dark(#dcc6ca,#523642);--card:light-dark(#fff,#24141b);
+--horn:light-dark(#a32c46,#f08a9b);--wilder:light-dark(#b1531f,#f0a877);--gross:light-dark(#2d5a94,#93b9ea);--jonap:light-dark(#0d6b72,#6fc7cc)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "IBM Plex Sans Hebrew",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Suez One","David Libre",serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,48px)}h3{font-size:clamp(25px,3.4vw,34px)}p{margin:0;max-width:62ch;text-wrap:pretty}
+img{display:block;max-width:100%}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+a{color:inherit;text-underline-offset:3px}:focus-visible{outline:3px solid #e0607a;outline-offset:3px}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.lead{color:var(--soft);margin-top:12px}
+.ov{display:block;border-radius:50%;aspect-ratio:3/4;object-fit:cover;background:#fff}
+.w{color:var(--wilder)}.h{color:var(--horn)}.g{color:var(--gross)}.j{color:var(--jonap)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{position:relative;color:#fff;min-height:min(880px,96vh);display:flex;flex-direction:column;overflow:hidden}
+.hero{background:linear-gradient(#4b1a2b,#8f3549 42%,#d98385 72%,#f4cbbd)}
+.hero .top{padding:clamp(28px,5vw,60px) max(5vw,16px) 0;width:100%}
+.hero h1{font-size:clamp(52px,10vw,112px)}.hero p{font-size:clamp(18px,2.2vw,22px);margin-top:14px;max-width:34ch;line-height:1.5}
+.faces{display:flex;justify-content:center;gap:clamp(8px,2vw,28px);padding:clamp(24px,4vw,44px) 16px 0;position:relative;z-index:2;flex-wrap:wrap}
+.faces button{width:clamp(88px,12.4vw,164px);text-align:center;color:#fff;transition:transform .25s}
+@media(min-width:760px){.faces button:nth-child(even){transform:translateY(22px)}}@media(max-width:759px){.faces{row-gap:20px;max-width:360px;margin-inline:auto}}.faces button:hover{transform:translateY(-6px)}
+.faces .ov{width:100%;border:clamp(4px,.6vw,8px) solid #fffaf8;box-shadow:0 2px 0 #b9a5a3,0 14px 30px #3a0f1e66}
+.faces b{display:block;font:400 clamp(17px,1.7vw,22px)/1.2 "Suez One",serif;margin-top:10px;text-shadow:0 1px 10px #5a1c2ecc}
+.sea{margin-top:auto;width:100%;height:clamp(190px,27vw,350px);display:block}
+.ship{animation:sail 14s ease-in-out infinite alternate}@keyframes sail{from{transform:translate(18px,0)}to{transform:translate(-26px,3px)}}
+nav{position:sticky;top:0;z-index:20;background:var(--wine);color:#fff;display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,12px);scrollbar-width:none}
+nav a{flex:none;padding:12px 14px;text-decoration:none;min-height:48px;border-bottom:4px solid transparent}nav a:hover,nav a.on{border-color:#f0a3a8}
+</style>
+<header class="hero" id="top">
+<div class="top"><div class="in"><h1>הדרך לשיקגו</h1>
+<p>הסיפור של משפחת הורן וגרוס: מיאסי, מגליציה ומהונגריה, דרך שיקגו, ועד ישראל. לחצו על פנים כדי להכיר.</p></div></div>
+<div class="faces" id="faces"></div>
+<svg class="sea" viewBox="0 0 1400 350" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="s1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9636f"/><stop offset="1" stop-color="#7a3a50"/></linearGradient><linearGradient id="s2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a2a44"/><stop offset="1" stop-color="#2c1428"/></linearGradient></defs>
+<path d="M0 176C120 160 240 170 380 164S700 176 860 162s360 12 540 2V350H0Z" fill="#e39f9b"/>
+<path d="M0 196Q350 182 700 194T1400 190V350H0Z" fill="url(#s1)"/>
+<g class="ship"><path d="M742 82c60-34 116-14 170-34s120-6 176-30c-36 34-100 30-150 46s-120 4-196 26ZM660 88c50-30 90-12 140-30-20 26-80 22-140 38Z" fill="#6b3347" opacity=".45"/>
+<path d="M470 118V34M590 118V22M812 118V22M934 118V38" stroke="#2c1428" stroke-width="5"/><path d="M400 190 470 38 590 26 812 26 934 42 1010 184" fill="none" stroke="#2c1428" stroke-width="1.5"/>
+<path d="M636 86h40l6 62h-52ZM722 86h40l6 62h-52Z" fill="#8f3549"/><path d="M636 86h40l2 16h-44ZM722 86h40l2 16h-44Z" fill="#2c1428"/><path d="M636 86h9l-7 62h-8ZM722 86h9l-7 62h-8Z" fill="#e39f9b"/>
+<path d="M520 140h370l14 44H506Z" fill="#fff3ee"/><path d="M520 140h370l4 12H516Z" fill="#d9a9a6"/><g fill="#5a2a44"><circle cx="545" cy="168" r="4"/><circle cx="580" cy="168" r="4"/><circle cx="615" cy="168" r="4"/><circle cx="650" cy="168" r="4"/><circle cx="685" cy="168" r="4"/><circle cx="720" cy="168" r="4"/><circle cx="755" cy="168" r="4"/><circle cx="790" cy="168" r="4"/><circle cx="825" cy="168" r="4"/><circle cx="860" cy="168" r="4"/></g>
+<path d="M392 180Q700 196 1022 176L994 262H432Q404 226 392 180Z" fill="#2c1428"/><path d="M392 180Q700 196 1022 176l-3 9Q700 206 395 189Z" fill="#fff3ee"/><path d="M412 230q290 14 592 0l-10 32H432Z" fill="#8f3549"/></g>
+<path d="M0 250Q90 236 180 250T360 250 540 250 720 250 900 250 1080 250 1260 250 1440 250V350H0Z" fill="url(#s2)"/>
+<path d="M0 292Q110 276 220 292T440 292 660 292 880 292 1100 292 1320 292 1540 292V350H0Z" fill="#2c1428"/></svg>
+</header>
+<nav id="nav"><a href="#story">הסיפור</a><a href="#map">המסעות</a><a href="#tree">העץ</a><a href="#docs">המסמכים</a><a href="#know">מה ידוע ומה לא</a></nav>
+
+<style>
+.ch{display:grid;gap:20px;padding-block:clamp(36px,5vw,64px)}.ch+.ch{border-top:1px solid var(--line)}
+.ch .big{font-size:clamp(64px,8vw,96px);line-height:.85;direction:ltr;justify-self:start}.ch .t{display:grid;gap:14px;align-content:start}
+.ch figure{margin:0;align-self:start}.ch figure img{width:100%;border-radius:4px}.ch figcaption{font-size:15px;color:var(--soft);margin-top:8px;line-height:1.5}
+.ch figure .ov{border-radius:50%;width:min(100%,260px);margin:auto;border:8px solid #fffaf8;box-shadow:0 2px 0 #b9a5a3,0 10px 24px #3a0f1e40}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.p{border-bottom:2px solid currentColor;font-weight:600;line-height:1.3}.p:hover{background:var(--stone)}
+.heb{font:400 clamp(24px,3vw,32px)/1.3 "Suez One",serif}
+.mine{background:var(--stone);padding:14px 18px;border-radius:4px;max-width:62ch}
+@media(min-width:860px){.ch{grid-template-columns:240px minmax(0,1.25fr) minmax(0,1fr);gap:40px}}
+</style>
+<section class="band" id="story"><div class="in"><h2>הסיפור</h2>
+<p class="lead">ככה אני קורא את המסמכים. העובדות באות מרישומים ומצבות. כשאני משער, אני אומר את זה.</p>
+
+<article class="ch"><div class="big j">1856</div><div class="t"><h3>נוהג הבקר מקסנייטן</h3>
+<p>הסיפור הכי ישן שאנחנו יכולים לספר מתחיל בכפר Kesznyéten, במחוז זמפלן שבהונגריה. שם נולד <button class="p j" data-p="avraham">אברהם יונאפ</button>, בנם של יעקב ופאני, ממשפחת כהנים.</p>
+<p>הוא פרנס את הבית כנוהג בקר: האיש שמוביל את הבהמות ברגל מכפר לשוק. לכתוב הוא לא ידע. ברישום הלידה של אחת הבנות, במקום חתימה, הפקיד ציין שהוא לא יודע לכתוב.</p>
+<p>הוא התחתן עם <button class="p j" data-p="miriam">מרים שוורץ</button> מכפר סמוך, Legyesbénye. נולדו להם ילדים, והם עברו להייצ׳אבה, היום שכונה בעיר מישקולץ.</p>
+<p>באוקטובר 1903 מתה שם בתם <button class="p j" data-p="szidi">סידי</button> משחפת. היא הייתה בת 17.</p></div>
+<div class="pair"><figure><img class="ov" src="img/p-avr.jpg" alt="דיוקן אברהם יונאפ"><figcaption>אברהם. הדיוקן מהמצבה שלו בשיקגו.</figcaption></figure><figure><img class="ov" src="img/p-mir.jpg" alt="דיוקן מרים יונאפ"><figcaption>מרים, לבית שוורץ.</figcaption></figure></div></article>
+
+<article class="ch"><div class="big w">1903</div><div class="t"><h3>אחד מושך את השני</h3>
+<p>באותה שנה, הרחק משם, יצאה לדרך משפחה שנייה. בגליציה, בעיירה פודקמין, גר <button class="p w" data-p="gershon">גרשון וילדר</button>. בנו <button class="p w" data-p="hirsch">הירש</button> נסע ראשון, ב-1890, והפך בשיקגו להארי.</p>
+<p>במרץ 1903 ירדה מהאונייה Graf Waldersee בחורה בת 24 בשם ציפרה וילדר. היא עבדה כמשרתת, שילמה על הכרטיס בעצמה ונסעה אל אחיה הירש. כמעט בוודאות זו <button class="p w" data-p="celia">סיליה</button>, סבתא רבתא של יהודה.</p>
+<p>אחריה הגיעו האחרים. ב-1906 בא מקס טיקס, בעלה של <button class="p w" data-p="pearl">פרל</button>, אל "גיסו, הארי". ב-1907 התחתנה בשיקגו <button class="p w" data-p="ettel">אטל</button>. ב-1909 הגיעה אליה האחות הצעירה, כנראה <button class="p w" data-p="sheindel">שיינדל</button>, לבד, בת 17.</p>
+<p>בכרטיס של שיינדל שאלו מי הקרוב שנשאר בבית. התשובה: האב, גרשון וילדר, פודקמין. ארבע מצבות בשיקגו נושאות את שמו: הירש, ציפורה, פרל ואטל, כולם בני גרשון.</p></div>
+<div class="pair"><figure><img class="ov" src="img/p-hirsch.jpg" alt="דיוקן הירש וילדר"><figcaption>הירש, שהגיע ראשון.</figcaption></figure><figure><img class="ov" src="img/p-pearl.jpg" alt="דיוקן פרל טיקס"><figcaption>פרל. חיה עד 1959.</figcaption></figure></div></article>
+
+<article class="ch"><div class="big j">1905</div><div class="t"><h3>חמישה אנשים, שני דולרים</h3>
+<p>בחזרה למשפחת יונאפ. פחות מ-15 חודשים אחרי מותה של סידי הם כבר היו בים. ב-9 בינואר 1905 עגנה בניו יורק האונייה Zeeland, שיצאה מאנטוורפן. אברהם היה בן 49, מרים בת 45, ואיתם שלוש בנות: סרן, יוליש וברטה.</p>
+<p>הפקיד רשם שיש להם שני דולרים, ושהם נוסעים אל הבן <button class="p j" data-p="gyula">גיולה</button>, ברחוב קולומביה 84. ליד אברהם הוא כתב שהוא לא יודע לקרוא. ליד סרן, בת תשע וחצי, הוא כתב שכן.</p>
+<p>סרן היא <button class="p j" data-p="sarah">שרה</button>, סבתא רבתא של יהודה.</p>
+<p class="mine">אני משער שמותה של סידי דחף אותם לצאת, אבל אין מסמך שאומר למה הם נסעו.</p></div>
+<figure><button data-d="zeeland"><img src="img/zeeland.jpg" alt="שורות המשפחה ברשימת הנוסעים"></button><figcaption>רשימת הנוסעים. ליד כל שם הוטבע ADMITTED, התקבל. לחצו להגדלה.</figcaption></figure></article>
+
+<article class="ch"><div class="big h">1912</div><div class="t"><h3>המגהץ מיאסי</h3>
+<p><button class="p h" data-p="sam">סמואל הורן</button> נולד ביאסי שברומניה, בן של אברהם. מתי בדיוק הגיע לאמריקה לא ברור: מפקד אחד אומר 1902, אחר אומר 1907.</p>
+<p>בשיקגו הוא עבד כמגהץ במתפרה, והתחתן עם סיליה. נולדו להם <button class="p h" data-p="albert">אלכס</button>, <button class="p h" data-p="adele">אדל</button>, וב-21 במאי 1912 <button class="p h" data-p="jack">ג׳ק</button>, סבא של יהודה.</p>
+<p>ב-1920 סיליה ופרל גרו כמעט דלת ליד דלת. שתי המשפחות רשומות על אותו עמוד במפקד.</p>
+<p>סיליה מתה בפברואר 1933, כשג׳ק היה בן 20. סמואל נשאר אלמן עוד 24 שנים. ב-1950 הוא גר אצל אדל ובעלה.</p></div>
+<figure><img class="ov" src="img/p-celia.jpg" alt="דיוקן סיליה הורן"><figcaption style="text-align:center">סיליה הורן, היא ציפורה בת ר׳ גרשון.</figcaption></figure></article>
+
+<article class="ch"><div class="big g">1914</div><div class="t"><h3>הבית של יוליוס ושרה</h3>
+<p>בפברואר 1914 התחתנה שרה עם <button class="p g" data-p="julius">יוליוס גרוס</button>, מהגר מהצד הסלובקי של הונגריה הישנה. נולדו להם תשעה ילדים.</p>
+<p>בדצמבר 1919 מתה מרים. במפקד שנערך זמן קצר אחר כך אברהם, נוהג הבקר לשעבר, כבר גר אצל שרה ויוליוס, עם הנכדים. באותו בית ידעו עוד אובדן: התינוקת <button class="p g" data-p="mary">מרי</button> מתה ביוני 1921, לפני שמלאו לה שמונה חודשים.</p>
+<p>אברהם חי עד דצמבר 1945. על המצבה שלו חרוטות שתי ידיים בברכת כהנים.</p>
+<p>יוליוס היה בעל עסק סיטונאי לברזל ולגרוטאות. ב-1950, כמעט בן 60, הוא דיווח לפוקד שעבד באותו שבוע 65 שעות.</p></div>
+<figure><button data-d="avrs"><img src="img/avrs.jpg" alt="מצבת אברהם יונאפ" style="max-height:480px;object-fit:cover"></button><figcaption>"אבינו אברהם ב״ר יעקב הכהן". לחצו להגדלה.</figcaption></figure></article>
+
+<article class="ch"><div class="big g">1940</div><div class="t"><h3>שתי ציפורה, שתי סיליה</h3>
+<p>בערך ב-1940 התחתן ג׳ק הורן, קניין של כובעי נשים, עם <button class="p g" data-p="sylvia">סילביה גרוס</button>. הם היו נשואים 55 שנה.</p>
+<p>ברישום הלידה של סילביה, מ-1917, כתוב שם אחר: Celia. ושמה העברי, על המצבה, הוא צפורה. אלה בדיוק שני השמות של חמותה, סיליה הורן, ציפורה בת גרשון, שמתה שנים לפני החתונה.</p>
+<p class="heb g">צפורה בת יהודה</p>
+<p class="mine">אף מסמך לא מסביר את זה, וזה יכול להיות צירוף מקרים. אבל אני מתאר לעצמי את סמואל שומע את שמה של הכלה בפעם הראשונה.</p></div>
+<figure><button data-d="jack"><img src="img/jack.jpg" alt="המצבה של ג׳ק וסילביה"></button><figcaption>המצבה המשותפת: יעקב ב״ר שמואל, צפורה בת יהודה.</figcaption></figure></article>
+
+<article class="ch"><div class="big j">1943</div><div class="t"><h3>שרה ממלאת טופס</h3>
+<p>שרה חיה באמריקה כמעט ארבעים שנה לפני שהגישה הצהרה לקבלת אזרחות. היא הייתה בת 50, והדביקה תצלום.</p>
+<p>על השאלה מתי הגיעה היא ענתה מהזיכרון: דצמבר 1902, מהמבורג, באונייה Zinland. היא טעתה בתאריך, בנמל ובשם. זה היה ינואר 1905, מאנטוורפן, ובאונייה קראו Zeeland.</p>
+<p>איך אנחנו יודעים שזו אותה ילדה? פקיד חיפש אותה ברשימת הנוסעים הישנה וכתב מעל השם Szeren מספר: 11X 58520. אותו מספר מופיע בהצהרה שלה.</p></div>
+<figure><img src="img/p-sarah.jpg" alt="תצלום שרה גרוס"><figcaption>שרה גרוס, מתוך ההצהרה מ-1943.</figcaption></figure></article>
+
+<article class="ch"><div class="big h">1973</div><div class="t"><h3>חוצים את הים בחזרה</h3>
+<p><button class="p h" data-p="larry">לארי הורן</button>, בנם של ג׳ק וסילביה, גדל באזור שיקגו. ב-24 באוקטובר 1973, כ״ח בתשרי תשל״ד, בימים שבהם מלחמת יום הכיפורים הסתיימה, הוא נחת בישראל בטיסת עולים.</p>
+<p>ברשימת הנוסעים הוא מופיע בשורה 60, ולידו היעד: גרעין באר יצחק. מכאן הוא חיים.</p>
+<p>שבעים שנה אחרי שציפרה וילדר קנתה לעצמה כרטיס מפודקמין לשיקגו, הנכד שלה עשה את הדרך שלו, לכיוון ההפוך.</p>
+<p>לבנו הוא קרא <button class="p h" data-p="yehuda">יהודה</button>. כך קראו בעברית גם ליוליוס גרוס, הסבא של לארי.</p>
+<p class="mine">האם יהודה נקרא על שמו? יוליוס מת ב-1978. את זה אולי יודע הדוד.</p></div>
+<figure><img src="img/julius.jpg" alt="מצבת יוליוס ושרה גרוס"><figcaption>יוליוס ושרה גרוס. מימין: יהודה בר ליב.</figcaption></figure></article>
+</div></section>
+
+<style>
+#map{background:#2c1428;color:#fff}#map .lead{color:#dcc3cc}
+.trips{display:flex;gap:8px;overflow-x:auto;padding:20px 0 4px;scrollbar-width:thin}
+.trips button,.tools button{flex:none;min-height:44px;padding:8px 16px;border-radius:22px;border:2px solid #8a5b70;font-weight:500}.trips button[aria-pressed=true]{background:#fff;color:#2c1428;border-color:#fff}
+.mapw{overflow-x:auto;margin:16px max(-5vw,-60px) 0;scrollbar-width:thin}.mapw svg{display:block;width:100%;min-width:940px;height:auto}
+#trip{display:grid;gap:8px;margin-top:20px;min-height:120px}#trip .p{color:#ffc3ab}
+</style>
+<section class="band" id="map"><div class="in"><h2>המסעות</h2><p class="lead">בחרו נוסע. הנמלים והתאריכים מהרשימות; הקו בים משוער. בטלפון אפשר לגרור את המפה.</p>
+<div class="trips" id="trips"></div><div class="mapw" id="mapw"><svg id="msvg" viewBox="0 60 1200 420" role="img" aria-label="מפת המסעות מאירופה לשיקגו"></svg></div><div id="trip" aria-live="polite"></div></div></section>
+
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}.tools button{border-color:var(--line)}.tools button[aria-pressed=true]{background:var(--wine);color:#fff;border-color:var(--wine)}
+.tw{overflow:auto;background:var(--stone);margin-inline:max(-5vw,-60px);padding:24px;border-radius:0;max-height:none}
+.tc{position:relative;margin:auto}.tc svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tc path{fill:none;stroke:currentColor;stroke-width:2.5;transition:opacity .2s}.tc path.q{stroke-dasharray:3 6;stroke-linecap:round}
+.n{position:absolute;background:var(--card);border:2px solid currentColor;border-radius:8px;display:flex;align-items:center;gap:8px;padding:4px 8px;line-height:1.2;transition:opacity .2s,box-shadow .2s}
+.n span{color:var(--ink)}.n b{display:block;font:400 16px/1.15 "Suez One",serif}.n small{font-size:13px;color:var(--soft);display:block}
+.n .ov{width:30px;flex:none}.n.v{flex-direction:column;justify-content:center;text-align:center;gap:2px}.n.main{background:currentColor}.n.main span,.n.main small{color:var(--bg)}
+.n.q{border-style:dashed}.n:hover{box-shadow:0 0 0 4px color-mix(in srgb,currentColor 30%,transparent)}
+.dim .n:not(.on),.dim path:not(.on){opacity:.18}.dim path.on{stroke-width:4}
+.gl{position:absolute;font-size:14px;color:var(--soft);white-space:nowrap}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:14px;font-weight:500}
+</style>
+<section class="band" id="tree"><div class="in"><h2>העץ</h2><p class="lead">לחצו על אדם כדי לראות את הכרטיס שלו ואת השושלת שלו מודגשת.</p>
+<div class="tools"><button id="tH">לרוחב</button><button id="tV">לאורך</button><button id="tS">עם אחים ואחיות</button><button id="tR">נקה הדגשה</button></div>
+<div class="tw" id="tw"><div class="tc" id="tc"></div></div>
+<div class="key"><span class="h">הורן, יאסי</span><span class="w">וילדר, פודקמין</span><span class="g">גרוס</span><span class="j">יונאפ, זמפלן והייצ׳אבה</span><span>קו מקווקו: סביר, לא מוכח</span></div></div></section>
+
+<style>
+.docs{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:24px 0 12px}
+.docs button{flex:0 0 min(300px,78vw);scroll-snap-align:start;display:grid;gap:10px;align-content:start}.docs img{width:100%;height:210px;object-fit:cover;border-radius:4px}.docs b{font:400 20px/1.2 "Suez One",serif}.docs span{font-size:15px;color:var(--soft);line-height:1.5}
+</style>
+<section class="band" id="docs"><div class="in"><h2>המסמכים</h2><p class="lead">כל מה שסיפרנו נשען על אלה. לחצו כדי להגדיל ולקרוא מה כתוב.</p><div class="docs" id="dl" tabindex="0" aria-label="מסמכים"></div></div></section>
+
+<style>
+.k{display:grid;gap:36px;margin-top:32px}.k ul{margin:14px 0 0;padding:0;list-style:none}.k li{padding:12px 0;border-top:1px solid var(--line);line-height:1.55}
+@media(min-width:860px){.k{grid-template-columns:repeat(3,minmax(0,1fr))}}
+footer{background:#2c1428;color:#f6ecee;padding:40px max(5vw,16px) 56px}footer p{font-size:15px;max-width:80ch}
+</style>
+<section class="band" id="know" style="background:var(--stone)"><div class="in"><h2>מה ידוע ומה לא</h2>
+<div class="k"><div><h3 class="j">ידוע</h3><ul>
+<li>שרה גדלה בהייצ׳אבה והגיעה ב-9 בינואר 1905.</li><li>אברהם נולד בקסנייטן, מרים בלדיישבנייה.</li><li>להירש, לסיליה, לפרל ולאטל יש אב אחד: גרשון.</li><li>סיליה באה מפודקמין שבגליציה.</li><li>אביו של סמואל נקרא אברהם, ושל יוליוס ליב.</li></ul></div>
+<div><h3 class="w">סביר, לא מוכח</h3><ul>
+<li>ציפרה וילדר מהאונייה היא סיליה. הגיל לא מתאים בשלוש שנים.</li><li><button class="p w" data-p="sima">סימה וילדר</button> היא אמם של סיליה ואחיה. היא הייתה אלמנתו של גרשון וגרה בבית של פרל.</li><li>סמואל נולד ביאסי. זה מתיישב עם זיכרון המשפחה, אבל הרישום היחיד מאוחר.</li><li>ברטה מהאונייה היא אירמה, שנולדה בסוף 1897.</li></ul></div>
+<div><h3 class="h">פתוח</h3><ul>
+<li>מי הייתה אמו של סמואל. ברשימות של יאסי מצאנו Șmil Horn, יליד 1876. הרישום עצמו נעול בתשלום.</li><li>איזו פודקמין: ליד ברודי או ליד רוהטין.</li><li>מאיזה כפר בא יוליוס.</li><li>באיזו שנה נולדה שרה: 1892 לפי המצבה, בערך 1895 לפי האונייה.</li><li>פנקסי הקהילה של הייצ׳אבה מ-1851 שמורים <a href="https://mnl.gov.hu/print/18233?theme=mnl">בארכיון ההונגרי</a>. עוד לא קראנו אותם.</li></ul></div></div></div></section>
+<footer><div class="in"><p>נכון ל-27 בדצמבר 2026. חלק מהרישומים נקראו מתוך מפתח ולא מהסריקה עצמה. צילומי המצבות הועלו על ידי מתנדבים ב-Find a Grave, והמסמכים מ-FamilySearch. לפני שמשתפים את הדף בפומבי כדאי לבקש רשות לצילומים.</p></div></footer>
+
+<style>
+#sh{position:fixed;z-index:40;inset-block:0;inset-inline-end:0;width:min(420px,100vw);background:var(--card);color:var(--ink);box-shadow:0 0 50px #2c142880;overflow-y:auto;padding:20px 24px 40px;display:grid;gap:16px;align-content:start}
+#sh[hidden]{display:none}#sh .x,#lb .x{justify-self:end;min-height:44px;padding:0 16px;border:2px solid var(--line);border-radius:22px}
+#sh .who{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}#sh .ov{width:104px;border:5px solid #fffaf8;box-shadow:0 1px 0 #b9a5a3,0 6px 16px #3a0f1e40}
+#sh .ini{display:grid;place-items:center;background:var(--stone);font:400 44px "Suez One",serif}#sh h3{font-size:30px}#sh .heb{font-size:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:44px;padding:6px 14px;border:2px solid currentColor;border-radius:22px;line-height:1.25}.chips small{display:block;font-size:13px;color:var(--soft)}
+.th{display:grid;grid-template-columns:1fr 1fr;gap:10px}.th img{width:100%;height:110px;object-fit:cover;border-radius:4px}
+#sh .go{background:var(--wine);color:#fff;border-radius:24px;min-height:48px;text-align:center}
+@media(max-width:700px){#sh{inset-block:auto 0;width:100%;max-height:78vh;border-radius:20px 20px 0 0}}
+#lb{border:0;padding:20px;width:min(980px,94vw);max-height:92vh;background:var(--card);color:var(--ink);border-radius:8px}#lb[open]{display:grid;gap:14px}#lb::backdrop{background:#2c1428d9}#lb img{margin:auto;max-height:62vh;min-width:min(100%,560px);object-fit:contain}
+</style>
+<aside id="sh" hidden tabindex="-1" aria-label="כרטיס אישי"></aside>
+<dialog id="lb"></dialog>
+
+<script src="map.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),FS='https://www.familysearch.org/ark:/61903/',FG='https://www.findagrave.com/memorial/';
+// n name, y years, l line, h Hebrew on the stone, b bio, d documents, s sources, q = probable link
+const P={
+yaakov:{n:'יעקב יונאפ',l:'j',b:'אביו של אברהם. על המצבה של אברהם הוא נקרא "יעקב הכהן". השם הוא כל מה שידוע עליו.',s:[['פטירת אברהם',FS+'1:1:N3H9-S6F']]},
+fannie:{n:'פאני שלזינגר',l:'j',b:'אמו של אברהם, לפי רישום הפטירה שלו.',s:[['פטירת אברהם',FS+'1:1:N3H9-S6F']]},
+binyamin:{n:'בנימין שוורץ',l:'j',b:'אביה של מרים. השם בנימין בא מהמצבה שלה, ושם המשפחה מהרישום ההונגרי.',d:['mirs']},
+chaim:{n:'חיים צבי',l:'w',b:'אביה של סימה, לפי המצבה שלה. שם המשפחה לא ידוע.',s:[['מצבת סימה',FG+'235163262/sima-wilder']]},
+avrahamh:{n:'אברהם הורן',l:'h',b:'אביו של סמואל. השם בא מהמצבה של הבן: שמואל ב״ר אברהם. שם המשפחה מוסק.',d:['sam']},
+gershon:{n:'גרשון וילדר',l:'w',y:'חי ב-1909',b:'אביהם של הירש, פרל, סיליה, אטל ושיינדל. בפברואר 1909 עוד חי בפודקמין: בתו הצעירה רשמה אותו כקרוב שנשאר בבית. ב-1925 אשתו סימה כבר רשומה כאלמנה.',d:['schenidd']},
+sima:{n:'סימה וילדר',l:'w',y:'נפטרה 1925',pic:'p-sima',h:'מרת סימע',b:'אלמנתו של גרשון, ילידת פודקמין. הגיעה לאמריקה בערך ב-1920, וגרה בשיקגו בבית של פרל. כנראה אמם של כל האחים, אבל אף רישום לא קורא לה כך. על המצבה כתוב שהייתה בת 75, ובתעודת הפטירה "בערך 55".',s:[['המצבה',FG+'235163262/sima-wilder'],['תעודת הפטירה',FS+'1:1:N3CN-K8M']]},
+leib:{n:'ליב גרוס',l:'g',b:'אביו של יוליוס. באנגלית רשום Leonard, ועל המצבה של הבן: ליב.',d:['julius']},
+sylviag:{n:'סילביה גרוס (הראשונה)',l:'g',b:'אמו של יוליוס, לפי רישום הפטירה שלו. שם נעוריה לא ידוע.',s:[['פטירת יוליוס',FS+'1:1:Q2MJ-CZLR']]},
+avraham:{n:'אברהם יונאפ',y:'1856–1945',l:'j',pic:'p-avr',h:'אבינו אברהם ב״ר יעקב הכהן',b:'נולד בקסנייטן, היה נוהג בקר בהייצ׳אבה והגיע לניו יורק בגיל 49. אחרי שמרים מתה גר אצל בתו שרה. נפטר בשיקגו ב-20 בדצמבר 1945, ט״ז בטבת תש״ו.',d:['avrs','irma','zeeland'],s:[['המצבה',FG+'190366604/abraham-jonap'],['פטירה',FS+'1:1:N3H9-S6F']]},
+miriam:{n:'מרים יונאפ',y:'נפטרה 1919',l:'j',pic:'p-mir',h:'מרים ב״ר בנימין',b:'לבית שוורץ, ילידת לדיישבנייה. ברישומים נקראת גם Mária ו-Mary. נפטרה בשיקגו ב-5 בדצמבר 1919, י״ג בכסלו תר״פ.',d:['mirs','irma'],s:[['המצבה',FG+'190366804/marie-jonap']]},
+sam:{n:'סמואל הורן',y:'1877–1957',l:'h',h:'שמואל ב״ר אברהם',b:'סבא רבא של יהודה. נולד ביאסי, עבד כמגהץ במתפרה בשיקגו. התאריך על המצבה הוא 15 ביולי 1877, ובמסמכים אחרים 1880 או 1881. נפטר ב-1 ביולי 1957.',d:['sam','draft'],s:[['המצבה',FG+'234832275/sam-hirn'],['רישום הלידה של אדל',FS+'1:1:Q239-5X27'],['פטירה',FS+'1:1:QVRN-42CX']]},
+celia:{n:'סיליה הורן',y:'1882–1933',l:'w',pic:'p-celia',h:'ציפורה בת ר׳ גרשון',b:'סבתא רבתא של יהודה, לבית וילדר. נולדה בפודקמין. כמעט בוודאות היא ציפרה וילדר שהגיעה ב-29 במרץ 1903. נפטרה ב-23 בפברואר 1933, כ״ז בשבט תרצ״ג.',d:['celiastone','zipre'],s:[['המצבה',FG+'264975949/celia-horn'],['פטירה',FS+'1:1:Q2M8-DLJK'],['רשימת הנוסעים',FS+'1:1:JFPT-TM8']]},
+hirsch:{n:'הירש (הארי) וילדר',y:'1867–1929',l:'w',pic:'p-hirsch',h:'הירש בר גרשון',b:'הראשון שנסע, ב-1890. אליו הגיעו סיליה והגיס מקס. נפטר ב-26 בספטמבר 1929, כ״א באלול תרפ״ט.',d:['harry'],s:[['המצבה',FG+'124876542/harry-wilder'],['מפקד 1920',FS+'1:1:MJ7Y-QL7']]},
+pearl:{n:'פרל טיקס',y:'1877–1959',l:'w',pic:'p-pearl',h:'פעריל טויבא בת ר׳ גרשון',b:'לבית וילדר, אשתו של מקס טיקס. ב-1920 גרה כמעט ליד אחותה סיליה. סימה, אלמנתו של גרשון, גרה בביתה.',d:['pearl'],s:[['המצבה',FG+'269333355/pearl-tickes'],['עמוד המפקד',FS+'3:1:33S7-9R6X-FXY']]},
+ettel:{n:'אטל קארפ',y:'1886–1940',l:'w',h:'עטל בת ר גרשון',b:'לבית וילדר. התחתנה בשיקגו עם לואי קארפ ב-24 במרץ 1907. שנתיים אחר כך קיבלה אצלה את האחות הצעירה.',d:['ethel'],s:[['המצבה',FG+'234832455/ethel-karp'],['נישואים',FS+'1:1:N7HW-Q41']]},
+sheindel:{n:'שיינדל וילדר',y:'הגיעה 1909',l:'w',b:'בכרטיס כתוב Schenidd, כנראה שיינדל. הגיעה דרך קנדה בת 17, משרתת, אל אחותה אטל. מה קרה לה אחר כך לא ידוע לנו.',d:['schenidd'],s:[['כרטיס ההגירה',FS+'1:1:QKQ9-LQWK']]},
+julius:{n:'יוליוס גרוס',y:'1890–1978',l:'g',h:'יהודה בר ליב',b:'סבא רבא של יהודה. נולד בשטח שהיה הונגריה ואחר כך צ׳כוסלובקיה. היה בעל עסק סיטונאי לברזל ולגרוטאות. על המצבה של בתו רג׳ינה הוא נקרא יודל.',d:['julius'],s:[['המצבה',FG+'181977764/julius-gross'],['פטירה',FS+'1:1:Q2MJ-CZLR']]},
+sarah:{n:'שרה גרוס',y:'1892–1981',l:'j',pic:'p-sarah',h:'שרה בת ר׳ אברהם',b:'סבתא רבתא של יהודה, לבית יונאפ. הגיעה כילדה בשם סרן ב-9 בינואר 1905. התחתנה עם יוליוס ב-1914 וגידלה איתו משפחה גדולה. לפי רשימת הנוסעים נולדה בערך ב-1895, ולא ב-1892.',d:['zeeland','julius'],s:[['ההצהרה מ-1943',FS+'1:1:61LF-WVRJ'],['רשימת הנוסעים',FS+'3:1:33S7-916T-9S8H']]},
+gyula:{n:'גיולה יונאפ',l:'j',y:'בניו יורק ב-1905',b:'הבן שכבר היה בניו יורק. הוריו ואחיותיו נסעו אליו, אצל סם הורוביץ ברחוב קולומביה 84.',d:['zeeland']},
+szidi:{n:'סידי יונאפ',y:'1886–1903',l:'j',b:'נולדה בקסנייטן. נפטרה משחפת בהייצ׳אבה ב-24 באוקטובר 1903, בת 17.',s:[['פטירה',FS+'1:1:Q2HV-87YH']]},
+julis:{n:'יוליש יונאפ',y:'בת 8 ב-1905',l:'j',b:'אחותה של שרה. הגיעה איתה באונייה Zeeland.',d:['zeeland']},
+berta:{n:'ברטה יונאפ',y:'נולדה 1897',l:'j',b:'הגיעה בת 7. כנראה היא אירמה, שנולדה בהייצ׳אבה ב-29 בדצמבר 1897. נישאה לימים לווייס.',d:['irma'],s:[['לידת אירמה',FS+'1:1:Q2HV-89J1']]},
+albert:{n:'אלכס (אלברט) הורן',l:'h',b:'אחיהם של אדל וג׳ק. במפקדים אלכס, ובמודעה של אדל אלברט.'},
+adele:{n:'אדל לפקאו',y:'1908–2001',l:'h',b:'אחותו של ג׳ק. ב-1950 גר אצלה אביה סמואל. נפטרה ב-3 בינואר 2001.',s:[['אדל',FG+'156096276/adele-lefkow']]},
+jack:{n:'ג׳ק הורן',y:'1912–1995',l:'h',h:'יעקב ב״ר שמואל',b:'סבא של יהודה. נולד בשיקגו ב-21 במאי 1912. ב-1950 היה קניין של כובעי נשים בסיטונאות. נפטר ב-6 בדצמבר 1995.',d:['jack'],s:[['המצבה',FG+'234832106/jack-horn'],['מפקד 1950',FS+'1:1:6X1K-Y3NB']]},
+sylvia:{n:'סילביה הורן',y:'1917–1997',l:'g',h:'צפורה בת יהודה',b:'סבתא של יהודה, לבית גרוס. נולדה ב-5 באפריל 1917 ונרשמה בשם Celia. הייתה נשואה לג׳ק 55 שנה. נפטרה ב-28 במרץ 1997.',d:['jack'],s:[['המצבה והמודעה',FG+'230237301/sylvia-horn'],['רישום הלידה',FS+'1:1:N7MB-K9X']]},
+irving:{n:'אירווינג גרוס',y:'1915–1996',l:'g',b:'אחיה של סילביה. ברישומים מוקדמים שמו Isadore.'},
+mary:{n:'מרי גרוס',y:'1920–1921',l:'g',b:'נולדה ב-29 באוקטובר 1920 ונפטרה ב-23 ביוני 1921.',s:[['הרישום',FS+'1:1:Q2MW-T776']]},
+rose:{n:'רוז סוודברג',l:'g',b:'אחותה של סילביה.'},
+charlesg:{n:'צ׳ארלס גרוס',y:'1924–2018',l:'g',b:'אחיה של סילביה.'},
+regina:{n:'רג׳ינה אוגולניק',y:'1926–1974',l:'g',h:'רבקה בת ר׳ יודל',b:'אחותה של סילביה.',d:['regina'],s:[['המצבה',FG+'234832074/regina-ogulnick']]},
+faye:{n:'פיי',l:'g',b:'אחותה של סילביה.'},lillian:{n:'ליליאן',l:'g',b:'אחותה של סילביה.'},jackg:{n:'ג׳ק גרוס',l:'g',b:'אחיה של סילביה.'},
+charles:{n:'צ׳ארלס הורן',l:'h',b:'אחיו של לארי, הדוד של יהודה.'},
+larry:{n:'לארי (חיים) הורן ז״ל',l:'h',b:'אבא של יהודה. עלה לישראל ב-24 באוקטובר 1973, כ״ח בתשרי תשל״ד, ליעד גרעין באר יצחק.'},
+yehuda:{n:'יהודה',l:'h',b:'כאן הסיפור ממשיך.'}};
+// families: parents, children, probable
+const F=[[['yaakov','fannie'],['avraham']],[['binyamin'],['miriam']],[['chaim'],['sima']],[['avrahamh'],['sam']],[['gershon','sima'],['celia','hirsch','pearl','ettel','sheindel'],1],[['leib','sylviag'],['julius']],[['avraham','miriam'],['sarah','gyula','szidi','julis','berta']],[['sam','celia'],['albert','adele','jack']],[['julius','sarah'],['sylvia','irving','mary','rose','charlesg','regina','faye','lillian','jackg']],[['jack','sylvia'],['larry','charles']],[['larry'],['yehuda']]];
+const FULL=[{yaakov:10,fannie:11,binyamin:12,chaim:3},{avrahamh:0,gershon:2,sima:3,leib:7,sylviag:8,avraham:10.5,miriam:12},{sam:0,celia:1,hirsch:2,pearl:3,ettel:4,sheindel:5,julius:8,sarah:9,gyula:10,szidi:11,julis:12,berta:13},{albert:2,adele:3,jack:4,sylvia:6,irving:7,mary:8,rose:9,charlesg:10,regina:11,faye:12,lillian:13,jackg:14},{charles:4,larry:5},{yehuda:5}];
+const DIR=[{yaakov:4,fannie:5,binyamin:6,chaim:2},{avrahamh:0,gershon:1,sima:2,leib:3,avraham:4.5,miriam:6},{sam:0,celia:1.5,julius:3,sarah:5},{jack:1,sylvia:4},{larry:2.5},{yehuda:2.5}];
+const D={
+zeeland:['רשימת הנוסעים, Zeeland, 1905','מלמעלה למטה: Abraham Jonap, 49; Maria, אשתו; והבנות Szeren, Julis ו-Berta. מקום המגורים: Heo Csaba. הסכום: שני דולרים. המספר מעל שמה של סרן נכתב ב-1941, והוא מספר התעודה של שרה.',FS+'3:1:33S7-916T-9S8H'],
+irma:['רישום לידה, הייצ׳אבה, 1897','הרישום בהונגרית של לידת אירמה. האב: Jónap Ábrahám, נוהג בקר (marha hajtsár), בן 42, יליד Sajó-Kesznyéten. האם: Schwarz Mária, בת 36, ילידת Legyesbénye.',FS+'1:1:Q2HV-89J1'],
+zipre:['רשימת הנוסעים, Graf Waldersee, 1903','שלושה קטעים מאותה שורה: Zipre Wilder, בת 24, מפודקמין, לשיקגו. שילמה בעצמה, 30 דולר בכיס. נוסעת אל האח Hirsch Wilder.',FS+'1:1:JFPT-TM8'],
+schenidd:['כרטיס מעבר גבול, 1909','Schenidd Wilder, בת 17, הגיעה לסנט ג׳ון שבקנדה באונייה Lake Michigan. בשורת הקרוב: Father Gerson Wilder, Podkamien.',FS+'1:1:QKQ9-LQWK'],
+draft:['כרטיס הגיוס של סמואל, 1918','מגהץ במתפרה. אשתו: Celia Horn. החתימה בתחתית היא שלו.',FS+'1:1:K68J-F5P'],
+jack:['מצבת ג׳ק וסילביה הורן','יעקב ב״ר שמואל, צפורה בת יהודה.',FG+'234832106/jack-horn'],
+sam:['מצבת סמואל הורן','שמואל ב״ר אברהם.',FG+'234832275/sam-hirn'],
+celiastone:['מצבת סיליה הורן','ציפורה בת ר׳ גרשון, נפטרה כ״ז בשבט תרצ״ג.',FG+'264975949/celia-horn'],
+harry:['מצבת הירש וילדר','הירש בר גרשון, נפטר כ״א באלול תרפ״ט.',FG+'124876542/harry-wilder'],
+pearl:['מצבת מקס ופרל טיקס','מרדכי ב״ר אליעזר, פעריל טויבא בת ר׳ גרשון.',FG+'269333355/pearl-tickes'],
+ethel:['מצבת אטל קארפ','עטל בת ר גרשון.',FG+'234832455/ethel-karp'],
+avrs:['מצבת אברהם יונאפ','אבינו אברהם ב״ר יעקב הכהן, נפטר ט״ז בטבת תש״ו. הידיים הן סמל הכהנים.',FG+'190366604/abraham-jonap'],
+mirs:['מצבת מרים יונאפ','מרים ב״ר בנימין.',FG+'190366804/marie-jonap'],
+julius:['מצבת יוליוס ושרה גרוס','יהודה בר ליב, שרה בת ר׳ אברהם.',FG+'181977764/julius-gross'],
+regina:['מצבת רג׳ינה אוגולניק','רבקה בת ר׳ יודל. יודל הוא כינוי ביידיש ליהודה, אביה יוליוס.',FG+'234832074/regina-ogulnick']};
+
+const face=(id,c='')=>P[id].pic?`<img class="ov ${c}" src="img/${P[id].pic}.jpg" alt="">`:'';
+$('faces').innerHTML=['avraham','miriam','sarah','celia','hirsch','pearl'].map(i=>`<button data-p="${i}">${face(i)}<b>${P[i].n.replace(' (הארי)','')}</b></button>`).join('');
+$('dl').innerHTML=Object.entries(D).map(([k,d])=>`<button data-d="${k}"><img src="img/${k}.jpg" alt="" loading="lazy"><b>${d[0]}</b><span>${d[1].split('. ')[0]}</span></button>`).join('');
+
+// person card
+let last=null;
+const par=i=>F.filter(f=>f[1].includes(i)).flatMap(f=>f[0]),kid=i=>F.filter(f=>f[0].includes(i)).flatMap(f=>f[1]),sib=i=>F.filter(f=>f[1].includes(i)).flatMap(f=>f[1]).filter(x=>x!==i),mate=i=>F.filter(f=>f[0].includes(i)).flatMap(f=>f[0]).filter(x=>x!==i);
+const chip=(ids,t)=>[...new Set(ids)].map(x=>`<button class="${P[x].l}" data-p="${x}"><span style="color:var(--ink)">${P[x].n}</span><small>${t}</small></button>`).join('');
+function show(i){const o=P[i],s=$('sh');if(s.hidden)last=document.activeElement;
+s.innerHTML=`<button class="x">סגור</button><div class="who">${face(i)||`<div class="ov ini ${o.l}">${o.n[0]}</div>`}<div><h3>${o.n}</h3>${o.y?`<p><bdi dir="${/–/.test(o.y)?"ltr":"rtl"}">${o.y}</bdi></p>`:''}</div></div>${o.h?`<p class="heb ${o.l}">${o.h}</p>`:''}<p>${o.b}</p>
+<div class="chips">${chip(par(i).filter(x=>x!='sima'),'הורה')}${chip(par(i).filter(x=>x=='sima'),'כנראה האם')}${chip(mate(i),'בן או בת זוג')}${chip(kid(i),'ילדים')}${chip(sib(i),'אחים')}</div>
+${o.d?`<div class="th">${o.d.map(k=>`<button data-d="${k}" aria-label="${D[k][0]}"><img src="img/${k}.jpg" alt=""></button>`).join('')}</div>`:''}
+${o.s?`<p style="font-size:15px">${o.s.map(x=>`<a href="${x[1]}">${x[0]}</a>`).join(' · ')}</p>`:''}<button class="go" data-t="${i}">הראו בעץ</button>`;
+s.hidden=false;s.scrollTop=0;s.focus({preventScroll:true});sel=i;mark()}
+function hide(){$('sh').hidden=true;last?.isConnected&&last.focus({preventScroll:true})}
+function doc(k){const d=D[k];$('lb').innerHTML=`<button class="x">סגור</button><img src="img/${k}.jpg" alt="${d[0]}"><h3>${d[0]}</h3><p>${d[1]}</p><p><a href="${d[2]}">למקור</a></p>`;$('lb').showModal()}
+document.addEventListener('click',e=>{const p=e.target.closest('[data-p]'),d=e.target.closest('[data-d]'),t=e.target.closest('[data-t]');
+if(p)show(p.dataset.p);else if(d)doc(d.dataset.d);else if(t){hide();if(!pos[t.dataset.t]){sibs=true;draw()}sel=t.dataset.t;mark();$('tree').scrollIntoView();$('tc').querySelector(`[data-p="${sel}"]`)?.scrollIntoView({block:'center',inline:'center'})}
+else if(e.target.closest('#sh .x'))hide();else if(e.target.closest('#lb .x')||e.target===$('lb'))$('lb').close()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('lb').open)hide()});
+
+// tree
+const small=matchMedia('(max-width:900px)').matches;
+let sel=null,hor=!small,sibs=!small,pos={};
+function draw(){const L=sibs?FULL:DIR,N=sibs?15:7,cw=hor?162:112,ch=hor?52:92,gm=hor?38:58,gs=hor?8:10;
+const gen=hor?cw+gm:ch+gm,slot=hor?ch+gs:cw+gs,W=hor?6*gen-gm:N*slot,H=(hor?N*slot:6*gen-gm)+30;pos={};let h='',g='';
+L.forEach((r,k)=>{for(const i in r)pos[i]=hor?{x:W-k*gen-cw,y:r[i]*slot+30,k}:{x:W-r[i]*slot-cw,y:k*gen+30,k}});
+if(hor)for(let k=0;k<6;k++)h+=`<div class="gl" style="right:${k*gen}px;top:0">דור ${k+1}</div>`;
+for(const i in pos){const o=P[i],q=i=='sima'||i=='chaim'||i=='sheindel'&&0;h+=`<button class="n ${o.l} ${hor?'':'v'} ${q?'q':''} ${i=='yehuda'?'main':''}" data-p="${i}" style="left:${pos[i].x}px;top:${pos[i].y}px;width:${cw}px;height:${ch}px">${face(i)}<span><b${hor?'':' style="font-size:15px"'}>${o.n.replace(' (הארי)','').replace(' (הראשונה)','').replace(' (אלברט)','')}</b>${o.y&&(hor||!o.pic||!small)?`<small><bdi dir="${/–/.test(o.y)?"ltr":"rtl"}">${o.y}</bdi></small>`:''}</span></button>`}
+const c=i=>hor?[pos[i].y+ch/2,pos[i].x]:[pos[i].x+cw/2,pos[i].y];
+for(const[ps,cs]of F){const p=ps.filter(i=>pos[i]);if(!p.length)continue;const m=p.reduce((a,i)=>a+c(i)[0],0)/p.length,k=pos[p[0]].k;
+const e0=hor?W-k*gen-cw:k*gen+30+ch,mid=hor?e0-gm/2:e0+gm/2,back=hor?e0+cw/2:e0-ch/2;
+if(p.length>1){const a=c(p[0])[0],b=c(p[1])[0];g+=`<path data-e="${p.join(' ')}" class="${P[p[0]].l} ${p.includes('sima')?'q':''}" d="${hor?`M${back} ${a}V${b}`:`M${a} ${back}H${b}`}"/>`}
+for(const i of cs)if(pos[i]){const t=c(i)[0],end=hor?mid-gm/2:mid+gm/2,st=p.length>1?back:e0;
+g+=`<path data-e="${p.join(' ')} ${i}" data-c="${i}" class="${P[i].l}" d="${hor?`M${st} ${m}H${mid}V${t}H${end}`:`M${m} ${st}V${mid}H${t}V${end}`}"/>`}}
+$('tc').style.cssText=`width:${W}px;height:${H}px`;$('tc').innerHTML=`<svg aria-hidden="true">${g}</svg>${h}`;
+$('tH').ariaPressed=hor;$('tV').ariaPressed=!hor;$('tS').ariaPressed=sibs;const w=$('tw');w.scrollLeft=hor?0:-(w.scrollWidth-w.clientWidth)/2;mark()}
+function mark(){const t=$('tc'),on=new Set();if(sel&&pos[sel]){const up=i=>{on.add(i);par(i).forEach(up)},dn=i=>{on.add(i);kid(i).forEach(dn)};up(sel);dn(sel)}
+t.classList.toggle('dim',on.size>0);t.querySelectorAll('.n').forEach(n=>n.classList.toggle('on',on.has(n.dataset.p)));
+t.querySelectorAll('path').forEach(p=>{const v=p.dataset.e.split(' '),c=p.dataset.c;p.classList.toggle('on',c?on.has(c)&&v.some(x=>x!==c&&on.has(x)):v.every(x=>on.has(x)))})}
+$('tH').onclick=()=>{hor=true;draw()};$('tV').onclick=()=>{hor=false;draw()};$('tS').onclick=()=>{sibs=!sibs;draw()};$('tR').onclick=()=>{sel=null;mark()};
+draw();
+
+// map
+const pod=[(PT.podA[0]+PT.podB[0])/2,(PT.podA[1]+PT.podB[1])/2];PT.pod=pod;PT.gulf=[268,300];PT.atl=[400,350];
+const sea='ch2 ch lz mid nyb ny'.split(' ');
+const R=[['סיליה','1903','w',['pod','hamburg','hx','nx',...sea,'chicago'],'<button class="p" data-p="celia">סיליה</button> הפליגה מהמבורג באונייה Graf Waldersee והגיעה לניו יורק ב-29 במרץ 1903. משם לשיקגו, אל אחיה הירש.'],
+['משפחת יונאפ','1905','j',['csaba','antwerp',...sea],'<button class="p" data-p="avraham">אברהם</button>, מרים ושלוש הבנות הפליגו מאנטוורפן באונייה Zeeland והגיעו לניו יורק ב-9 בינואר 1905. מאוחר יותר עברו לשיקגו.'],
+['מקס טיקס','1906','w',['pod','antwerp','ch2','ch','lz','atl','g0','gulf','quebec','chicago'],'בעלה של <button class="p" data-p="pearl">פרל</button> הפליג מאנטוורפן לקוויבק באונייה Montreal והגיע ב-16 במאי 1906, בדרך אל הארי וילדר בשיקגו.'],
+['שיינדל','1909','w',['pod','lz','mid','bay','stjohn','chicago'],'<button class="p" data-p="sheindel">שיינדל</button> הגיעה לסנט ג׳ון שבקנדה באונייה Lake Michigan ב-10 בפברואר 1909. נמל היציאה לא מופיע בכרטיס.',1],
+['סמואל','לא ידוע','h',['iasi','chicago'],'על הדרך של <button class="p" data-p="sam">סמואל</button> מיאסי לשיקגו אין לנו מסמך. חייט רווק בשם הזה הגיע מיאסי ב-1900, אבל לא הוכח שזה הוא.',1],
+['לארי','1973','h',['chicago','israel'],'<button class="p" data-p="larry">לארי</button> נחת בישראל ב-24 באוקטובר 1973. מסלול הטיסה לא ידוע לנו.',1]];
+const col={h:'#ff9fb0',w:'#ffb48a',j:'#7fd6da'};
+const spline=a=>{const p=a.map(k=>PT[k]);if(p.length==2){const[x,y]=p[0],[u,v]=p[1];return`M${x} ${y}Q${(x+u)/2} ${Math.min(y,v)-110} ${u} ${v}`}let d='M'+p[0];for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i],b=p[i],c=p[i+1],e=p[i+2]||c;d+=`C${b[0]+(c[0]-a[0])/7} ${b[1]+(c[1]-a[1])/7} ${c[0]-(e[0]-b[0])/7} ${c[1]-(e[1]-b[1])/7} ${c}`}return d};
+const C=[['chicago','שיקגו',0,-16],['ny','ניו יורק',44,-8],['quebec','קוויבק',-4,-14],['stjohn','סנט ג׳ון',46,-10],['hamburg','המבורג',0,-14],['antwerp','אנטוורפן',-38,-12],['pod','פודקמין (אחת משתיים)',72,-12],['csaba','הייצ׳אבה',-10,26],['iasi','יאסי',30,10],['israel','ישראל',-8,28]];
+$('msvg').innerHTML=`<path d="${LAND}" fill="#54304a" stroke="#8a5b70" stroke-width=".7"/><g id="rs">${R.map((r,i)=>`<path data-r="${i}" d="${spline(r[3])}" fill="none" stroke="${col[r[2]]}" stroke-linecap="round"/>`).join('')}</g>${C.map(c=>`<circle cx="${PT[c[0]][0]}" cy="${PT[c[0]][1]}" r="5" fill="#fff"/><text x="${PT[c[0]][0]+c[2]}" y="${PT[c[0]][1]+c[3]}" fill="#fff" font-size="17" text-anchor="middle" style="paint-order:stroke;stroke:#2c1428;stroke-width:4px">${c[1]}</text>`).join('')}`;
+$('trips').innerHTML=R.map((r,i)=>`<button data-r="${i}">${r[0]}, ${r[1]}</button>`).join('');
+let an;
+function trip(i,mv){const r=R[i];an?.cancel();$('trips').querySelectorAll('button').forEach((b,k)=>b.ariaPressed=k==i);
+$('rs').querySelectorAll('path').forEach((p,k)=>{const o=k==i;p.style.strokeWidth=o?5:1.6;p.style.opacity=o?1:.3;p.style.strokeDasharray=R[k][5]?'2 10':'none';
+if(o&&!r[5]&&mv&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const l=p.getTotalLength();an=p.animate([{strokeDasharray:l+' '+l,strokeDashoffset:l},{strokeDasharray:l+' '+l,strokeDashoffset:0}],{duration:2600,easing:'ease-in-out'})}});
+$('trip').innerHTML=`<h3>${r[0]}, ${r[1]}</h3><p>${r[4]}</p>`}
+$('trips').onclick=e=>{const b=e.target.closest('button');if(b)trip(+b.dataset.r,1)};trip(1);
+const io=new IntersectionObserver(es=>es.forEach(e=>{const a=document.querySelector(`#nav a[href="#${e.target.id}"]`);a?.classList.toggle('on',e.isIntersecting)}),{rootMargin:'-45% 0px -50%'});
+document.querySelectorAll('section[id]').forEach(s=>io.observe(s));
+}
+</script></body></html>
